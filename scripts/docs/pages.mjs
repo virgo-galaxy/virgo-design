@@ -175,7 +175,7 @@ export function pages(data, packages, locale) {
   const templates = t.home.templates;
   const example = packages.ui.guide.match(/```tsx\n[\s\S]*?```/)?.[0];
   assert(example, 'Missing UI setup example');
-  add('/', 'Virgo Design', t.home.hero.description, [
+  add('/', t.home.seo.title, t.home.seo.description, [
     '## ' + t.home.hero.start,
     code('sh', 'pnpm create @virgo-design'),
     ['minimal', 'starter', 'pro']

@@ -6,6 +6,11 @@ export const homeEnUS = {
     language: 'Language',
     navigation: 'Home navigation',
   },
+  seo: {
+    title: 'Virgo Design — React UI Components & Design System',
+    description:
+      'Build React apps with Virgo Design, an open-source UI library and design system. Explore TypeScript APIs, design tokens, themes, icons, charts and starter templates.',
+  },
   skill: {
     label: 'AI Skill',
     title: 'Virgo Design Skill',

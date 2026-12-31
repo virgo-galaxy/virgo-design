@@ -10,6 +10,11 @@ export const messages = {
       language: '語言',
       navigation: '首頁導覽',
     },
+    seo: {
+      title: 'Virgo Design — React 元件庫與設計系統',
+      description:
+        'Virgo Design 是為 React 打造的開源 UI 元件庫與設計系統。瀏覽 TypeScript API 與互動範例，探索設計變數、主題、圖示和圖表，使用 Vite 或 Next.js 範本快速建立應用程式。',
+    },
     skill: {
       label: 'AI 技能',
       title: 'Virgo Design Skill',

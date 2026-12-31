@@ -8,6 +8,7 @@ import {
   documentationOrigin as origin,
   markdownPath,
   routeUrl,
+  structuredData,
 } from '@/shared/routes/documentation';
 
 import { DocumentHead } from './DocumentHead';
@@ -22,6 +23,17 @@ it('uses unprefixed English URLs and distinct localized landing pages', () => {
   expect(routeUrl('/', 'ja-JP')).toBe('/ja-JP');
   expect(markdownPath('/', 'zh-CN')).toBe('/docs/zh-CN/getting-started.md');
   expect(markdownPath('/components/button')).toBe('/docs/components/button.md');
+});
+
+it('keeps the website name distinct from the localized home title', () => {
+  const title = 'Virgo Design — React 元件庫與設計系統';
+  expect(structuredData('/', 'zh-TW', { title, description: 'React UI' })).toMatchObject({
+    '@type': 'WebSite',
+    name: 'Virgo Design',
+    headline: title,
+    url: origin + '/zh-TW',
+    inLanguage: 'zh-TW',
+  });
 });
 
 it('updates the canonical URL, language links and structured data after navigation', async () => {

@@ -20,7 +20,7 @@ export function structuredData(
   return {
     '@context': 'https://schema.org',
     '@type': route === '/' ? 'WebSite' : 'TechArticle',
-    name: title,
+    name: route === '/' ? 'Virgo Design' : title,
     headline: title,
     description,
     url: documentationOrigin + routeUrl(route, locale),
