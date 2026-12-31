@@ -9,6 +9,8 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
+import { checkDocumentation } from '../../scripts/docs/check-archive.mjs';
+
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const output = path.join(root, '.artifacts/cli');
 const { values } = parseArgs({
@@ -142,6 +144,7 @@ assert.equal(
   version,
   'CLI archive version does not match the selected release',
 );
+await checkDocumentation(path.join(consumer, 'node_modules/@virgo-design/create'), installedCli);
 const executable = path.join(consumer, 'node_modules/@virgo-design/create/dist/index.js');
 await run(process.execPath, [executable, '--help'], consumer);
 const report = {

@@ -10,6 +10,7 @@ import { HighlightedCodeBlock } from '@/shared/ui/highlighted-code-block/Highlig
 import { SourceCopyButton } from '@/shared/ui/source-copy-button/SourceCopyButton';
 
 import { useComponentExampleDisclosure } from './component-example-runtime-context';
+import { canonicalizeReactExampleSource, hasMeaningfulScss } from './example-source';
 import reactLogo from './react-logo.svg';
 import sassLogo from './sass-logo.svg';
 
@@ -36,28 +37,6 @@ type SourceTab = 'react' | 'scss';
 
 function currentTheme() {
   return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-}
-
-function hasMeaningfulScss(source: string) {
-  return (
-    source
-      .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/^\s*\/\/.*$/gm, '')
-      .trim().length > 0
-  );
-}
-
-function canonicalizeReactExampleSource(source: string, includeScss: boolean) {
-  const canonicalSource = source.replace(
-    /(import\s+styles\s+from\s+['"])(\.\/)[^'"]+\.module\.scss(['"];?)/g,
-    '$1$2Example.module.scss$3',
-  );
-
-  if (includeScss) return canonicalSource;
-
-  return canonicalSource
-    .replace(/^\s*import\s+['"]\.\/[^'"]+\.module\.scss['"];?\s*\r?\n/gm, '')
-    .replace(/^\s*\r?\n/, '');
 }
 
 export function ComponentExample({ example, showCaption = true }: ComponentExampleProps) {

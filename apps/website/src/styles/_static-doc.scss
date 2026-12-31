@@ -1,0 +1,67 @@
+// Readable first response for readers without JavaScript. React replaces this subtree on mount.
+.static-doc {
+  margin-inline: auto;
+  max-width: 68rem;
+  padding: clamp(1rem, 5vw, 4rem);
+  font-family: var(--app-font-family, system-ui, sans-serif);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--vd-border-default);
+    padding-bottom: 1rem;
+
+    :first-child {
+      margin-inline-end: auto;
+      font-weight: 700;
+      @media (max-width: 32rem) {
+        flex-basis: 100%;
+      }
+    }
+  }
+
+  a {
+    color: var(--vd-brand-link, LinkText);
+    text-underline-offset: 0.2em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    line-height: 1.25;
+    margin-block-start: 1.5em;
+  }
+
+  pre,
+  table {
+    display: block;
+    overflow: auto;
+    max-width: 100%;
+    font-size: 0.875rem;
+    background: var(--vd-surface-default);
+    border-radius: var(--vd-radius-8, 0.5rem);
+  }
+
+  pre {
+    padding: 1rem;
+    white-space: pre-wrap;
+  }
+  table {
+    border-collapse: collapse;
+  }
+  td,
+  th {
+    padding: 0.625rem 0.875rem;
+    border-bottom: 1px solid var(--vd-border-default);
+    text-align: start;
+    vertical-align: top;
+    min-width: 7rem;
+    &:last-child {
+      min-width: 16rem;
+    }
+  }
+}

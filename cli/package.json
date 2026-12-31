@@ -10,11 +10,12 @@
   "files": [
     "dist",
     "templates",
-    "LICENSE"
+    "LICENSE",
+    "docs"
   ],
   "scripts": {
     "build": "node scripts/build.mjs",
-    "prepack": "pnpm run build",
+    "prepack": "pnpm run build && node ../scripts/docs/package.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run --config vitest.config.ts"
   },

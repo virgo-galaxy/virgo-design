@@ -35,3 +35,7 @@ your application styles, using the metadata's `cssFamily` values or the declared
 
 Metadata imports do not load stylesheets. Font assets come from the package's
 `@fontsource-variable` dependencies and are served by the consuming application.
+
+## Offline documentation
+
+The npm archive includes `docs/index.json` with the package version and public entry points, plus `docs/README.md`. Read these files from the installed package directory. They are not runtime imports.

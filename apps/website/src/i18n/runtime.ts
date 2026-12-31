@@ -1,7 +1,15 @@
 import i18nInstance from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import { type AppLocale, getLocaleFontFamily, isAppLocale, normalizeAppLocale } from './locale';
+import { routeUrl } from '@/shared/routes/documentation';
+
+import {
+  type AppLocale,
+  getLocaleFontFamily,
+  isAppLocale,
+  normalizeAppLocale,
+  pathLocale,
+} from './locale';
 import { localeBackend } from './locales/backend';
 import { enUS, zhCN } from './registry';
 
@@ -15,6 +23,8 @@ function getInitialLocale(): AppLocale {
     return defaultLocale;
   }
 
+  const explicit = pathLocale(window.location.pathname);
+  if (explicit) return explicit;
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
 
@@ -71,8 +81,17 @@ export function setAppLocale(locale: AppLocale) {
     } catch {
       // Language switching remains available when browser storage is denied.
     }
+    const { pathname } = window.location;
+    const explicit = pathLocale(pathname);
+    if (explicit && explicit !== locale) {
+      const target = new URL(window.location.href);
+      target.pathname = routeUrl(pathname.slice(explicit.length + 1) || '/', locale);
+      window.location.replace(target.href);
+      // The new document loads its own resources. Starting a second language load here
+      // races the navigation and can briefly switch the departing page to fallback English.
+      return;
+    }
   }
-
   return i18nInstance.changeLanguage(locale);
 }
 

@@ -30,7 +30,7 @@
   },
   "scripts": {
     "dev": "pnpm -w build:tokens && vite",
-    "build": "vite build",
+    "build": "vite build && node ../../scripts/docs/website.mjs",
     "lint": "eslint src",
     "test": "pnpm -w build:tokens && vitest run --root ../.. --config vitest.config.ts apps/website/src",
     "typecheck": "tsc -p tsconfig.json --noEmit"

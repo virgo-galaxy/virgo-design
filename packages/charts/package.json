@@ -8,7 +8,8 @@
   ],
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "docs"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -38,7 +39,8 @@
   },
   "scripts": {
     "build": "vite build && node ../../scripts/build-declarations.mjs",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "node ../../scripts/docs/package.mjs"
   },
   "publishConfig": {
     "access": "public",

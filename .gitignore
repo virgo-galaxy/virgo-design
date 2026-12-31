@@ -31,3 +31,7 @@ next-env.d.ts
 # Generated CLI package contents
 /cli/templates/
 /cli/LICENSE
+
+# Generated only when packing public packages
+/packages/*/docs/
+/cli/docs/

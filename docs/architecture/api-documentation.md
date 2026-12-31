@@ -56,3 +56,24 @@ Surface owns declaration frames; Table owns table semantics, internal separators
 scroll viewport. Website styles own content geometry and typography. Presentation changes do not
 change API facts or require another generator. See [Website maintenance](website-maintenance.md)
 for composition and example ownership.
+
+## Static pages and offline references
+
+The [documentation scripts](../../scripts/docs/) read the same generated registries, route lists,
+locale resources and working examples as the React site. Run `pnpm build:tokens` and then
+`pnpm --filter @virgo-design/website build` to generate the public files in `apps/website/dist`.
+English uses unprefixed routes. Other languages use their locale as the first URL segment.
+Standalone examples have their own preview URLs and stay out of the sitemap.
+
+- `/llms.txt` links to English guides and individual references. `/llms-full.txt` combines them.
+- `/docs/index.json` lists package versions and page URLs. Markdown starts at
+  `/docs/getting-started.md`. A translated reference such as `/docs/ja-JP/components/button.md`
+  corresponds to `/ja-JP/components/button`.
+- Each public package generates an English `docs/index.json` and `docs/README.md` during
+  `prepack`. Read them from the installed directory. UI and Primitives also include the
+  individual references, for example `docs/button.md`. No runtime entry point imports these files.
+
+Treat the installed package version and its type declarations as authoritative when the website
+documents a different version. Run `pnpm check:packages` to inspect the actual archives and typecheck
+their examples in isolated React 18 and 19 applications. The standalone template checks validate
+the installed CLI index against the template manifest.

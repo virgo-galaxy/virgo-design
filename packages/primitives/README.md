@@ -45,3 +45,7 @@ accessibility; the example's overlay, content layout and visual treatment belong
 - Internal hooks and implementation subpaths are private; no package stylesheet is needed.
 
 Component APIs are documented in the Virgo Design website's Primitives section.
+
+## Offline documentation
+
+The npm archive includes `docs/index.json` with the package version and public entry points, plus `docs/README.md`. Follow the index to individual Markdown files for props, defaults and examples. For instance, read `docs/button.md` for Button. Read these files from the installed package directory. They are not runtime imports.

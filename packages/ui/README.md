@@ -47,3 +47,7 @@ text; application copy is managed by the application's translation system.
 
 Connect the application's language to `LocaleProvider` using one of these locale packs or a complete custom
 `UILocale` pack. Component APIs are documented in the Virgo Design website's Components section.
+
+## Offline documentation
+
+The npm archive includes `docs/index.json` with the package version and public entry points, plus `docs/README.md`. Follow the index to individual Markdown files for props, defaults and examples. For instance, read `docs/button.md` for Button. Read these files from the installed package directory. They are not runtime imports.

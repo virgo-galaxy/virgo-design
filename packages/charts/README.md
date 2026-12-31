@@ -51,3 +51,7 @@ a local Virgo/light scope. Applications can also inherit theme attributes from t
 
 Applications provide data, localized labels, formatters and theme initialization. The
 `/sparkline` entry renders SVG without loading the ECharts runtime.
+
+## Offline documentation
+
+The npm archive includes `docs/index.json` with the package version and public entry points, plus `docs/README.md`. Read these files from the installed package directory. They are not runtime imports.

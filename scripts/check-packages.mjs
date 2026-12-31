@@ -18,6 +18,8 @@ import { fileURLToPath } from 'node:url';
 
 import { x as extract } from 'tar';
 
+import { checkDocumentation, writeExamples } from './docs/check-archive.mjs';
+
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, '.artifacts/packages');
 const readJson = async (file) => JSON.parse(await readFile(file, 'utf8'));
@@ -49,6 +51,7 @@ function targets(value) {
 }
 
 const packages = [];
+const examples = [];
 for (const entry of await readdir(path.join(root, 'packages'), { withFileTypes: true })) {
   if (!entry.isDirectory()) continue;
   const directory = path.join(root, 'packages', entry.name);
@@ -81,6 +84,7 @@ for (const { directory, manifest } of packages) {
   });
   const published = path.join(unpacked, 'package');
   const packed = await readJson(path.join(published, 'package.json'));
+  examples.push(...(await checkDocumentation(published, packed)));
   assert.equal(packed.name, manifest.name);
   assert.equal(packed.version, manifest.version);
   assert(packed.license, `${packed.name}: license is required`);
@@ -221,6 +225,7 @@ if (!packOnly) {
         const resolved = await realpath(path.join(directory, 'node_modules', pkg.name));
         assert(!resolved.startsWith(root), `${pkg.name}: resolved back into workspace`);
       }
+      await writeExamples(directory, examples);
       await run(['exec', 'tsc', '-p', 'tsconfig.json'], directory);
       await run(['exec', 'tsc', '-p', 'tsconfig.node.json'], directory);
       await run(['exec', 'node', 'ssr.mjs'], directory);

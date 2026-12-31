@@ -42,3 +42,8 @@ export function normalizeAppLocale(language: string | null | undefined): AppLoca
 export function getLocaleFontFamily(locale: AppLocale) {
   return internationalSans[sansLocaleMapping[locale]].family;
 }
+
+export function pathLocale(pathname: string) {
+  const segment = pathname.split('/')[1];
+  return segment && isAppLocale(segment) && segment !== 'en-US' ? segment : undefined;
+}

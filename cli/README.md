@@ -100,3 +100,7 @@ Without `--local-packages`, the check installs those exact versions from npm.
 ## License
 
 [MIT](LICENSE).
+
+## Offline documentation
+
+The npm archive includes `docs/index.json` with the package version and template defaults, plus `docs/README.md`. Read these files from the installed package directory. They are not runtime imports.

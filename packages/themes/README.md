@@ -39,3 +39,7 @@ managed separately through the `data-theme` attribute on the theme scope.
 Applications configure preference storage and load the required stylesheets explicitly.
 See [token and theme architecture](../../docs/architecture/token-system.md) for first-paint,
 nested scope, custom themes and server-rendering setup.
+
+## Offline documentation
+
+The npm archive includes `docs/index.json` with the package version and public entry points, plus `docs/README.md`. Read these files from the installed package directory. They are not runtime imports.

@@ -7,7 +7,8 @@
     "./src/**/*.css"
   ],
   "files": [
-    "src"
+    "src",
+    "docs"
   ],
   "exports": {
     ".": {
@@ -65,5 +66,8 @@
   "bugs": {
     "url": "https://github.com/virgo-galaxy/virgo-design/issues"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "scripts": {
+    "prepack": "node ../../scripts/docs/package.mjs"
+  }
 }

@@ -11,3 +11,7 @@ cli/templates
 
 # NSH export files are content-addressed. Preserve their original bytes.
 apps/website/public/models
+
+# Generated only when packing public packages
+/packages/*/docs/
+/cli/docs/

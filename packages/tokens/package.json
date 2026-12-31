@@ -6,7 +6,8 @@
     "./dist/css/*.css"
   ],
   "files": [
-    "dist"
+    "dist",
+    "docs"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -81,7 +82,8 @@
   "scripts": {
     "clean": "node ./scripts/clean.mjs",
     "build": "pnpm run clean && tsc -p tsconfig.build.json && node ./scripts/generate-css.mjs",
-    "typecheck": "tsc -p tsconfig.json --noEmit"
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "node ../../scripts/docs/package.mjs"
   },
   "dependencies": {
     "@virgo-design/colors": "workspace:^",

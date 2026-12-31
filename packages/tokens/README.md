@@ -44,3 +44,7 @@ declarations for custom theme authors.
 
 See [token and theme architecture](../../docs/architecture/token-system.md) for ownership and
 contract rules. Official theme implementations live in `@virgo-design/themes`.
+
+## Offline documentation
+
+The npm archive includes `docs/index.json` with the package version and public entry points, plus `docs/README.md`. Read these files from the installed package directory. They are not runtime imports.

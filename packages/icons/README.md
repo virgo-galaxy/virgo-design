@@ -46,3 +46,7 @@ Edit canonical SVGs under this package's `icons/`, `brands/` or `artwork/` direc
 `pnpm gen:icons` from the repository root. Run `pnpm check:icons` to verify generated output.
 
 Asset sources and licenses: [Third-party notices](./THIRD_PARTY_NOTICES.md).
+
+## Offline documentation
+
+The npm archive includes `docs/index.json` with the package version and public entry points, plus `docs/README.md`. Read these files from the installed package directory. They are not runtime imports.

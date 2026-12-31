@@ -32,3 +32,7 @@ Import generators, color conversion functions, Virgo presets and public types fr
 
 Scales use steps 1–10. `generateColorScale` returns hex colors and preserves the normalized base
 color at step 6. Palette generation supports `oklch`, `hsl` and `hsv`.
+
+## Offline documentation
+
+The npm archive includes `docs/index.json` with the package version and public entry points, plus `docs/README.md`. Read these files from the installed package directory. They are not runtime imports.
