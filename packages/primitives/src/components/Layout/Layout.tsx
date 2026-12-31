@@ -1,13 +1,6 @@
-import {
-  createContext,
-  forwardRef,
-  useCallback,
-  useContext,
-  useId,
-  useLayoutEffect,
-  useRef,
-} from 'react';
+import { createContext, forwardRef, useCallback, useContext, useId, useRef } from 'react';
 
+import { useClientLayoutEffect } from '../../internal/hooks/useClientLayoutEffect';
 import { useControllableState } from '../../internal/hooks/useControllableState';
 import { composeRefs } from '../../internal/utils/composeRefs';
 import { inertAttribute } from '../../internal/utils/inert';
@@ -75,7 +68,7 @@ function useSidebarController({
   );
   const sidebarId = id ?? `vd-sidebar-${generatedId}`;
 
-  useLayoutEffect(() => {
+  useClientLayoutEffect(() => {
     if (value !== 'hidden') return;
     const sidebar = document.getElementById(sidebarId);
     if (
@@ -158,7 +151,7 @@ export const LayoutSidebarTrigger = forwardRef<HTMLButtonElement, LayoutSidebarT
     const triggerRef = useRef<HTMLButtonElement>(null);
     const registeredTriggers = context?.triggers;
 
-    useLayoutEffect(() => {
+    useClientLayoutEffect(() => {
       const button = triggerRef.current;
       if (!button || !registeredTriggers || action === 'hide' || action === 'collapse') return;
       const triggers = registeredTriggers.current;

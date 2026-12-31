@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createElement, version } from 'react';
 import { renderToString } from 'react-dom/server';
-import { Button } from '@virgo-design/ui';
+import { Button, Layout as StyledLayout } from '@virgo-design/ui';
 import { Button as PrimitiveButton, Collapsible, Carousel, Layout } from '@virgo-design/primitives';
 import { UserIcon } from '@virgo-design/icons';
 import { Sparkline } from '@virgo-design/charts/sparkline';
@@ -40,9 +40,14 @@ const hiddenContent = renderToString(
       createElement(Carousel.Item, { index: 1 }, 'Inactive'),
     ),
     createElement(Layout.Sidebar, { defaultState: 'hidden' }, 'Sidebar'),
+    createElement(
+      StyledLayout.Sidebar,
+      { defaultState: 'collapsed', collapsedWidth: 0 },
+      'Styled sidebar',
+    ),
   ),
 );
-assert.equal(hiddenContent.match(/\sinert=""/g)?.length, 3, hiddenContent);
+assert.equal(hiddenContent.match(/\sinert=""/g)?.length, 4, hiddenContent);
 const html = renderToString(
   createElement(
     'main',

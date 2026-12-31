@@ -6,12 +6,12 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from 'react';
 
+import { useClientLayoutEffect } from '../../internal/hooks/useClientLayoutEffect';
 import { useControllableState } from '../../internal/hooks/useControllableState';
 import { composeRefs } from '../../internal/utils/composeRefs';
 import type {
@@ -37,8 +37,6 @@ const DEFAULT_ALLOWED_EDGES = [
 const DEFAULT_SNAP_DIVISIONS = 12;
 const DOCK_PERSISTENCE_PREFIX = 'vd:dock';
 const DOCK_PERSISTENCE_VERSION = 'v1';
-const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
-
 function orientationForEdge(edge: DockEdge): DockOrientation {
   return edge === 'top' || edge === 'bottom' ? 'horizontal' : 'vertical';
 }
@@ -277,7 +275,7 @@ export const DockRoot = forwardRef<HTMLDivElement, DockRootProps>(function DockR
     null,
   );
 
-  useIsomorphicLayoutEffect(() => {
+  useClientLayoutEffect(() => {
     const root = rootRef.current;
     if (!pinned || !root) {
       setPinnedInsets(null);
@@ -363,7 +361,7 @@ export const DockRoot = forwardRef<HTMLDivElement, DockRootProps>(function DockR
   const persistedEdge = placement.edge;
   const persistedPosition = placement.position;
 
-  useIsomorphicLayoutEffect(() => {
+  useClientLayoutEffect(() => {
     if (
       controlledPlacement !== undefined ||
       !persistKey ||

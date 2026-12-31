@@ -2,11 +2,11 @@ import {
   type PointerEvent as ReactPointerEvent,
   type RefObject,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
 } from 'react';
 
+import { useClientLayoutEffect } from '../../internal/utils/useClientLayoutEffect';
 import { useLocale } from '../../locale/context/locale-context';
 import type {
   LayoutLength,
@@ -35,7 +35,7 @@ export function SidebarResizeHandle(props: Props) {
   const cleanup = useRef<(() => void) | null>(null);
   const keyboardWidth = useRef<number | null>(null);
   const [dragging, setDragging] = useState(false);
-  useLayoutEffect(() => {
+  useClientLayoutEffect(() => {
     latest.current = props;
   });
   useEffect(() => () => cleanup.current?.(), []);

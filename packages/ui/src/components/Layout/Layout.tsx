@@ -5,13 +5,13 @@ import {
   forwardRef,
   type JSX,
   useEffect,
-  useLayoutEffect,
   useRef,
   useState,
   version,
 } from 'react';
 
 import { useComposedRefs } from '../../internal/utils/composeRefs';
+import { useClientLayoutEffect } from '../../internal/utils/useClientLayoutEffect';
 import { useLocale } from '../../locale/context/locale-context';
 import { Surface } from '../Surface';
 import type {
@@ -180,7 +180,7 @@ function SidebarContents({
   state: LayoutSidebarState;
 }) {
   const current = useRef(state);
-  useLayoutEffect(() => {
+  useClientLayoutEffect(() => {
     current.current = state;
   }, [state]);
   useEffect(() => {

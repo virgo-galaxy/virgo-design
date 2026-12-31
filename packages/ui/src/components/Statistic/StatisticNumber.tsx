@@ -1,11 +1,10 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useRef } from 'react';
 
+import { useClientLayoutEffect } from '../../internal/utils/useClientLayoutEffect';
 import { Skeleton } from '../Skeleton';
 import type { StatisticAnimationOptions } from './Statistic.types';
 
 import styles from './Statistic.module.scss';
-
-const useClientLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 // Resolve elapsed time (x) to progress (y), matching the CSS cubic-bezier token.
 function decelerate(easing: string) {
