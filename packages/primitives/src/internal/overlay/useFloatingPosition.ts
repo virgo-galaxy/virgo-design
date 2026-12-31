@@ -17,12 +17,16 @@ export function useFloatingPosition({
   placement,
   offset,
   anchorRect,
+  alignOffset = 0,
+  alignItemSelector,
 }: {
   active: boolean;
   triggerRef: RefObject<HTMLElement | null>;
   contentRef: RefObject<HTMLElement | null>;
   placement: OverlayPlacement;
   offset: number;
+  alignOffset?: number | undefined;
+  alignItemSelector?: string | undefined;
   /** Optional virtual anchor; the trigger still supplies theme, direction and document. */
   anchorRect?: { left: number; top: number; width: number; height: number };
 }) {
@@ -50,6 +54,11 @@ export function useFloatingPosition({
     const content = contentRef.current;
     if (!anchor || !content) return;
 
+    // Capture the opening selection once. Keyboard navigation and scrolling must not move the panel.
+    const alignedItem = alignItemSelector
+      ? content.querySelector<HTMLElement>(alignItemSelector)
+      : null;
+    let initialScroll = true;
     const update = () => {
       const nextEnvironment = readPortalEnvironment(anchor);
       setEnvironment((previous) =>
@@ -132,6 +141,12 @@ export function useFloatingPosition({
         );
       }
 
+      const itemCenter =
+        alignedItem && content.contains(alignedItem)
+          ? content.scrollTop +
+            (alignedItem.getBoundingClientRect().top - rect.top) / scaleY +
+            alignedItem.offsetHeight / 2
+          : undefined;
       const next = positionOverlay(
         referenceRect,
         { width, height, top: rect.top, left: rect.left },
@@ -145,7 +160,16 @@ export function useFloatingPosition({
         nextEnvironment.direction,
         Boolean(arrow) && content.getAttribute('data-pointer-follow') !== 'true',
         arrowInset,
+        { alignOffset, itemCenter },
       );
+      if (
+        initialScroll &&
+        itemCenter !== undefined &&
+        (next.side === 'top' || next.side === 'bottom')
+      ) {
+        initialScroll = false;
+        content.scrollTop = itemCenter + next.top - referenceRect.top - referenceRect.height / 2;
+      }
       // Absolute arrow coordinates start inside the panel border, unlike viewport coordinates.
       next.arrowX -= content.clientLeft;
       next.arrowY -= content.clientTop;
@@ -185,7 +209,17 @@ export function useFloatingPosition({
       document.removeEventListener('animationend', updateAfterMotion, true);
       document.removeEventListener('transitionend', updateAfterMotion, true);
     };
-  }, [active, triggerRef, contentRef, placement, offset, anchorRect, containerRef]);
+  }, [
+    active,
+    triggerRef,
+    contentRef,
+    placement,
+    offset,
+    alignOffset,
+    alignItemSelector,
+    anchorRect,
+    containerRef,
+  ]);
 
   const style = {
     position: containerRef ? 'absolute' : 'fixed',

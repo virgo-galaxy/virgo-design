@@ -11,6 +11,30 @@ afterEach(() => {
 });
 
 describe('Tooltip UI', () => {
+  it('inherits hover delay through nested providers and accepts a local zero delay', () => {
+    vi.useFakeTimers();
+    render(
+      <Tooltip.Provider openDelay={350}>
+        <Tooltip.Provider arrow={false}>
+          <Tooltip>
+            <Tooltip.Trigger>First</Tooltip.Trigger>
+            <Tooltip.Content>Delayed</Tooltip.Content>
+          </Tooltip>
+          <Tooltip openDelay={0}>
+            <Tooltip.Trigger>Next</Tooltip.Trigger>
+            <Tooltip.Content>Immediate</Tooltip.Content>
+          </Tooltip>
+        </Tooltip.Provider>
+      </Tooltip.Provider>,
+    );
+    fireEvent.pointerEnter(screen.getByRole('button', { name: 'First' }));
+    act(() => vi.advanceTimersByTime(349));
+    expect(screen.queryByText('Delayed')).toBeNull();
+    act(() => vi.advanceTimersByTime(1));
+    expect(screen.getByText('Delayed')).toBeInTheDocument();
+    fireEvent.pointerEnter(screen.getByRole('button', { name: 'Next' }));
+    expect(screen.getByText('Immediate')).toBeInTheDocument();
+  });
   it('inherits presentation through portals and updates arrows without remounting content', () => {
     const example = (arrow: boolean) => (
       <Tooltip.Provider size="small" arrow={arrow}>

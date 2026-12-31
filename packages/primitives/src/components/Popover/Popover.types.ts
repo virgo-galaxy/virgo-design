@@ -32,5 +32,7 @@ export interface PopoverContentProps extends HTMLAttributes<HTMLDivElement> {
   placement?: PopoverPlacement;
   /** Space between the trigger and panel, in pixels. @default 8 */
   offset?: number;
+  /** Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down. */
+  alignOffset?: number;
 }
 export type PopoverCloseProps = ButtonHTMLAttributes<HTMLButtonElement>;

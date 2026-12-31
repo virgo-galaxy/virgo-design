@@ -1,8 +1,10 @@
 import type {
   SelectContentProps as PrimitiveSelectContentProps,
+  SelectGroupProps as PrimitiveSelectGroupProps,
   SelectMultipleProps as PrimitiveSelectMultipleProps,
   SelectOptionProps as PrimitiveSelectOptionProps,
   SelectProps as PrimitiveSelectProps,
+  SelectSeparatorProps as PrimitiveSelectSeparatorProps,
   SelectTriggerProps as PrimitiveSelectTriggerProps,
 } from '@virgo-design/primitives';
 import type { AriaAttributes, ReactNode } from 'react';
@@ -59,3 +61,9 @@ export interface SelectOptionProps extends Omit<PrimitiveSelectOptionProps, 'chi
   /** Semantic color for the selected value and removable selected tag; dropdown rows stay neutral. */
   intent?: TagIntent | undefined;
 }
+
+export interface SelectGroupProps extends PrimitiveSelectGroupProps {
+  /** Visible group heading used as the accessible name by default. */
+  label?: ReactNode;
+}
+export type SelectSeparatorProps = PrimitiveSelectSeparatorProps;

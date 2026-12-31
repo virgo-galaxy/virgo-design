@@ -11,8 +11,10 @@ const Root = forwardRef<HTMLDivElement, TooltipProps>(function Tooltip(
   { className, ...props },
   ref,
 ) {
+  const presentation = useTooltipPresentation();
   return (
     <PrimitiveTooltip
+      openDelay={presentation.openDelay ?? 100}
       {...props}
       ref={ref}
       className={[styles.root, className].filter(Boolean).join(' ')}

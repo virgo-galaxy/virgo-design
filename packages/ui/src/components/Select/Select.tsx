@@ -7,15 +7,18 @@ import {
   isValidElement,
   type ReactNode,
   useContext,
+  useId,
   useMemo,
 } from 'react';
 
 import { useLocale } from '../../locale/context/locale-context';
 import type {
   SelectContentProps,
+  SelectGroupProps,
   SelectMultipleProps,
   SelectOptionProps,
   SelectProps,
+  SelectSeparatorProps,
   SelectTriggerProps,
 } from './Select.types';
 
@@ -293,3 +296,41 @@ export const SelectOption = forwardRef<HTMLDivElement, SelectOptionProps>(functi
 });
 
 SelectOption.displayName = 'Select.Option';
+
+export const SelectGroup = forwardRef<HTMLDivElement, SelectGroupProps>(function SelectGroup(
+  { label, children, className, ...props },
+  ref,
+) {
+  const id = useId();
+  return (
+    <PrimitiveSelect.Group
+      {...props}
+      ref={ref}
+      data-slot="group"
+      aria-labelledby={
+        props['aria-labelledby'] ?? (label != null && !props['aria-label'] ? id : undefined)
+      }
+      className={joinClassNames(styles.group, className)}
+    >
+      {label != null && (
+        <div id={id} data-slot="group-label" className={styles.groupLabel}>
+          {label}
+        </div>
+      )}
+      {children}
+    </PrimitiveSelect.Group>
+  );
+});
+
+export const SelectSeparator = forwardRef<HTMLDivElement, SelectSeparatorProps>(
+  function SelectSeparator({ className, ...props }, ref) {
+    return (
+      <PrimitiveSelect.Separator
+        {...props}
+        ref={ref}
+        data-slot="separator"
+        className={joinClassNames(styles.separator, className)}
+      />
+    );
+  },
+);

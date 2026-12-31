@@ -305,7 +305,16 @@ export const TooltipTrigger = forwardRef<HTMLButtonElement, TooltipTriggerProps>
 
 export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
   function TooltipContent(
-    { placement = 'top', offset = 8, anchorRef, style, onPointerEnter, onPointerLeave, ...props },
+    {
+      placement = 'top',
+      offset = 8,
+      alignOffset,
+      anchorRef,
+      style,
+      onPointerEnter,
+      onPointerLeave,
+      ...props
+    },
     ref,
   ) {
     const context = useTooltip();
@@ -331,6 +340,7 @@ export const TooltipContent = forwardRef<HTMLDivElement, TooltipContentProps>(
       contentRef: context.contentRef,
       placement,
       offset,
+      alignOffset,
     });
     const motionStyle = {
       '--tooltip-handoff-x': `${context.transition.from ? context.transition.from.left - Number(floating.style.left) : 0}px`,

@@ -6,6 +6,24 @@ describe('Overlay positioning', () => {
   const anchor = { left: 400, top: 300, width: 100, height: 40 };
   const menu = { left: 0, top: 0, width: 160, height: 120 };
   const viewport = { width: 1000, height: 800 };
+  it('shifts the cross axis before clamping, including after a flip', () => {
+    const placement = (side: PhysicalPlacement, alignOffset: number) =>
+      positionOverlay({ ...anchor, left: 940 }, menu, viewport, side, 6, 'ltr', false, 20, {
+        alignOffset,
+      });
+    expect(placement('rightTop', -4)).toMatchObject({ side: 'left', top: 296 });
+    expect(placement('rightTop', -500).top).toBe(8);
+    expect(placement('bottomRight', 99).left).toBe(832);
+    expect(placement('topRight', -120).left).toBe(760);
+  });
+
+  it('can align a selected item to the trigger center, clamped to the viewport', () => {
+    const align = (itemCenter: number) =>
+      positionOverlay(anchor, menu, viewport, 'bottomEnd', 4, 'ltr', false, 20, { itemCenter });
+    expect(align(90)).toMatchObject({ top: 230, left: 340 });
+    expect(align(500).top).toBe(8);
+  });
+
   it('mirrors logical Start/End in RTL while keeping physical placements unchanged', () => {
     expect(positionOverlay(anchor, menu, viewport, 'bottomStart', 8, 'ltr').left).toBe(400);
     expect(positionOverlay(anchor, menu, viewport, 'bottomStart', 8, 'rtl').left).toBe(340);

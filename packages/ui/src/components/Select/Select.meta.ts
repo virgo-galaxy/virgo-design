@@ -31,6 +31,8 @@ export const selectMetadata = {
     { name: 'value', description: 'Selected option label or placeholder.' },
     { name: 'indicator', description: 'Chevron that communicates disclosure state.' },
     { name: 'content', description: 'Popup listbox containing available options.' },
+    { name: 'group', description: 'Optional named set of related choices.' },
+    { name: 'separator', description: 'Decorative divider skipped by keyboard navigation.' },
     { name: 'option', description: 'Selectable item with a checkbox in multiple mode.' },
     { name: 'check', description: 'Selected-option indicator.' },
   ],

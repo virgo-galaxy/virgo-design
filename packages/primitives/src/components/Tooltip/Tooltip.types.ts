@@ -34,4 +34,6 @@ export interface TooltipContentProps extends HTMLAttributes<HTMLDivElement> {
   placement?: TooltipPlacement;
   /** Gap between the trigger and popup in pixels. @default 8 */
   offset?: number;
+  /** Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down. */
+  alignOffset?: number;
 }

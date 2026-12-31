@@ -363,3 +363,30 @@ it('customizes selected rendering and indicator slots without changing option na
   expect(screen.getByTestId('selection')).toHaveTextContent('docs: Docs');
   expect(screen.getByRole('button', { name: 'Item' })).toHaveFocus();
 });
+
+it('labels groups and navigates across dividers without changing the selected label', async () => {
+  const user = userEvent.setup();
+  render(
+    <Select defaultValue="en">
+      <Select.Trigger />
+      <Select.Content alignItemWithTrigger alignOffset={-4}>
+        <Select.Group label="Recent">
+          <Select.Option value="en">English</Select.Option>
+        </Select.Group>
+        <Select.Separator />
+        <Select.Group aria-label="More">
+          <Select.Option disabled value="fr">
+            French
+          </Select.Option>
+          <Select.Option value="ja">Japanese</Select.Option>
+        </Select.Group>
+      </Select.Content>
+    </Select>,
+  );
+  await user.click(screen.getByRole('button', { name: 'English' }));
+  expect(screen.getByRole('group', { name: 'Recent' })).toBeInTheDocument();
+  expect(screen.getByRole('group', { name: 'More' })).toBeInTheDocument();
+  expect(screen.getAllByRole('option')).toHaveLength(3);
+  await user.keyboard('{ArrowDown}{Enter}');
+  expect(screen.getByRole('button', { name: 'Japanese' })).toHaveFocus();
+});

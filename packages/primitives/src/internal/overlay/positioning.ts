@@ -39,6 +39,7 @@ export function positionOverlay(
   direction: 'ltr' | 'rtl' = 'ltr',
   arrow = false,
   arrowInset = 20,
+  { alignOffset = 0, itemCenter }: { alignOffset?: number; itemCenter?: number | undefined } = {},
 ) {
   const margin = 8;
   const side = (['bottom', 'top', 'left', 'right'] as const).find((value) =>
@@ -65,7 +66,11 @@ export function positionOverlay(
   const resolved: Side =
     extent > space[side] && space[opposite[side]] > space[side] ? opposite[side] : side;
   const vertical = resolved === 'top' || resolved === 'bottom';
-  const maxHeight = Math.max(0, vertical ? space[resolved] : viewport.height - margin * 2);
+  const alignItem = vertical && itemCenter !== undefined;
+  const maxHeight = Math.max(
+    0,
+    vertical && !alignItem ? space[resolved] : viewport.height - margin * 2,
+  );
   const height = Math.min(menu.height, maxHeight);
   const width = Math.min(menu.width, viewport.width - margin * 2);
   let left = vertical
@@ -86,6 +91,9 @@ export function positionOverlay(
       : alignment === 'Bottom'
         ? anchor.top + anchor.height - height
         : anchor.top + (anchor.height - height) / 2;
+  if (vertical) left += alignOffset;
+  else top += alignOffset;
+  if (alignItem) top = anchor.top + anchor.height / 2 - itemCenter;
   left = Math.max(margin, Math.min(left, viewport.width - width - margin));
   top = Math.max(margin, Math.min(top, viewport.height - height - margin));
   // Leave room for the rotated arrow's base beside the panel's rounded corners.

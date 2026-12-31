@@ -19,10 +19,12 @@ import { useFloatingPosition } from '../../internal/overlay/useFloatingPosition'
 import { composeRefs } from '../../internal/utils/composeRefs';
 import type {
   SelectContentProps,
+  SelectGroupProps,
   SelectMultipleProps,
   SelectOptionProps,
   SelectProps,
   SelectRemoveProps,
+  SelectSeparatorProps,
   SelectState,
   SelectTriggerProps,
 } from './Select.types';
@@ -324,7 +326,15 @@ function focusOptionAtIndex(options: HTMLElement[], index: number) {
 }
 
 export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(function SelectContent(
-  { onKeyDown, placement = 'bottomStart', offset = 4, style, ...props },
+  {
+    onKeyDown,
+    placement = 'bottomStart',
+    offset = 4,
+    alignOffset,
+    alignItemWithTrigger = false,
+    style,
+    ...props
+  },
   forwardedRef,
 ) {
   const context = useSelectContext('SelectContent');
@@ -335,6 +345,10 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
     contentRef,
     placement,
     offset,
+    alignOffset,
+    alignItemSelector: alignItemWithTrigger
+      ? '[role="option"][data-selected="true"]:not([data-disabled="true"])'
+      : undefined,
   });
   const typeaheadRef = useRef('');
   const typeaheadTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -520,3 +534,15 @@ export const SelectOption = forwardRef<HTMLDivElement, SelectOptionProps>(functi
 });
 
 SelectOption.displayName = 'Select.Option';
+
+export const SelectGroup = forwardRef<HTMLDivElement, SelectGroupProps>(
+  function SelectGroup(props, ref) {
+    return <div {...props} ref={ref} role="group" />;
+  },
+);
+
+export const SelectSeparator = forwardRef<HTMLDivElement, SelectSeparatorProps>(
+  function SelectSeparator(props, ref) {
+    return <div {...props} ref={ref} role="presentation" aria-hidden="true" />;
+  },
+);

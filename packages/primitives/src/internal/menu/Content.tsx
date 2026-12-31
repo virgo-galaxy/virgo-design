@@ -8,7 +8,7 @@ import { useMenu } from './context';
 import type { MenuContentProps } from './types';
 
 export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(function MenuContent(
-  { placement, offset, onKeyDown, onPointerEnter, onPointerLeave, style, ...props },
+  { placement, offset, alignOffset, onKeyDown, onPointerEnter, onPointerLeave, style, ...props },
   ref,
 ) {
   const menu = useMenu();
@@ -20,6 +20,7 @@ export const MenuContent = forwardRef<HTMLDivElement, MenuContentProps>(function
     triggerRef: trigger,
     contentRef: menu.contentRef,
     placement: placement ?? (isSub ? (rtl ? 'leftTop' : 'rightTop') : 'bottomStart'),
+    alignOffset,
     offset: offset ?? (menu.mode === 'context' ? 0 : isSub ? 4 : 8),
     ...(menu.point ? { anchorRect: menu.point } : {}),
   });

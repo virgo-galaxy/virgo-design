@@ -68,6 +68,10 @@ export interface SelectContentProps extends HTMLAttributes<HTMLDivElement> {
   placement?: OverlayPlacement;
   /** Gap between the trigger and popup in pixels. */
   offset?: number;
+  /** Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down. */
+  alignOffset?: number;
+  /** Center the opening selection on the trigger for vertical placements when space permits. */
+  alignItemWithTrigger?: boolean;
 }
 
 export interface SelectOptionProps extends HTMLAttributes<HTMLDivElement> {
@@ -76,3 +80,6 @@ export interface SelectOptionProps extends HTMLAttributes<HTMLDivElement> {
   /** Excludes the option from selection and keyboard navigation. */
   disabled?: boolean | undefined;
 }
+
+export type SelectGroupProps = HTMLAttributes<HTMLDivElement>;
+export type SelectSeparatorProps = Omit<HTMLAttributes<HTMLDivElement>, 'children'>;

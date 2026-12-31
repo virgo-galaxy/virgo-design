@@ -15,6 +15,8 @@ export type TooltipTone = 'default' | 'brand' | 'success' | 'warning' | 'danger'
 export interface TooltipProviderProps {
   /** Tooltips sharing these presentation defaults. */
   children: ReactNode;
+  /** Default hover delay in milliseconds. Keyboard focus opens immediately. */
+  openDelay?: number;
   /** Default content density for descendant tooltips, including built-in control hints. */
   size?: TooltipSize;
   /** Default arrow visibility for descendant tooltips. */

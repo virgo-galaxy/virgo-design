@@ -467,3 +467,22 @@
     animation-duration: var(--vd-duration-0);
   }
 }
+
+.group {
+  @include option-highlight.viewport;
+  min-width: 0;
+}
+
+.groupLabel {
+  padding: var(--vd-spacing-4) var(--select-padding-inline);
+  color: var(--vd-text-tertiary);
+  font-family: var(--select-font-family);
+  font-size: var(--select-font-size);
+  font-weight: var(--vd-font-weight-500);
+}
+
+.separator {
+  height: var(--vd-border-width-1);
+  margin: var(--vd-spacing-4) var(--select-padding-inline);
+  background: var(--vd-border-default);
+}

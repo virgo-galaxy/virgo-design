@@ -255,6 +255,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
     {
       placement = 'bottomStart',
       offset = 8,
+      alignOffset,
       style,
       onKeyDown,
       onPointerEnter,
@@ -275,6 +276,7 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
       contentRef,
       placement,
       offset,
+      alignOffset,
     });
     useLayoutEffect(() => {
       if (open && floating.positioned && focusOnOpen.current && context.autoFocus)

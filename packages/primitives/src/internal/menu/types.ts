@@ -23,6 +23,8 @@ export interface MenuContentProps extends HTMLAttributes<HTMLDivElement> {
   placement?: OverlayPlacement;
   /** Distance in pixels between the anchor and popup. */
   offset?: number;
+  /** Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down. */
+  alignOffset?: number;
 }
 export interface MenuItemProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onSelect'> {
   /** Cancel selection with event.preventDefault(). */
