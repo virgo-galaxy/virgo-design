@@ -1,3 +1,4 @@
+@use '../../internal/form/appearance';
 .root {
   appearance: none;
   padding: 0;
@@ -13,10 +14,7 @@
   accent-color: var(--vd-brand-primary);
   cursor: pointer;
   background: transparent;
-  color-scheme: light;
-  :global([data-theme='dark']) & {
-    color-scheme: dark;
-  }
+  color-scheme: var(--virgo-native-color-scheme, light);
   &::-webkit-slider-runnable-track {
     height: var(--vd-spacing-4);
     border-radius: var(--vd-indicator-radius, var(--vd-radius-full));

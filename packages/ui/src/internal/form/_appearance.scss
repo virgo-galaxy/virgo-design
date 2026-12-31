@@ -1,0 +1,8 @@
+// Inheritance follows the closest appearance boundary, including portalled controls.
+:global([data-theme='light']) {
+  --virgo-native-color-scheme: light;
+}
+
+:global([data-theme='dark']) {
+  --virgo-native-color-scheme: dark;
+}

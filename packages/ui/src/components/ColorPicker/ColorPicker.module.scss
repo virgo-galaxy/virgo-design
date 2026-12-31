@@ -1,3 +1,4 @@
+@use '../../internal/form/appearance';
 @use '../../internal/form/control-size';
 @use '../../internal/overlay/panel';
 
@@ -28,12 +29,8 @@
   background: var(--vd-surface-default);
   font-family: var(--vd-font-family-sans);
   font-size: var(--color-font-size);
-  color-scheme: light;
+  color-scheme: var(--virgo-native-color-scheme, light);
   cursor: pointer;
-
-  :global([data-theme='dark']) & {
-    color-scheme: dark;
-  }
 
   &:disabled {
     border-style: var(--vd-disabled-border-style, solid);

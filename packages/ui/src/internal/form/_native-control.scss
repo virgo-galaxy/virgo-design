@@ -1,3 +1,4 @@
+@use 'appearance';
 @use 'control-focus';
 @use 'control-size';
 @use 'control-hover';
@@ -20,7 +21,7 @@
   letter-spacing: var(--vd-typography-ui-body-medium-letter-spacing, inherit);
   font-size: var(--native-control-font-size);
   line-height: var(--vd-typography-ui-body-medium-line-height);
-  color-scheme: light;
+  color-scheme: var(--virgo-native-color-scheme, light);
   @include control-hover.transition;
   &:hover:not(:disabled):not([data-disabled='true']):not(:has(:disabled)):not(:focus-within):not(
       [data-state='open']
@@ -52,8 +53,5 @@
   }
   &[readonly] {
     background: var(--vd-surface-secondary);
-  }
-  :global([data-theme='dark']) & {
-    color-scheme: dark;
   }
 }
