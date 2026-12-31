@@ -54,7 +54,7 @@ const Trigger = forwardRef<HTMLButtonElement, DropdownTriggerProps>(
     const { size } = useContext(UIContext);
     if (render) {
       return (
-        <PrimitiveDropdown.Trigger {...props} ref={ref} render={render}>
+        <PrimitiveDropdown.Trigger {...props} ref={ref} className={className} render={render}>
           {children}
         </PrimitiveDropdown.Trigger>
       );

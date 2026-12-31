@@ -14,6 +14,7 @@ describe('Dropdown UI', () => {
     render(
       <Dropdown>
         <Dropdown.Trigger
+          className="custom-action"
           ref={ref}
           render={(props) => (
             <Button {...props} variant="outline">
@@ -28,6 +29,7 @@ describe('Dropdown UI', () => {
     );
     const trigger = screen.getByRole('button', { name: 'Sorting' });
     expect(ref.current).toBe(trigger);
+    expect(trigger).toHaveClass('custom-action');
     expect(trigger.className).not.toContain('trigger');
     await user.hover(trigger);
     expect(screen.queryByRole('menu')).toBeNull();
