@@ -205,12 +205,13 @@
 }
 
 .list[data-variant='plain'] .tab[aria-selected='true'] {
-  color: var(--vd-brand-primary);
+  font-weight: var(--vd-font-weight-600);
+  color: var(--vd-brand-link);
   background: transparent;
 }
 
 .list[data-variant='plain'] .tab[aria-selected='true']:hover:not(:disabled) {
-  color: var(--vd-brand-primary);
+  color: var(--vd-brand-link);
   background: var(--vd-fill-hover);
 }
 

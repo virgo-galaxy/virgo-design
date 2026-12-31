@@ -148,9 +148,13 @@
   margin-block-start: var(--vd-spacing-4);
   padding: var(--vd-spacing-0);
   border: 0;
-  color: var(--toast-accent);
+  color: var(--vd-brand-link);
   background: transparent;
   font: inherit;
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: var(--vd-spacing-2);
+  }
   font-weight: var(--vd-control-font-weight, var(--vd-typography-ui-label-medium-font-weight));
 
   &:focus-visible {

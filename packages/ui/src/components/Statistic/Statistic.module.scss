@@ -63,9 +63,9 @@
 }
 
 .trend[data-intent='positive'] {
-  color: var(--vd-status-success-accent);
+  color: var(--vd-status-success-text);
 }
 
 .trend[data-intent='negative'] {
-  color: var(--vd-status-danger-accent);
+  color: var(--vd-status-danger-text);
 }
