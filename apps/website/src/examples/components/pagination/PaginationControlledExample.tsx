@@ -32,7 +32,7 @@ export default function App() {
             if (value === 'left' || value === 'center' || value === 'right') setAlign(value);
           }}
         >
-          <Select.Trigger aria-label={t('examples.pagination.copy.paginationAlignment')} />
+          <Select.Trigger aria-description={t('examples.pagination.copy.paginationAlignment')} />
           <Select.Content>
             <Select.Option value="left">{t('examples.pagination.copy.left')}</Select.Option>
             <Select.Option value="center">{t('examples.pagination.copy.center')}</Select.Option>
