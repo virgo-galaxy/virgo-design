@@ -487,7 +487,7 @@ export const componentRoutes = [
   {
     id: 'carousel',
     group: 'data-display',
-    index: '51',
+    index: '33',
     name: 'Carousel',
     category: 'Data Display',
     path: '/components/carousel',
@@ -498,7 +498,7 @@ export const componentRoutes = [
   {
     id: 'empty',
     group: 'data-display',
-    index: '33',
+    index: '34',
     name: 'Empty',
     category: 'Data Display',
     path: '/components/empty',
@@ -509,7 +509,7 @@ export const componentRoutes = [
   {
     id: 'popover',
     group: 'data-display',
-    index: '34',
+    index: '35',
     name: 'Popover',
     category: 'Data Display',
     path: '/components/popover',
@@ -520,7 +520,7 @@ export const componentRoutes = [
   {
     id: 'statistic',
     group: 'data-display',
-    index: '52',
+    index: '36',
     name: 'Statistic',
     category: 'Data Display',
     path: '/components/statistic',
@@ -533,7 +533,7 @@ export const componentRoutes = [
   {
     id: 'table',
     group: 'data-display',
-    index: '35',
+    index: '37',
     name: 'Table',
     category: 'Data Display',
     path: '/components/table',
@@ -544,7 +544,7 @@ export const componentRoutes = [
   {
     id: 'tag',
     group: 'data-display',
-    index: '36',
+    index: '38',
     name: 'Tag',
     category: 'Data Display',
     path: '/components/tag',
@@ -555,7 +555,7 @@ export const componentRoutes = [
   {
     id: 'timeline',
     group: 'data-display',
-    index: '37',
+    index: '39',
     name: 'Timeline',
     category: 'Data Display',
     path: '/components/timeline',
@@ -566,7 +566,7 @@ export const componentRoutes = [
   {
     id: 'tooltip',
     group: 'data-display',
-    index: '38',
+    index: '40',
     name: 'Tooltip',
     category: 'Data Display',
     path: '/components/tooltip',
@@ -577,7 +577,7 @@ export const componentRoutes = [
   {
     id: 'alert',
     group: 'feedback',
-    index: '39',
+    index: '41',
     name: 'Alert',
     category: 'Feedback',
     path: '/components/alert',
@@ -588,7 +588,7 @@ export const componentRoutes = [
   {
     id: 'dialog',
     group: 'feedback',
-    index: '40',
+    index: '42',
     name: 'Dialog',
     category: 'Feedback',
     path: '/components/dialog',
@@ -599,7 +599,7 @@ export const componentRoutes = [
   {
     id: 'drawer',
     group: 'feedback',
-    index: '41',
+    index: '43',
     name: 'Drawer',
     category: 'Feedback',
     path: '/components/drawer',
@@ -610,7 +610,7 @@ export const componentRoutes = [
   {
     id: 'progress',
     group: 'feedback',
-    index: '42',
+    index: '44',
     name: 'Progress',
     category: 'Feedback',
     path: '/components/progress',
@@ -621,7 +621,7 @@ export const componentRoutes = [
   {
     id: 'result',
     group: 'feedback',
-    index: '53',
+    index: '45',
     name: 'Result',
     category: 'Feedback',
     path: '/components/result',
@@ -632,7 +632,7 @@ export const componentRoutes = [
   {
     id: 'skeleton',
     group: 'feedback',
-    index: '43',
+    index: '46',
     name: 'Skeleton',
     category: 'Feedback',
     path: '/components/skeleton',
@@ -643,7 +643,7 @@ export const componentRoutes = [
   {
     id: 'spinner',
     group: 'feedback',
-    index: '44',
+    index: '47',
     name: 'Spinner',
     category: 'Feedback',
     path: '/components/spinner',
@@ -654,7 +654,7 @@ export const componentRoutes = [
   {
     id: 'toast',
     group: 'feedback',
-    index: '45',
+    index: '48',
     name: 'Toast',
     category: 'Feedback',
     path: '/components/toast',
@@ -665,7 +665,7 @@ export const componentRoutes = [
   {
     id: 'command',
     group: 'actions',
-    index: '46',
+    index: '49',
     name: 'Command',
     category: 'Actions',
     path: '/components/command',
@@ -676,7 +676,7 @@ export const componentRoutes = [
   {
     id: 'context-menu',
     group: 'actions',
-    index: '47',
+    index: '50',
     name: 'ContextMenu',
     category: 'Actions',
     path: '/components/context-menu',
@@ -689,7 +689,7 @@ export const componentRoutes = [
   {
     id: 'floating-action',
     group: 'actions',
-    index: '48',
+    index: '51',
     name: 'FloatingAction',
     category: 'Actions',
     path: '/components/floating-action',
@@ -702,7 +702,7 @@ export const componentRoutes = [
   {
     id: 'menu',
     group: 'actions',
-    index: '49',
+    index: '52',
     name: 'Menu',
     category: 'Actions',
     path: '/components/menu',
@@ -715,7 +715,7 @@ export const componentRoutes = [
   {
     id: 'menubar',
     group: 'actions',
-    index: '50',
+    index: '53',
     name: 'Menubar',
     category: 'Actions',
     path: '/components/menubar',
