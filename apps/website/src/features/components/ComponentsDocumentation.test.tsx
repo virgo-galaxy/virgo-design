@@ -12,9 +12,8 @@ import { AppearanceContext } from '@/shared/theme/appearance-context';
 import { componentGroups, componentRoutes } from './app/componentRoutes';
 import { ComponentsDocumentation } from './ComponentsDocumentation';
 
-vi.mock('@/generated/api-reference.generated', () => ({
+vi.mock('@/generated/component-api-reference.generated', () => ({
   componentApiReference: {},
-  primitiveApiReference: {},
 }));
 
 vi.mock('@/components/docs/ApiReference', () => ({

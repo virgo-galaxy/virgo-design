@@ -11,8 +11,10 @@ import { AppearanceContext } from '@/shared/theme/appearance-context';
 
 import { AppRouter } from './AppRouter';
 
-vi.mock('@/generated/api-reference.generated', () => ({
+vi.mock('@/generated/component-api-reference.generated', () => ({
   componentApiReference: {},
+}));
+vi.mock('@/generated/primitive-api-reference.generated', () => ({
   primitiveApiReference: {},
 }));
 
@@ -29,6 +31,7 @@ function CurrentPath() {
 beforeAll(async () => {
   await Promise.all([
     import('@/features/components/ComponentsDocumentation'),
+    import('@/features/primitives/PrimitiveDetailPage'),
     import('../relationships/DocumentationRelationships'),
   ]);
 }, 30_000);
