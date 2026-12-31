@@ -1,19 +1,66 @@
 import { SearchIcon } from '@virgo-design/icons';
-import { Input } from '@virgo-design/ui';
+import { Button, Command } from '@virgo-design/ui';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { routeIcons } from '@/routes';
+import { useAppNavigation } from '@/routes/navigation';
+
+import { registerSearchShortcut, searchPages } from './page-search';
 
 import * as styles from './HeaderSearch.css';
 
-export function HeaderSearch() {
-  const { t } = useTranslation();
+export function HeaderSearch({ canVisit }: { canVisit: (key: string) => boolean }) {
+  const { t, i18n } = useTranslation();
+  const english = i18n.getFixedT('en-US');
+  const navigate = useAppNavigation();
+  const [open, setOpen] = useState(false);
+  const label = t('app.searchPlaceholder');
+
+  useEffect(() => registerSearchShortcut(() => setOpen(true)), []);
+
+  function select(path: string) {
+    setOpen(false);
+    void navigate(path);
+  }
 
   return (
-    <Input
-      rootClassName={styles.search!}
-      suffix={<SearchIcon />}
-      aria-label={t('app.searchPlaceholder')}
-      placeholder={t('app.searchPlaceholder')}
-      size="medium"
-    />
+    <>
+      <Button
+        className={styles.search!}
+        variant="secondary"
+        trailingIcon={<SearchIcon />}
+        aria-label={label}
+        aria-haspopup="dialog"
+        aria-keyshortcuts="Meta+K Control+K"
+        onClick={() => setOpen(true)}
+      >
+        {label}
+      </Button>
+      <Command.Dialog open={open} onOpenChange={setOpen} aria-label={label}>
+        <Command.Input autoFocus aria-label={label} placeholder={label} />
+        <Command.List aria-label={label}>
+          <Command.Empty>{t('app.searchEmpty')}</Command.Empty>
+          {open &&
+            searchPages(canVisit).map((page) => {
+              const group = page.group!;
+              const Icon = routeIcons[page.icon ?? group.icon];
+              const key = page.key === 'work.task-cards' ? 'app.taskCards' : page.labelKey;
+
+              return (
+                <Command.Item
+                  key={page.key}
+                  value={page.path}
+                  keywords={[t(group.labelKey), english(key), english(group.labelKey)]}
+                  icon={<Icon />}
+                  onSelect={select}
+                >
+                  {t(key)}
+                </Command.Item>
+              );
+            })}
+        </Command.List>
+      </Command.Dialog>
+    </>
   );
 }

@@ -83,6 +83,7 @@ export function AppLayout({ settingsActions }: { settingsActions?: ReactNode }) 
                 {t('app.skipToContent')}
               </a>
               <Navbar
+                canVisit={(key) => canVisitRoute(user, key)}
                 preferences={preferences}
                 updatePreferences={updatePreferences}
                 theme={appearance}

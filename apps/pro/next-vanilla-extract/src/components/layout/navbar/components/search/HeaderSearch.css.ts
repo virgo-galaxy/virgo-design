@@ -1,25 +1,28 @@
-import { style } from '@vanilla-extract/css';
-import { vanillaExtractContract as tokens } from '@virgo-design/tokens/vanilla-extract';
+import { globalStyle, style } from '@vanilla-extract/css';
 
 export const search = style({
   width: 'var(--pro-search-width, 280px)',
   marginInlineStart: 'auto',
+  minWidth: 0,
   selectors: {
-    '&[data-size=medium]': {
-      vars: {
-        '--input-padding-inline': tokens['--vd-spacing-12'],
-        '--input-background': tokens['--vd-surface-secondary'],
-        '--input-border': 'transparent',
-        '--input-border-hover': 'transparent',
-      },
-    },
+    '&[data-size=medium]': { justifyContent: 'space-between' },
   },
   '@media': {
     '(max-width: 900px)': {
       width: '230px',
     },
     '(max-width: 640px)': {
-      width: '100%',
+      width: 'var(--vd-sizing-36)',
+      selectors: {
+        '&[data-size=medium]': { justifyContent: 'center', paddingInline: 0 },
+      },
     },
   },
+});
+
+globalStyle(`${search} [data-slot="label"]`, {
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+  '@media': { '(max-width: 640px)': { display: 'none' } },
 });

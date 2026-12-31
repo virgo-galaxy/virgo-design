@@ -2,11 +2,16 @@
   width: var(--pro-search-width, 280px);
   margin-inline-start: auto;
 
+  min-width: 0;
+
   &[data-size='medium'] {
-    --input-padding-inline: var(--vd-spacing-12);
-    --input-background: var(--vd-surface-secondary);
-    --input-border: transparent;
-    --input-border-hover: transparent;
+    justify-content: space-between;
+  }
+
+  [data-slot='label'] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 
@@ -17,7 +22,13 @@
 }
 
 @media (max-width: 640px) {
-  .search {
-    width: 100%;
+  .search[data-size='medium'] {
+    width: var(--vd-sizing-36);
+    justify-content: center;
+    padding-inline: 0;
+
+    [data-slot='label'] {
+      display: none;
+    }
   }
 }

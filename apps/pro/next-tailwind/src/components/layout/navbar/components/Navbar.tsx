@@ -9,6 +9,7 @@ import { HeaderBrand } from './brand/HeaderBrand';
 import { HeaderSearch } from './search/HeaderSearch';
 
 export function Navbar({
+  canVisit,
   preferences,
   updatePreferences,
   theme,
@@ -19,6 +20,7 @@ export function Navbar({
   accountMenu,
   settingsTrigger,
 }: {
+  canVisit: (key: string) => boolean;
   preferences: AppPreferences;
   updatePreferences: (patch: Partial<AppPreferences>) => void;
   theme: 'light' | 'dark';
@@ -81,7 +83,7 @@ export function Navbar({
         </Toolbar>
       }
     >
-      <HeaderSearch />
+      <HeaderSearch canVisit={canVisit} />
     </Layout.Header>
   );
 }
