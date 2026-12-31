@@ -23,7 +23,7 @@ export function PortalProvider({ containerRef, children }: PortalProviderProps) 
   const [target, setTarget] = useState<HTMLElement | null>(null);
   useEffect(() => {
     setTarget(containerRef.current);
-  });
+  }, [containerRef, children]);
   const container = useMemo(() => ({ current: target }), [target]);
   return (
     <PortalContainerContext.Provider value={container}>{children}</PortalContainerContext.Provider>
