@@ -16,6 +16,11 @@
     padding: var(--vd-spacing-32);
   }
 
+  .steps-hero-content {
+    width: min(100%, 26rem);
+    padding: var(--vd-spacing-12);
+  }
+
   /* Tabs specimen */
   .tabs-hero-specimen {
     min-height: 360px;
@@ -177,10 +182,13 @@
   }
 
   .specimen-toolbar {
+    flex-wrap: wrap;
+    gap: var(--vd-spacing-4) var(--vd-spacing-12);
     border-bottom: var(--vd-stroke-width, var(--vd-border-width-1)) solid var(--vd-border-subtle);
   }
 
   .specimen-toolbar code {
+    overflow-wrap: anywhere;
     color: var(--vd-brand-link);
   }
 

@@ -29,7 +29,7 @@ export function StepsPage() {
               <code>Steps</code>
             </ReferenceSpecimen.Toolbar>
             <ReferenceSpecimen.Stage>
-              <div className="hero-content">
+              <div className="steps-hero-content">
                 <Reference />
               </div>
             </ReferenceSpecimen.Stage>

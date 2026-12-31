@@ -6,4 +6,15 @@
   .root {
     flex-direction: column;
   }
+
+  .root [data-slot='trigger'] > [data-slot='label'] {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--vd-spacing-12);
+    row-gap: var(--vd-spacing-4);
+  }
+
+  .root [data-slot='indicator'] {
+    grid-row: span 2;
+  }
 }
