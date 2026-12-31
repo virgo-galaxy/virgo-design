@@ -23,6 +23,10 @@ For a language switch, open a picker or drawer, switch while it is open, then in
 built-in controls and application text. Repeat after navigation and refresh. Check wrapping and
 font fallback with long real labels. Follow the project's fallback policy for unsupported locales.
 
+When writing Virgo Design examples or guides, verify the same interaction and accessible names
+in all five locales. Keep executable API examples consistent across languages. For a consuming
+application follow its own supported languages.
+
 ## Check the interaction
 
 - Give controls programmatic labels and connect errors and descriptions. Placeholder text alone

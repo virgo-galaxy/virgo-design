@@ -9,6 +9,13 @@ Work from the consuming application's perspective. Preserve its framework, routi
 package manager, language and product conventions. A Pro demo is an example of composition.
 Its mock data, navigation and permissions belong to the demo.
 
+Answer in the user's language. For human-facing examples and documentation, follow the
+project's locale choices. Virgo Design supports English, Simplified and Traditional Chinese,
+Japanese and Korean. Keep public names and imports unchanged. Use the installed page's
+`translations` map or the package's `guides` map in `docs/index.json` when present. The online
+indexes use `/docs/{locale}/index.json` for `zh-CN`, `zh-TW`, `ja-JP` and `ko-KR`. English and
+older packages use the original paths.
+
 ## Establish the contract
 
 1. Identify the app that will import the component. Inspect its manifest, installed dependencies,

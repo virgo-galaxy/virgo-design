@@ -14,6 +14,12 @@ for (const [name, entry] of Object.entries(packages)) {
   assert.equal(index.version, entry.installed);
 }
 const lookup = (group, term) => inspect(group, term).query.match;
+const select = lookup('primitives', 'Select');
+for (const id of ['en-US', 'zh-CN', 'zh-TW', 'ja-JP', 'ko-KR']) {
+  assert.match(read(select.translations[id]), /Select\.Group/);
+  assert.match(read(lookup('ui', 'Kbd').translations[id]), /KbdGroupProps/);
+}
+assert.equal(lookup('ui', 'Toaster').file, lookup('ui', 'createToastManager').file);
 const drawer = read(lookup('ui', 'Drawer').file);
 assert.match(drawer, /DrawerTriggerProps/);
 assert.match(drawer, /DrawerContentProps/);

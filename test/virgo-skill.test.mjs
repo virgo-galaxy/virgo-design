@@ -67,6 +67,33 @@ it.each([{ version: '0.1.4' }, { name: '@virgo-design/primitives' }, { schemaVer
   },
 );
 
+it('returns only existing translation files belonging to the requested page', () => {
+  const page = {
+    exports: ['Select'],
+    markdown: 'select.md',
+    translations: {
+      'en-US': 'select.md',
+      'ja-JP': 'select.ja-JP.md',
+      'ko-KR': 'select.ko-KR.md',
+      'zh-CN': '../package.json',
+    },
+    declarations: [],
+  };
+  install(app, 'ui', '0.1.3', { pages: [page] });
+  const folder = join(app, 'node_modules', '@virgo-design/ui', 'docs');
+  for (const name of ['select.md', 'select.ja-JP.md'])
+    writeFileSync(join(folder, name), '# Select');
+  expect(inspect(app, 'ui', 'Select').query.match).toEqual(
+    expect.objectContaining({
+      file: join(folder, 'select.md'),
+      translations: {
+        'en-US': join(folder, 'select.md'),
+        'ja-JP': join(folder, 'select.ja-JP.md'),
+      },
+    }),
+  );
+});
+
 it('keeps every linked reference inside the installable Skill', () => {
   const entry = readFileSync(join(skill, 'SKILL.md'), 'utf8');
   const references = Array.from(entry.matchAll(/\]\((references\/[-a-z]+\.md)\)/g), (m) => m[1]);

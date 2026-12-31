@@ -10,6 +10,13 @@ The website build copies the entry, references, helper and client metadata to
 A normal GitHub push distributes these changes. Package versions change only for changes to
 their own published content. A skill update alone requires no package release.
 
+## Languages
+
+Keep a single English instruction set and six task references for agents. Maintain the installation
+page, example prompt, human-facing guides and component references in all five website locales.
+The helper returns the original English `file` for compatibility and a `translations` map when the
+installed package includes localized documents. Older packages can return an empty map.
+
 ## Verification
 
 - `pnpm exec vitest run test/virgo-skill.test.mjs apps/website/src/pages/skill` checks package

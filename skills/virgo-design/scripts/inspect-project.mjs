@@ -69,7 +69,21 @@ function lookup(index, group, query, directory) {
   if (!/^[a-z0-9-]+\.md$/.test(markdown)) throw new Error('Unexpected documentation path');
   const file = join(directory, markdown);
   if (!existsSync(file)) throw new Error('Missing local document ' + file);
-  return { file, imports, parts, examples, declarations: declarations.map((entry) => entry.name) };
+  const translations = {};
+  for (const [id, name] of Object.entries(page.translations ?? {})) {
+    if (!/^[a-z]{2}-[A-Z]{2}$/.test(id)) continue;
+    const expected = id === 'en-US' ? markdown : markdown.replace(/\.md$/, '.' + id + '.md');
+    if (name === expected && existsSync(join(directory, name)))
+      translations[id] = join(directory, name);
+  }
+  return {
+    file,
+    translations,
+    imports,
+    parts,
+    examples,
+    declarations: declarations.map((entry) => entry.name),
+  };
 }
 
 function report(args) {

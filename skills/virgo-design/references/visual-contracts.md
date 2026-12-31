@@ -1,5 +1,9 @@
 # Visual contracts
 
+When matching an existing application, preserve geometry, state and behavior. Use Virgo icons
+at their intended footprint. Subtle chamfers suit straight edges and terminals. Keep circular
+lenses, dials and recognizable marks intact. Check the smallest size in both appearances.
+
 ## Tokens and themes
 
 Use the [Token catalogue](https://design.virgogalaxy.com/docs/tokens.md) for names and
