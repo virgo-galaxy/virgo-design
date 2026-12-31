@@ -1,6 +1,7 @@
 import { Slider as PrimitiveSlider } from '@virgo-design/primitives';
 import { type CSSProperties, forwardRef, useLayoutEffect, useRef, useState } from 'react';
 
+import { useResettableValue } from '../../internal/form/useResettableValue';
 import { useComposedRefs } from '../../internal/utils/composeRefs';
 import type { SliderProps } from './Slider.types';
 
@@ -22,15 +23,19 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
   ref,
 ) {
   const inputRef = useRef<HTMLInputElement>(null);
-  const [visualValue, setVisualValue] = useState(
-    value ?? defaultValue ?? (Number(min) + Number(max)) / 2,
+  const [current, setCurrent] = useResettableValue(
+    inputRef,
+    props.form,
+    value,
+    defaultValue ?? (Number(min) + Number(max)) / 2,
   );
+  const [visualValue, setVisualValue] = useState(current);
   const setRef = useComposedRefs(ref, inputRef);
 
   // Read the browser-sanitized value so the fill follows native bounds and step rounding.
   useLayoutEffect(() => {
     if (inputRef.current) setVisualValue(inputRef.current.valueAsNumber);
-  }, [value, defaultValue, min, max, step]);
+  }, [current, min, max, step]);
 
   const distance = Number(max) - Number(min);
   const progress =
@@ -39,8 +44,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
   return (
     <PrimitiveSlider
       {...props}
-      value={value}
-      defaultValue={defaultValue}
+      value={current}
       min={min}
       max={max}
       step={step}
@@ -49,7 +53,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
       style={{ '--slider-progress': `${progress}%`, ...style } as CSSProperties}
       className={[styles.root, className].filter(Boolean).join(' ')}
       onValueChange={(next) => {
-        if (value === undefined) setVisualValue(next);
+        if (value === undefined) setCurrent(next);
         onValueChange?.(next);
       }}
     />

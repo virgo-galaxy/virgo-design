@@ -9,6 +9,7 @@ import {
 } from 'react';
 
 import { useFieldControl, useFieldState } from '../../internal/form/field-context';
+import { useFormReset } from '../../internal/form/useFormReset';
 import { useControllableState } from '../../internal/hooks/useControllableState';
 import { useDismiss } from '../../internal/overlay/dismiss';
 import { LayerScope, useLayerRegistration, useOverlayLayer } from '../../internal/overlay/layers';
@@ -94,7 +95,11 @@ const SelectRoot = forwardRef<HTMLDivElement, SelectRootProps>(function SelectRo
   const field = useFieldState();
   const disabled = disabledProp ?? field.disabled ?? false;
   const readOnly = readOnlyProp ?? field.readOnly ?? false;
-  const [value, setValue] = useControllableState(controlledValue, defaultValue, onValueChange);
+  const [value, setValue, resetValue] = useControllableState(
+    controlledValue,
+    defaultValue,
+    onValueChange,
+  );
   const [openState, setOpen, resetOpen] = useControllableState(
     controlledOpen,
     defaultOpen,
@@ -102,6 +107,7 @@ const SelectRoot = forwardRef<HTMLDivElement, SelectRootProps>(function SelectRo
   );
   const open = !disabled && !readOnly && Boolean(openState);
   const rootRef = useRef<HTMLDivElement | null>(null);
+  useFormReset(rootRef, controlledValue !== undefined, defaultValue, resetValue);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const openFocusIntentRef = useRef<OpenFocusIntent>('selected');
   const generatedId = useId();

@@ -5,6 +5,7 @@ import {
 } from '@virgo-design/primitives';
 import { forwardRef, useRef, useState } from 'react';
 
+import { useResettableValue } from '../../internal/form/useResettableValue';
 import { useComposedRefs } from '../../internal/utils/composeRefs';
 import { useLocale } from '../../locale/context/locale-context';
 import { Button } from '../Button';
@@ -39,10 +40,14 @@ const TimePickerCore = forwardRef<HTMLInputElement, TimePickerProps>(function Ti
   const inputRef = useRef<HTMLInputElement>(null);
   const composedRef = useComposedRefs(forwardedRef, inputRef);
 
-  const [uncontrolledValue, setUncontrolledValue] = useState(defaultValue);
+  const [current, setUncontrolledValue] = useResettableValue(
+    inputRef,
+    props.form,
+    value,
+    defaultValue,
+  );
   const [open, setOpen] = useState(false);
 
-  const current = value ?? uncontrolledValue;
   const parts = String(current || props.min || '00:00').split(':');
   const step = props.step === 'any' ? 0 : Number(props.step ?? (showSeconds ? 1 : 60));
   const seconds = showSeconds ?? (parts.length > 2 || (step > 0 && step % 60 !== 0));
@@ -100,8 +105,7 @@ const TimePickerCore = forwardRef<HTMLInputElement, TimePickerProps>(function Ti
         {...props}
         ref={composedRef}
         step={props.step ?? (showSeconds ? 1 : undefined)}
-        value={value}
-        defaultValue={defaultValue}
+        value={current}
         onValueChange={(next) => {
           if (value === undefined) setUncontrolledValue(next);
           onValueChange?.(next);

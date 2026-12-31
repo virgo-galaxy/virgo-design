@@ -1,6 +1,7 @@
-import { type CSSProperties, forwardRef, useEffect, useRef } from 'react';
+import { type CSSProperties, forwardRef, useRef } from 'react';
 
 import { useFieldControl } from '../../internal/form/field-context';
+import { useFormReset } from '../../internal/form/useFormReset';
 import { useControllableState } from '../../internal/hooks/useControllableState';
 import type { SliderRangeProps } from './Slider.types';
 
@@ -55,17 +56,7 @@ export const SliderRange = forwardRef<HTMLDivElement, SliderRangeProps>(function
   const trackRef = useRef<HTMLDivElement>(null);
   const drag = useRef<{ index: number; values: number[]; pointerId: number } | null>(null);
   const lastThumb = useRef(0);
-  const initialRef = useRef(initial);
-  initialRef.current = initial;
-
-  useEffect(() => {
-    const form = trackRef.current?.closest('form');
-    const reset = () => {
-      if (controlled === undefined) resetValue(initialRef.current);
-    };
-    form?.addEventListener('reset', reset);
-    return () => form?.removeEventListener('reset', reset);
-  }, [controlled, resetValue]);
+  useFormReset(trackRef, controlled !== undefined, initial, resetValue);
 
   const change = (index: number, number: number) => {
     const current = valuesRef.current;

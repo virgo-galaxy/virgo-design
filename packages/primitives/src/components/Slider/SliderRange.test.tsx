@@ -1,4 +1,4 @@
-import { createEvent, fireEvent, render, screen } from '@testing-library/react';
+import { act, createEvent, fireEvent, render, screen } from '@testing-library/react';
 import { expect, it, vi } from 'vitest';
 
 import { Field, Form, Slider } from '../../index';
@@ -47,7 +47,7 @@ it('keeps controlled values authoritative and respects canceled keyboard edits',
   expect(change).not.toHaveBeenCalled();
 });
 
-it('inherits field state, submits ordered values and resets uncontrolled values with the form', () => {
+it('inherits field state, submits ordered values and resets uncontrolled values with the form', async () => {
   const { rerender } = render(
     <Form>
       <Field>
@@ -63,7 +63,10 @@ it('inherits field state, submits ordered values and resets uncontrolled values 
   const form = current.closest('form')!;
   fireEvent.keyDown(current, { key: 'ArrowRight' });
   expect(new FormData(form).getAll('widths')).toEqual(['20', '51', '80']);
-  fireEvent.reset(form);
+  form.addEventListener('reset', (event) => event.preventDefault(), { once: true });
+  await act(async () => form.reset());
+  expect(current).toHaveAttribute('aria-valuenow', '51');
+  await act(async () => form.reset());
   expect(current).toHaveAttribute('aria-valuenow', '50');
   rerender(
     <Form readOnly>

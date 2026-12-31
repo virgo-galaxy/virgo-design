@@ -1,7 +1,9 @@
-import { forwardRef } from 'react';
+import { forwardRef, useMemo, useRef } from 'react';
 
 import { useFieldControl } from '../../internal/form/field-context';
+import { useFormReset } from '../../internal/form/useFormReset';
 import { useControllableState } from '../../internal/hooks/useControllableState';
+import { composeRefs } from '../../internal/utils/composeRefs';
 import type { SliderProps } from './Slider.types';
 export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
   {
@@ -19,15 +21,15 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(function Slider(
   ref,
 ) {
   const field = useFieldControl(props);
-  const [value, setValue] = useControllableState(
-    controlled,
-    defaultValue ?? (Number(min) + Number(max)) / 2,
-    onValueChange,
-  );
+  const inputRef = useRef<HTMLInputElement>(null);
+  const composedRef = useMemo(() => composeRefs(ref, inputRef), [ref]);
+  const initial = defaultValue ?? (Number(min) + Number(max)) / 2;
+  const [value, setValue, resetValue] = useControllableState(controlled, initial, onValueChange);
+  useFormReset(inputRef, controlled !== undefined, initial, resetValue, props.form);
   return (
     <input
       {...field}
-      ref={ref}
+      ref={composedRef}
       type="range"
       min={min}
       max={max}
