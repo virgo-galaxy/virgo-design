@@ -41,7 +41,7 @@ describe('Pagination UI', () => {
     const navigation = screen.getByRole('navigation');
     expect(navigation).toHaveAttribute('data-size', 'medium');
     expect(
-      screen.getByRole('button', { name: 'Items per page' }).closest('[data-size]'),
+      screen.getByRole('button', { name: /^Items per page/ }).closest('[data-size]'),
     ).toHaveAttribute('data-size', 'medium');
     expect(
       screen.getByRole('textbox', { name: 'Go to page' }).closest('[data-size]'),
@@ -53,11 +53,11 @@ describe('Pagination UI', () => {
     const { rerender } = render(<Pagination total={85} />);
     expect(screen.queryByText('Total 85 items')).not.toBeInTheDocument();
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Items per page' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Items per page/ })).not.toBeInTheDocument();
     rerender(<Pagination total={85} showAll showSizeChanger={false} />);
     expect(screen.getByText('Total 85 items')).toBeInTheDocument();
     expect(screen.getByRole('textbox')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Items per page' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Items per page/ })).not.toBeInTheDocument();
   });
 
   it('selects size with the keyboard, includes custom current sizes and resets once', async () => {
@@ -73,7 +73,7 @@ describe('Pagination UI', () => {
         onChange={onChange}
       />,
     );
-    const trigger = screen.getByRole('button', { name: 'Items per page' });
+    const trigger = screen.getByRole('button', { name: 'Items per page 15 / page' });
     expect(trigger).toHaveTextContent('15 / page');
     await user.click(trigger);
     expect(screen.getAllByRole('menuitemradio')).toHaveLength(3);

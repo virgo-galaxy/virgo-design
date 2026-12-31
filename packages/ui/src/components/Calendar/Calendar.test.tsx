@@ -27,14 +27,14 @@ describe('Calendar visual contract', () => {
       'data-fullscreen',
       'true',
     );
-    await user.click(screen.getByRole('button', { name: 'Choose month' }));
+    await user.click(screen.getByRole('button', { name: 'Choose month Oct' }));
     await user.click(screen.getByRole('option', { name: 'May' }));
     expect(screen.getByRole('grid')).toHaveAccessibleName('May 2026');
     expect(change).not.toHaveBeenCalled();
     await user.click(screen.getByRole('radio', { name: 'Year' }));
     expect(screen.getByRole('grid')).toHaveAccessibleName('2026');
     expect(screen.getByRole('grid').querySelectorAll('[data-calendar-month]')).toHaveLength(12);
-    await user.click(screen.getByRole('button', { name: 'Choose year' }));
+    await user.click(screen.getByRole('button', { name: 'Choose year 2026' }));
     await user.click(screen.getByRole('option', { name: '2027' }));
     expect(screen.getByRole('grid')).toHaveAccessibleName('2027');
     await user.click(screen.getByRole('button', { name: 'February 2027' }));
@@ -60,10 +60,10 @@ describe('Calendar visual contract', () => {
         onModeChange={mode}
       />,
     );
-    await user.click(screen.getByRole('button', { name: 'Choose month' }));
+    await user.click(screen.getByRole('button', { name: 'Choose month Oct' }));
     expect(screen.getByRole('option', { name: 'Apr' })).toHaveAttribute('aria-disabled', 'true');
     await user.keyboard('{Escape}');
-    await user.click(screen.getByRole('button', { name: 'Choose year' }));
+    await user.click(screen.getByRole('button', { name: 'Choose year 2026' }));
     await user.click(screen.getByRole('option', { name: '2027' }));
     expect(month).toHaveBeenCalledWith('2027-02');
     expect(screen.getByRole('grid')).toHaveAccessibleName('October 2026');

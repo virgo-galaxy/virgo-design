@@ -16,8 +16,11 @@ export function CalendarHeader({
   locale,
 }: CalendarHeaderRenderProps & { locale: string }) {
   const labels = useLocale().calendar;
+  const date = new Date(`${month}-01T00:00:00Z`);
   const yearName = new Intl.DateTimeFormat(locale, { year: 'numeric', timeZone: 'UTC' });
   const monthName = new Intl.DateTimeFormat(locale, { month: 'short', timeZone: 'UTC' });
+  const monthLabel = monthName.format(date);
+  const yearLabel = yearName.format(date);
 
   const year = Number(month.slice(0, 4));
   const firstYear = Math.max(1, year - 10);
@@ -47,8 +50,8 @@ export function CalendarHeader({
           );
         }}
       >
-        <Select.Trigger aria-label={labels.chooseYear}>
-          {yearName.format(new Date(`${month}-01T00:00:00Z`))}
+        <Select.Trigger aria-label={`${labels.chooseYear} ${yearLabel}`}>
+          {yearLabel}
         </Select.Trigger>
         <Select.Content className={styles.selectorOptions}>
           {years.map((entry) => (
@@ -68,8 +71,8 @@ export function CalendarHeader({
             if (next) onMonthChange(next);
           }}
         >
-          <Select.Trigger aria-label={labels.chooseMonth}>
-            {monthName.format(new Date(`${month}-01T00:00:00Z`))}
+          <Select.Trigger aria-label={`${labels.chooseMonth} ${monthLabel}`}>
+            {monthLabel}
           </Select.Trigger>
           <Select.Content className={styles.selectorOptions}>
             {months.map((entry) => (

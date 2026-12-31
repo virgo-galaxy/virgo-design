@@ -146,9 +146,18 @@ export const ColorPickerTrigger = forwardRef<HTMLButtonElement, ColorPickerTrigg
     return (
       <PrimitiveColorPicker.Trigger
         data-slot="trigger"
+        aria-description={
+          children === undefined &&
+          variant === 'value' &&
+          !props['aria-label'] &&
+          !props['aria-labelledby']
+            ? labels.chooseColor
+            : undefined
+        }
         {...props}
         aria-label={
-          props['aria-label'] ?? (children === undefined ? labels.chooseColor : undefined)
+          props['aria-label'] ??
+          (children === undefined && variant === 'swatch' ? labels.chooseColor : undefined)
         }
         ref={ref}
         data-variant={variant}
@@ -235,7 +244,7 @@ export const ColorPickerPanel = forwardRef<HTMLDivElement, ColorPickerPanelProps
         <div className={styles.panelFields} data-format={variant === 'simple' ? 'hex' : format}>
           {variant === 'full' ? (
             <Select size={size} value={format} onValueChange={setFormat}>
-              <Select.Trigger aria-label={labels.format} />
+              <Select.Trigger aria-label={`${labels.format} ${format.toUpperCase()}`} />
               <Select.Content className={styles.formatMenu}>
                 <Select.Option value="hex">HEX</Select.Option>
                 <Select.Option value="rgb">RGB</Select.Option>
