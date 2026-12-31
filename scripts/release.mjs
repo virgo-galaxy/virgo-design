@@ -7,8 +7,34 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
+import { t as listArchive } from 'tar';
+
 const registry = 'https://registry.npmjs.org/';
 const generator = '@virgo-design/create';
+
+export async function packedDependencies(archive, release) {
+  const chunks = [];
+  await listArchive({
+    file: archive,
+    filter: (name) => name === 'package/package.json',
+    onReadEntry(entry) {
+      entry.on('data', (chunk) => chunks.push(chunk));
+    },
+  });
+  const manifest = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+  assert.equal(manifest.name, release.name, 'Packed package does not match the plan');
+  assert.equal(manifest.version, release.version, 'Packed version does not match the plan');
+
+  // The workspace publishes exact, caret or tilde ranges. Verify the actual lower
+  // bounds in the tarball, which may differ from the checkout on a retry.
+  return Object.entries(manifest.dependencies ?? {})
+    .filter(([name]) => name.startsWith('@virgo-design/'))
+    .map(([name, range]) => {
+      const match = /^[~^]?(\d+\.\d+\.\d+)$/.exec(range);
+      assert(match, `${release.name}: unsupported dependency ${name}@${range}`);
+      return { name, version: match[1] };
+    });
+}
 
 export async function readPackedPlan(directory) {
   const root = path.resolve(directory);
@@ -20,7 +46,7 @@ export async function readPackedPlan(directory) {
   for (const release of plan.plan.flat()) {
     assert.equal(release.kind, 'publish', 'Only public npm releases are supported');
     assert.equal(release.access, 'public');
-    assert.equal(release.tag, 'latest', 'Use this workflow for stable releases');
+    assert.equal(release.tag, 'latest', 'Use this workflow for the latest npm tag');
     assert(!names.has(release.name), `Duplicate release: ${release.name}`);
     names.add(release.name);
     const archive = path.resolve(root, release.tarball.path);
@@ -34,6 +60,7 @@ export async function readPackedPlan(directory) {
     releases.push({
       ...release,
       archive,
+      dependencies: await packedDependencies(archive, release),
       integrity: `sha512-${createHash('sha512').update(bytes).digest('base64')}`,
     });
   }
@@ -134,12 +161,31 @@ function run(command, args, capture = false) {
   });
 }
 
-export async function publishInPhases(releases, { publish, verify }) {
-  for (const phase of [
-    releases.filter(({ name }) => name !== generator),
-    releases.filter(({ name }) => name === generator),
-  ]) {
-    if (!phase.length) continue;
+export function releasePhases(releases) {
+  const phases = [];
+  const remaining = new Set(releases);
+  while (remaining.size) {
+    const names = new Set(Array.from(remaining, (release) => release.name));
+    const phase = Array.from(remaining).filter(({ name, dependencies = [] }) => {
+      if (name === generator && remaining.size > 1) return false;
+      return dependencies.every((dependency) => !names.has(dependency.name));
+    });
+    assert(phase.length, 'Circular dependencies in the packed release plan');
+    phases.push(phase);
+    for (const release of phase) remaining.delete(release);
+  }
+  return phases;
+}
+
+export async function publishInPhases(releases, { publish, verify, verifyOnly = false }) {
+  if (verifyOnly) {
+    // An accepted version remains recoverable after latest moves forward.
+    await verify(releases.map(({ name, version, integrity }) => ({ name, version, integrity })));
+    return;
+  }
+  for (const phase of releasePhases(releases)) {
+    const dependencies = phase.flatMap((release) => release.dependencies ?? []);
+    if (dependencies.length) await verify(dependencies);
     for (const release of phase) await publish(release);
     await verify(phase);
   }
@@ -177,24 +223,37 @@ async function tagRelease(release, sha) {
 
 async function main() {
   const { values } = parseArgs({
-    options: { 'pack-dir': { type: 'string' }, execute: { type: 'boolean' } },
+    options: {
+      'pack-dir': { type: 'string' },
+      execute: { type: 'boolean' },
+      'verify-only': { type: 'boolean' },
+    },
   });
   assert(values['pack-dir'], 'Provide --pack-dir from changeset pack');
   const releases = await readPackedPlan(values['pack-dir']);
   console.log(
     JSON.stringify(
-      releases.map(({ name, version }) => ({ name, version })),
+      releasePhases(releases).map((phase) =>
+        phase.map(({ name, version, dependencies }) => ({ name, version, dependencies })),
+      ),
       null,
       2,
     ),
   );
-  if (!values.execute || !releases.length) return;
+  const verifyOnly = values['verify-only'];
+  assert(!(values.execute && verifyOnly), 'Choose either publication or recovery');
+  if ((!values.execute && !verifyOnly) || !releases.length) return;
+  assert(
+    releases.length === 1 && releases[0].name === process.env.RELEASE_PACKAGE,
+    'The packed release must match the selected package',
+  );
   assert(
     process.env.ACTIONS_ID_TOKEN_REQUEST_URL,
     'Publish from the trusted GitHub Actions workflow',
   );
   assert(process.env.GH_TOKEN && process.env.GITHUB_REPOSITORY, 'Missing GitHub workflow identity');
   await publishInPhases(releases, {
+    verifyOnly,
     publish: async (release) => {
       if (release.name === generator) {
         const versions = JSON.parse(
@@ -226,8 +285,16 @@ async function main() {
     },
     verify: waitForPublished,
   });
-  if (releases.some(({ name }) => name === generator))
-    await run('pnpm', ['check:cli', '--template', 'starter-vite-react-tailwind', '--startup']);
+  const cli = releases.find(({ name }) => name === generator);
+  if (cli)
+    await run('pnpm', [
+      'check:cli',
+      '--archive',
+      cli.archive,
+      '--template',
+      'starter-vite-react-tailwind',
+      '--startup',
+    ]);
   const sha = await run('git', ['rev-parse', 'HEAD'], true);
   for (const release of releases) await tagRelease(release, sha);
   console.log('All planned versions are downloadable and tagged.');

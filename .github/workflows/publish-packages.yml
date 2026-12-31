@@ -59,9 +59,12 @@ jobs:
           RELEASE_SHA=$(git rev-parse HEAD)
           MAIN_SHA=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
           if [ "$RELEASE_SHA" != "$MAIN_SHA" ]; then
-            echo 'A newer main commit exists; skipping this release.'
-            echo 'ready=false' >> "$GITHUB_OUTPUT"
-            exit 0
+            if [ "$GITHUB_RUN_ATTEMPT" -eq 1 ]; then
+              echo 'A newer main commit exists. Start a new release from main.'
+              exit 1
+            fi
+            echo 'Main advanced. Only verification of the original archive and tag recovery are allowed.'
+            echo 'recovery=true' >> "$GITHUB_OUTPUT"
           fi
           CI_RUNS=$(gh run list --workflow ci.yml --commit "$RELEASE_SHA" --branch main --status success --json databaseId --jq 'length')
           test "$CI_RUNS" -gt 0
@@ -79,9 +82,12 @@ jobs:
           if [ "$ARTIFACTS" -gt 0 ]; then
             gh run download "$GITHUB_RUN_ID" --name "$RELEASE_ARTIFACT" --dir .artifacts/release/packed
             echo 'ready=true' >> "$GITHUB_OUTPUT"
+          elif [ "${{ steps.source.outputs.recovery }}" = 'true' ]; then
+            echo 'The original archive is unavailable. Cannot recover this release.'
+            exit 1
           fi
       - name: Plan only the selected package
-        if: steps.source.outputs.ready == 'true' && steps.resume.outputs.ready != 'true'
+        if: steps.source.outputs.ready == 'true' && steps.source.outputs.recovery != 'true' && steps.resume.outputs.ready != 'true'
         id: plan
         run: |
           pnpm exec changeset publish-plan --output .artifacts/release/plan.json
@@ -113,7 +119,12 @@ jobs:
           retention-days: 14
           if-no-files-found: error
       - name: Publish and verify npm downloads
-        if: steps.plan.outputs.ready == 'true' || steps.resume.outputs.ready == 'true'
+        if: steps.source.outputs.recovery != 'true' && (steps.plan.outputs.ready == 'true' || steps.resume.outputs.ready == 'true')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm release:publish --pack-dir .artifacts/release/packed --execute
+      - name: Verify accepted uploads and recover missing tags
+        if: steps.source.outputs.recovery == 'true' && steps.resume.outputs.ready == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm release:publish --pack-dir .artifacts/release/packed --verify-only

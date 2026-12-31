@@ -13,6 +13,7 @@ const root = fileURLToPath(new URL('../../', import.meta.url));
 const output = path.join(root, '.artifacts/cli');
 const { values } = parseArgs({
   options: {
+    archive: { type: 'string' },
     template: { type: 'string' },
     tier: { type: 'string' },
     variant: { type: 'string' },
@@ -117,8 +118,10 @@ async function checkStartup(framework, cwd) {
 }
 
 const { version } = await readJson(path.join(root, 'cli/package.json'));
-const archive = path.join(output, `virgo-design-create-${version}.tgz`);
-await runPnpm(['pack', '--out', archive], path.join(root, 'cli'));
+const archive = values.archive
+  ? path.resolve(values.archive)
+  : path.join(output, `virgo-design-create-${version}.tgz`);
+if (!values.archive) await runPnpm(['pack', '--out', archive], path.join(root, 'cli'));
 const consumer = await mkdtemp(path.join(temporaryDirectory, 'virgo-cli-consumer-'));
 await writeFile(
   path.join(consumer, 'package.json'),
@@ -130,6 +133,14 @@ await writeFile(
 await runPnpm(
   ['install', '--ignore-scripts', '--no-frozen-lockfile', '--registry=https://registry.npmjs.org/'],
   consumer,
+);
+const installedCli = await readJson(
+  path.join(consumer, 'node_modules/@virgo-design/create/package.json'),
+);
+assert.equal(
+  installedCli.version,
+  version,
+  'CLI archive version does not match the selected release',
 );
 const executable = path.join(consumer, 'node_modules/@virgo-design/create/dist/index.js');
 await run(process.execPath, [executable, '--help'], consumer);

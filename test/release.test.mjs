@@ -1,11 +1,15 @@
 // @vitest-environment node
 import { createHash } from 'node:crypto';
+import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
+import { c as archive } from 'tar';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { publishInPhases, waitForPublished } from '../scripts/release.mjs';
+import { packedDependencies, publishInPhases, waitForPublished } from '../scripts/release.mjs';
 
 describe('independent package releases', () => {
   let packages;
@@ -133,6 +137,66 @@ describe('npm release verification', () => {
     await expect(
       waitForPublished([release], { fetchImpl, timeoutMs: 0, log: vi.fn() }),
     ).rejects.toThrow('do not bump versions to retry an accepted upload');
+  });
+
+  it('reads internal version floors from the archived manifest and checks its identity', async () => {
+    const cwd = await mkdtemp(join(tmpdir(), 'virgo-release-'));
+    try {
+      const file = join(cwd, 'package.tgz');
+      await mkdir(join(cwd, 'package'));
+      await writeFile(
+        join(cwd, 'package', 'package.json'),
+        JSON.stringify({
+          name: release.name,
+          version: release.version,
+          dependencies: { '@virgo-design/tokens': '^0.1.7', react: '>=18' },
+        }),
+      );
+      await archive({ file, cwd, gzip: true }, ['package/package.json']);
+      expect(await packedDependencies(file, release)).toEqual([
+        { name: '@virgo-design/tokens', version: '0.1.7' },
+      ]);
+      await expect(packedDependencies(file, { ...release, version: '0.1.9' })).rejects.toThrow(
+        'Packed version does not match',
+      );
+    } finally {
+      await rm(cwd, { recursive: true, force: true });
+    }
+  });
+
+  it('verifies dependency floors before uploading a selected package', async () => {
+    const dependency = { name: '@virgo-design/primitives', version: '0.1.2' };
+    const publish = vi.fn();
+    const verify = vi.fn().mockRejectedValue(new Error('not downloadable'));
+    await expect(
+      publishInPhases([{ ...release, dependencies: [dependency] }], { publish, verify }),
+    ).rejects.toThrow('not downloadable');
+    expect(verify).toHaveBeenCalledWith([dependency]);
+    expect(publish).not.toHaveBeenCalled();
+  });
+
+  it('orders dependent archives and rejects cycles before any upload', async () => {
+    const primitive = { name: '@virgo-design/primitives', version: '0.1.2' };
+    const ui = { ...release, dependencies: [primitive] };
+    const publish = vi.fn();
+    const verify = vi.fn();
+    await publishInPhases([ui, primitive], { publish, verify });
+    expect(publish.mock.calls).toEqual([[primitive], [ui]]);
+    publish.mockClear();
+    await expect(
+      publishInPhases([ui, { ...primitive, dependencies: [ui] }], { publish, verify }),
+    ).rejects.toThrow('Circular dependencies');
+    expect(publish).not.toHaveBeenCalled();
+  });
+
+  it('recovers the original integrity without uploading or requiring latest', async () => {
+    const publish = vi.fn();
+    const verify = vi.fn();
+    await publishInPhases([release], { publish, verify, verifyOnly: true });
+    expect(verify).toHaveBeenCalledExactlyOnceWith([
+      { name: release.name, version: release.version, integrity: release.integrity },
+    ]);
+    expect(publish).not.toHaveBeenCalled();
   });
 
   it('publishes the generator only after library downloads pass verification', async () => {

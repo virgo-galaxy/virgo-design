@@ -19,14 +19,18 @@ npm publication; Changesets collects library and generator changes for the next 
 
 Version numbers use `major.minor.patch`. During `0.x` development, this project uses:
 
-| Change                                                  | Example           |
-| ------------------------------------------------------- | ----------------- |
-| Compatible fix, improvement or small API addition       | `0.1.0` → `0.1.1` |
-| Significant milestone or incompatible public API change | `0.1.x` → `0.2.0` |
-| Public API ready for a stability commitment             | `1.0.0`           |
+| Change                                        | Example           |
+| --------------------------------------------- | ----------------- |
+| Compatible fix, improvement or API addition   | `0.1.0` → `0.1.1` |
+| Milestone explicitly chosen by the maintainer | `0.1.x` → `0.2.0` |
+| Public API ready for a stability commitment   | `1.0.0`           |
 
-Document incompatible changes and migration steps in the changelog. Reaching `1.0.0` is an
-explicit stability decision, not an automatic consequence of release count. After `1.0.0`, use
+Use patch releases for ongoing compatible work, regardless of the number of commits or packages
+involved. A milestone is a separate decision for each package. Preserve existing props, exports,
+default behavior and documented CSS contracts within the current minor line. Prefer an additive
+alternative and deprecate the previous API with migration guidance. If an incompatible change
+is unavoidable, hold it for a deliberately approved milestone and document migration steps.
+Reaching `1.0.0` requires an explicit stability decision based on sustained production use. After `1.0.0`, use
 minor releases for compatible new functionality and major releases for incompatible API changes.
 See [Semantic Versioning](https://semver.org/) for the version rules.
 
@@ -126,10 +130,14 @@ not upload it again or change its version.
 
 The workflow builds and packs that plan, checks archive hashes, then publishes through npm OIDC:
 
-1. Publish the selected library and wait for its exact version and tag to be visible, its
+1. Read each internal runtime dependency from the selected archive. Verify that its exact
+   lower bound is downloadable from npm before uploading. Release missing dependencies first,
+   one package per run. The workflow never selects additional packages automatically.
+   Publish the selected library and wait for its exact version and tag to be visible, its
    tarballs to download, and the downloaded hashes to match the planned archives.
 2. If the generator is selected, verify every exact version in its default dependency list before
-   publishing it. Verify its download and run a standalone Starter project against npm packages.
+   publishing it. Verify its download and use that exact CLI archive to generate a standalone
+   Starter project against npm packages.
 3. Create package-specific Git tags only after verification succeeds.
 
 No long-lived npm publishing token is needed. npm can accept an upload before its scanning and
@@ -139,6 +147,10 @@ version simply to retry an accepted upload. Already visible versions must match 
 and are not uploaded again.
 The original packed plan is retained as a workflow artifact for 14 days and restored when retrying
 that workflow run, so a retry still verifies accepted uploads and uses the same archive bytes.
+If main has advanced, rerun the original failed job within the retention window. It uses
+`--verify-only` to compare the downloaded version with the original archive and recover a missing
+Git tag at the original commit. It cannot upload an archive or move npm's `latest` tag. A missing
+artifact, mismatched archive or conflicting Git tag stops recovery.
 
 The publishing command defaults to inspection only. To inspect a prepared pack directory locally:
 
