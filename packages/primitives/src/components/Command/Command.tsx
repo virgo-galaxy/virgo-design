@@ -234,7 +234,12 @@ export const CommandInput = forwardRef<HTMLInputElement, CommandInputProps>(func
       }}
       onKeyDown={(event) => {
         onKeyDown?.(event);
-        if (event.defaultPrevented) return;
+        if (
+          event.defaultPrevented ||
+          event.nativeEvent.isComposing ||
+          event.nativeEvent.keyCode === 229
+        )
+          return;
         if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
           event.preventDefault();
           context.move(event.key as 'ArrowDown' | 'ArrowUp' | 'Home' | 'End');

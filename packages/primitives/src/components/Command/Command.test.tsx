@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -70,6 +70,30 @@ describe('Command primitive', () => {
       'aria-activedescendant',
       screen.getByRole('option', { name: 'Settings' }).id,
     );
+  });
+
+  it('leaves candidate navigation and confirmation to the input method', () => {
+    const select = vi.fn();
+    render(
+      <Command.Root>
+        <Command.Input aria-label="検索" />
+        <Command.List>
+          <Command.Item value="first" onSelect={select}>
+            東京
+          </Command.Item>
+          <Command.Item value="second" onSelect={select}>
+            京都
+          </Command.Item>
+        </Command.List>
+      </Command.Root>,
+    );
+    const input = screen.getByRole('combobox');
+    fireEvent.keyDown(input, { key: 'ArrowDown', isComposing: true });
+    fireEvent.keyDown(input, { key: 'Enter', isComposing: true });
+    fireEvent.keyDown(input, { key: 'Enter', keyCode: 229 });
+    expect(select).not.toHaveBeenCalled();
+    fireEvent.keyDown(input, { key: 'Enter' });
+    expect(select).toHaveBeenCalledWith('first');
   });
 
   it('selects the active item with Enter and supports controlled search and value', async () => {
