@@ -31,12 +31,18 @@ it('restores single and multiple selections only after an uncancelled reset', as
   await user.click(screen.getByRole('option', { name: 'Three' }));
   change.mockClear();
   form.addEventListener('reset', (event) => event.preventDefault(), { once: true });
-  await act(async () => form.reset());
+  await act(async () => {
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
   expect([...new FormData(form)]).toEqual([
     ['single', 'b'],
     ['many', 'c'],
   ]);
-  await act(async () => form.reset());
+  await act(async () => {
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
   expect([...new FormData(form)]).toEqual([['single', 'a']]);
   expect(change).not.toHaveBeenCalled();
 });
@@ -61,7 +67,10 @@ it('resets inputs associated by form id, leaving controlled values and callbacks
   fireEvent.change(screen.getByRole('slider'), { target: { value: '22' } });
   fireEvent.change(screen.getByLabelText('Start'), { target: { value: '14:00' } });
   expect(change).toHaveBeenCalledTimes(2);
-  await act(async () => form.reset());
+  await act(async () => {
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
   expect([...new FormData(form)]).toEqual([
     ['level', '20'],
     ['start', '12:00'],

@@ -12,9 +12,11 @@ export function useResettableValue<T>(
     const form = ref.current?.form;
     if (!form || value !== undefined) return;
     const reset = (event: Event) => {
-      queueMicrotask(() => {
+      // A trusted click can flush microtasks between native event listeners.
+      // Wait until the delegated React onReset has had a chance to cancel.
+      setTimeout(() => {
         if (!event.defaultPrevented && ref.current?.form === form) setLocal(initial);
-      });
+      }, 0);
     };
     form.addEventListener('reset', reset);
     return () => form.removeEventListener('reset', reset);

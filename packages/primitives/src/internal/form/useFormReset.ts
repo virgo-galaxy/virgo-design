@@ -14,10 +14,11 @@ export function useFormReset<T>(
     if (!form) return;
 
     const onReset = (event: Event) => {
-      // React's delegated onReset can still cancel the native reset as it bubbles.
-      queueMicrotask(() => {
+      // A trusted click can flush microtasks between native event listeners.
+      // Wait until the delegated React onReset has had a chance to cancel.
+      setTimeout(() => {
         if (!event.defaultPrevented && ref.current === element) reset(initial);
-      });
+      }, 0);
     };
     form.addEventListener('reset', onReset);
     return () => form.removeEventListener('reset', onReset);

@@ -64,9 +64,15 @@ it('inherits field state, submits ordered values and resets uncontrolled values 
   fireEvent.keyDown(current, { key: 'ArrowRight' });
   expect(new FormData(form).getAll('widths')).toEqual(['20', '51', '80']);
   form.addEventListener('reset', (event) => event.preventDefault(), { once: true });
-  await act(async () => form.reset());
+  await act(async () => {
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
   expect(current).toHaveAttribute('aria-valuenow', '51');
-  await act(async () => form.reset());
+  await act(async () => {
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
   expect(current).toHaveAttribute('aria-valuenow', '50');
   rerender(
     <Form readOnly>

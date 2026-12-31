@@ -17,13 +17,19 @@ it('resets the native values, fill and selected hour together unless React cance
   const time = screen.getByLabelText('Time');
   fireEvent.change(slider, { target: { value: '40' } });
   fireEvent.change(time, { target: { value: '14:00' } });
-  await act(async () => form.reset());
+  await act(async () => {
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
   expect([...new FormData(form)]).toEqual([
     ['level', '40'],
     ['time', '14:00'],
   ]);
   expect(slider).toHaveStyle({ '--slider-progress': '40%' });
-  await act(async () => form.reset());
+  await act(async () => {
+    form.reset();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
   expect([...new FormData(form)]).toEqual([
     ['level', '20'],
     ['time', '12:00'],
