@@ -60,14 +60,16 @@ describe('LocaleProvider', () => {
     expect(screen.getByRole('slider', { name: '色相' })).toBeInTheDocument();
     expect(screen.getByRole('textbox', { name: 'Custom HEX' })).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: '颜色格式' }));
+    await user.click(screen.getByRole('button', { name: '颜色格式 HEX' }));
     await user.click(screen.getByRole('option', { name: 'RGB' }));
 
+    expect(screen.getByRole('button', { name: '颜色格式 RGB' })).toBeInTheDocument();
     expect(screen.getByRole('spinbutton', { name: '红色通道' })).toBeInTheDocument();
 
     rerender(<LocaleProvider locale={enUS}>{picker}</LocaleProvider>);
 
     expect(screen.getByRole('slider', { name: 'Saturation' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Color format RGB' })).toBeInTheDocument();
     expect(screen.getByRole('spinbutton', { name: 'Red' })).toBeInTheDocument();
   });
 
