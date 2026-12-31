@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { SettingsIcon } from '@virgo-design/icons';
+import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
 import { Command } from './index';
@@ -33,7 +34,33 @@ describe('Command UI', () => {
     expect(screen.getByText('Nothing found')).toBeVisible();
   });
 
-  it('composes Dialog focus, Escape dismissal and focus return', async () => {
+  it('returns focus to an external opener even when the input auto-focuses', async () => {
+    function Palette() {
+      const [open, setOpen] = useState(false);
+      return (
+        <>
+          <button onClick={() => setOpen(true)}>Search</button>
+          <Command.Dialog open={open} onOpenChange={setOpen}>
+            <Command.Input aria-label="Find" autoFocus />
+            <Command.List>
+              <Command.Item value="open">Open file</Command.Item>
+            </Command.List>
+          </Command.Dialog>
+        </>
+      );
+    }
+    const user = userEvent.setup();
+    render(<Palette />);
+    const trigger = screen.getByRole('button', { name: 'Search' });
+    trigger.focus();
+    await user.keyboard('{Enter}');
+    expect(screen.getByRole('combobox')).toHaveFocus();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(trigger).toHaveFocus();
+  });
+
+  it('composes Dialog focus and Escape dismissal', async () => {
     const user = userEvent.setup();
     const onOpenChange = vi.fn();
     const { rerender } = render(

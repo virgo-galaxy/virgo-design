@@ -81,6 +81,16 @@ export const DialogRoot = forwardRef<HTMLDivElement, DialogProps>(function Dialo
   const closeReasonRef = useRef<CloseReason>('programmatic');
   const closeAutoFocusPreventedRef = useRef(false);
   const previousOpenRef = useRef(open);
+  const openerRef = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    if (open) return;
+    const doc = rootRef.current?.ownerDocument;
+    // Capture the opener before autoFocus and modal isolation move focus on mount.
+    return () => {
+      const active = doc?.activeElement;
+      openerRef.current = active instanceof HTMLElement && active !== doc?.body ? active : null;
+    };
+  }, [open]);
   const [titleId, setTitleId] = useState<string>();
   const [descriptionId, setDescriptionId] = useState<string>();
   const generatedId = useId();
@@ -102,7 +112,7 @@ export const DialogRoot = forwardRef<HTMLDivElement, DialogProps>(function Dialo
       (closeReasonRef.current === 'pointer' && !modal)
     )
       return;
-    const target = triggerRef.current;
+    const target = triggerRef.current ?? openerRef.current;
     if (target?.isConnected) target.focus({ preventScroll: true });
     queueMicrotask(() => {
       if (target?.isConnected) target.focus({ preventScroll: true });
