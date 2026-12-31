@@ -121,6 +121,17 @@
     "animated": true
   },
   {
+    "id": "audio-lines",
+    "family": "audio-lines",
+    "variant": "outline",
+    "category": "system",
+    "tags": ["audio", "lines", "waveform", "sound", "recording", "voice"],
+    "aliases": [],
+    "status": "stable",
+    "description": "Five vertical bars with a central waveform peak.",
+    "animated": false
+  },
+  {
     "id": "bell",
     "family": "bell",
     "variant": "outline",
@@ -141,6 +152,28 @@
     "status": "stable",
     "description": "The filled variant of the bell family.",
     "animated": true
+  },
+  {
+    "id": "book-open",
+    "family": "book-open",
+    "variant": "outline",
+    "category": "files",
+    "tags": ["book", "open", "docs", "guide", "manual", "documentation", "reading"],
+    "aliases": [],
+    "status": "stable",
+    "description": "An open manual with two pages meeting at the spine.",
+    "animated": false
+  },
+  {
+    "id": "book-open-filled",
+    "family": "book-open",
+    "variant": "filled",
+    "category": "files",
+    "tags": ["book", "open", "docs", "guide", "manual", "documentation", "reading"],
+    "aliases": [],
+    "status": "stable",
+    "description": "The filled variant of the book-open family.",
+    "animated": false
   },
   {
     "id": "bot",
@@ -206,6 +239,28 @@
     "aliases": [],
     "status": "stable",
     "description": "The filled variant of the calendar family.",
+    "animated": false
+  },
+  {
+    "id": "camera",
+    "family": "camera",
+    "variant": "outline",
+    "category": "system",
+    "tags": ["camera", "photo", "image", "capture", "avatar"],
+    "aliases": [],
+    "status": "stable",
+    "description": "A camera with a raised viewfinder and circular lens.",
+    "animated": false
+  },
+  {
+    "id": "camera-filled",
+    "family": "camera",
+    "variant": "filled",
+    "category": "system",
+    "tags": ["camera", "photo", "image", "capture", "avatar"],
+    "aliases": [],
+    "status": "stable",
+    "description": "The filled variant of the camera family.",
     "animated": false
   },
   {
@@ -449,6 +504,28 @@
     "status": "stable",
     "description": "Code icon for development interfaces.",
     "animated": true
+  },
+  {
+    "id": "compass",
+    "family": "compass",
+    "variant": "outline",
+    "category": "navigation",
+    "tags": ["compass", "explore", "discover", "navigation", "guide", "direction"],
+    "aliases": [],
+    "status": "stable",
+    "description": "A compass rose with a northeast needle.",
+    "animated": false
+  },
+  {
+    "id": "compass-filled",
+    "family": "compass",
+    "variant": "filled",
+    "category": "navigation",
+    "tags": ["compass", "explore", "discover", "navigation", "guide", "direction"],
+    "aliases": [],
+    "status": "stable",
+    "description": "The filled variant of the compass family.",
+    "animated": false
   },
   {
     "id": "copy",
@@ -814,6 +891,28 @@
     "animated": false
   },
   {
+    "id": "keyboard",
+    "family": "keyboard",
+    "variant": "outline",
+    "category": "system",
+    "tags": ["keyboard", "shortcuts", "keys", "input", "hotkey"],
+    "aliases": [],
+    "status": "stable",
+    "description": "A keyboard with two rows of keys and a long space bar.",
+    "animated": false
+  },
+  {
+    "id": "keyboard-filled",
+    "family": "keyboard",
+    "variant": "filled",
+    "category": "system",
+    "tags": ["keyboard", "shortcuts", "keys", "input", "hotkey"],
+    "aliases": [],
+    "status": "stable",
+    "description": "The filled variant of the keyboard family.",
+    "animated": false
+  },
+  {
     "id": "language",
     "family": "language",
     "variant": "outline",
@@ -924,6 +1023,17 @@
     "animated": false
   },
   {
+    "id": "link",
+    "family": "link",
+    "variant": "outline",
+    "category": "actions",
+    "tags": ["link", "chain", "url", "hyperlink", "connect"],
+    "aliases": [],
+    "status": "stable",
+    "description": "Two interlocking links with a central horizontal bar.",
+    "animated": false
+  },
+  {
     "id": "linux",
     "family": "linux",
     "variant": "filled",
@@ -1020,6 +1130,28 @@
     "aliases": ["restore-window"],
     "status": "stable",
     "description": "An outlined window for expanding or restoring a minimized panel.",
+    "animated": false
+  },
+  {
+    "id": "message-square-text",
+    "family": "message-square-text",
+    "variant": "outline",
+    "category": "people",
+    "tags": ["message", "text", "chat", "feedback", "comment", "conversation"],
+    "aliases": [],
+    "status": "stable",
+    "description": "A rectangular speech bubble with two lines of text.",
+    "animated": false
+  },
+  {
+    "id": "message-square-text-filled",
+    "family": "message-square-text",
+    "variant": "filled",
+    "category": "people",
+    "tags": ["message", "text", "chat", "feedback", "comment", "conversation"],
+    "aliases": [],
+    "status": "stable",
+    "description": "The filled variant of the message-square-text family.",
     "animated": false
   },
   {
@@ -1174,6 +1306,50 @@
     "aliases": [],
     "status": "stable",
     "description": "The filled variant of the palette family.",
+    "animated": false
+  },
+  {
+    "id": "panel-left",
+    "family": "panel-left",
+    "variant": "outline",
+    "category": "layout",
+    "tags": ["panel", "left", "sidebar", "navigation", "window"],
+    "aliases": [],
+    "status": "stable",
+    "description": "A window divided by a left rail.",
+    "animated": false
+  },
+  {
+    "id": "panel-left-filled",
+    "family": "panel-left",
+    "variant": "filled",
+    "category": "layout",
+    "tags": ["panel", "left", "sidebar", "navigation", "window"],
+    "aliases": [],
+    "status": "stable",
+    "description": "The filled variant of the panel-left family.",
+    "animated": false
+  },
+  {
+    "id": "panel-top",
+    "family": "panel-top",
+    "variant": "outline",
+    "category": "layout",
+    "tags": ["panel", "top", "header", "topbar", "window"],
+    "aliases": [],
+    "status": "stable",
+    "description": "A window divided by a top bar.",
+    "animated": false
+  },
+  {
+    "id": "panel-top-filled",
+    "family": "panel-top",
+    "variant": "filled",
+    "category": "layout",
+    "tags": ["panel", "top", "header", "topbar", "window"],
+    "aliases": [],
+    "status": "stable",
+    "description": "The filled variant of the panel-top family.",
     "animated": false
   },
   {
@@ -1384,6 +1560,28 @@
     "status": "stable",
     "description": "The filled variant of the shapes family.",
     "animated": true
+  },
+  {
+    "id": "shield-check",
+    "family": "shield-check",
+    "variant": "outline",
+    "category": "status",
+    "tags": ["shield", "check", "security", "privacy", "verified", "safe"],
+    "aliases": [],
+    "status": "stable",
+    "description": "A verified shield with a centered check mark.",
+    "animated": false
+  },
+  {
+    "id": "shield-check-filled",
+    "family": "shield-check",
+    "variant": "filled",
+    "category": "status",
+    "tags": ["shield", "check", "security", "privacy", "verified", "safe"],
+    "aliases": [],
+    "status": "stable",
+    "description": "The filled variant of the shield-check family.",
+    "animated": false
   },
   {
     "id": "shirt",

@@ -1,0 +1,31 @@
+/* This file is generated from icons/keyboard-filled.svg by scripts/generate.ts. Do not edit. */
+import { forwardRef } from 'react';
+
+import type { IconProps } from '../icon-props.js';
+
+export type KeyboardFilledIconProps = IconProps;
+
+export const KeyboardFilledIcon = /* @__PURE__ */ forwardRef<
+  SVGSVGElement,
+  KeyboardFilledIconProps
+>(function KeyboardFilledIcon({ size = 24, ...props }: KeyboardFilledIconProps, ref) {
+  return (
+    <svg
+      ref={ref}
+      aria-hidden={props['aria-label'] || props['aria-labelledby'] ? undefined : true}
+      {...props}
+      fill="currentColor"
+      height={size}
+      viewBox="0 0 24 24"
+      width={size}
+    >
+      <path
+        d={
+          'M3 5h18l1 1v12l-1 1H3l-1-1V6z M5 8h2v1.75h-2z M9 8h2v1.75h-2z M13 8h2v1.75h-2z M17 8h2v1.75h-2z M5 11h2v1.75h-2z M9 11h2v1.75h-2z M13 11h2v1.75h-2z M17 11h2v1.75h-2z M7 14h10v2H7z'
+        }
+        fillRule="evenodd"
+      />
+    </svg>
+  );
+});
+KeyboardFilledIcon.displayName = 'KeyboardFilledIcon';

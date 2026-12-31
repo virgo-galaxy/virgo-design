@@ -16,6 +16,17 @@ const relatedGroups: readonly (readonly IconFamily[])[] = [
   ['external-link', 'globe', 'home'],
   ['home', 'dashboard', 'layout'],
 
+  ['compass', 'globe', 'home'],
+  ['link', 'external-link'],
+  ['book-open', 'file-text'],
+  ['shield-check', 'lock', 'unlock'],
+  ['audio-lines', 'microphone'],
+  ['camera', 'microphone'],
+  ['keyboard', 'arrow-enter', 'arrow-return'],
+  ['message-square-text', 'mail', 'bot'],
+  ['panel-top', 'panel-left', 'layout'],
+  ['panel-left', 'sidebar-collapse', 'sidebar-expand'],
+
   // Layout and interaction
   ['align-center', 'align-left', 'align-right'],
   ['align-center', 'align-left', 'align-right', 'file-text'],

@@ -10,14 +10,19 @@ import { ArrowLeftIcon } from './ArrowLeftIcon.js';
 import { ArrowReturnIcon } from './ArrowReturnIcon.js';
 import { ArrowRightIcon } from './ArrowRightIcon.js';
 import { ArrowUpIcon } from './ArrowUpIcon.js';
+import { AudioLinesIcon } from './AudioLinesIcon.js';
 import { BellFilledIcon } from './BellFilledIcon.js';
 import { BellIcon } from './BellIcon.js';
+import { BookOpenFilledIcon } from './BookOpenFilledIcon.js';
+import { BookOpenIcon } from './BookOpenIcon.js';
 import { BotFilledIcon } from './BotFilledIcon.js';
 import { BotIcon } from './BotIcon.js';
 import { BriefcaseFilledIcon } from './BriefcaseFilledIcon.js';
 import { BriefcaseIcon } from './BriefcaseIcon.js';
 import { CalendarFilledIcon } from './CalendarFilledIcon.js';
 import { CalendarIcon } from './CalendarIcon.js';
+import { CameraFilledIcon } from './CameraFilledIcon.js';
+import { CameraIcon } from './CameraIcon.js';
 import { ChartLineIcon } from './ChartLineIcon.js';
 import { CheckIcon } from './CheckIcon.js';
 import { ChevronDownIcon } from './ChevronDownIcon.js';
@@ -40,6 +45,8 @@ import { CloseIcon } from './CloseIcon.js';
 import { CloudFilledIcon } from './CloudFilledIcon.js';
 import { CloudIcon } from './CloudIcon.js';
 import { CodeIcon } from './CodeIcon.js';
+import { CompassFilledIcon } from './CompassFilledIcon.js';
+import { CompassIcon } from './CompassIcon.js';
 import { CopyIcon } from './CopyIcon.js';
 import { CursorArrowIcon } from './CursorArrowIcon.js';
 import { CybertruckIcon } from './CybertruckIcon.js';
@@ -73,6 +80,8 @@ import { GlobeIcon } from './GlobeIcon.js';
 import { GripIcon } from './GripIcon.js';
 import { HomeFilledIcon } from './HomeFilledIcon.js';
 import { HomeIcon } from './HomeIcon.js';
+import { KeyboardFilledIcon } from './KeyboardFilledIcon.js';
+import { KeyboardIcon } from './KeyboardIcon.js';
 import { LanguageEnIcon } from './LanguageEnIcon.js';
 import { LanguageIcon } from './LanguageIcon.js';
 import { LanguageJaIcon } from './LanguageJaIcon.js';
@@ -83,6 +92,7 @@ import { LayersFilledIcon } from './LayersFilledIcon.js';
 import { LayersIcon } from './LayersIcon.js';
 import { LayoutFilledIcon } from './LayoutFilledIcon.js';
 import { LayoutIcon } from './LayoutIcon.js';
+import { LinkIcon } from './LinkIcon.js';
 import { LinuxIcon } from './LinuxIcon.js';
 import { LockFilledIcon } from './LockFilledIcon.js';
 import { LockIcon } from './LockIcon.js';
@@ -92,6 +102,8 @@ import { MailIcon } from './MailIcon.js';
 import { MailOpenFilledIcon } from './MailOpenFilledIcon.js';
 import { MailOpenIcon } from './MailOpenIcon.js';
 import { MaximizeIcon } from './MaximizeIcon.js';
+import { MessageSquareTextFilledIcon } from './MessageSquareTextFilledIcon.js';
+import { MessageSquareTextIcon } from './MessageSquareTextIcon.js';
 import { MicrophoneFilledIcon } from './MicrophoneFilledIcon.js';
 import { MicrophoneIcon } from './MicrophoneIcon.js';
 import { MinusIcon } from './MinusIcon.js';
@@ -106,6 +118,10 @@ import { NetworkNeighborhoodFilledIcon } from './NetworkNeighborhoodFilledIcon.j
 import { NetworkNeighborhoodIcon } from './NetworkNeighborhoodIcon.js';
 import { PaletteFilledIcon } from './PaletteFilledIcon.js';
 import { PaletteIcon } from './PaletteIcon.js';
+import { PanelLeftFilledIcon } from './PanelLeftFilledIcon.js';
+import { PanelLeftIcon } from './PanelLeftIcon.js';
+import { PanelTopFilledIcon } from './PanelTopFilledIcon.js';
+import { PanelTopIcon } from './PanelTopIcon.js';
 import { PauseFilledIcon } from './PauseFilledIcon.js';
 import { PauseIcon } from './PauseIcon.js';
 import { PinFilledIcon } from './PinFilledIcon.js';
@@ -125,6 +141,8 @@ import { SettingsFilledIcon } from './SettingsFilledIcon.js';
 import { SettingsIcon } from './SettingsIcon.js';
 import { ShapesFilledIcon } from './ShapesFilledIcon.js';
 import { ShapesIcon } from './ShapesIcon.js';
+import { ShieldCheckFilledIcon } from './ShieldCheckFilledIcon.js';
+import { ShieldCheckIcon } from './ShieldCheckIcon.js';
 import { ShirtFilledIcon } from './ShirtFilledIcon.js';
 import { ShirtIcon } from './ShirtIcon.js';
 import { SidebarCollapseIcon } from './SidebarCollapseIcon.js';
@@ -171,14 +189,19 @@ export const iconComponents = {
   'arrow-return': ArrowReturnIcon,
   'arrow-right': ArrowRightIcon,
   'arrow-up': ArrowUpIcon,
+  'audio-lines': AudioLinesIcon,
   'bell-filled': BellFilledIcon,
   bell: BellIcon,
+  'book-open-filled': BookOpenFilledIcon,
+  'book-open': BookOpenIcon,
   'bot-filled': BotFilledIcon,
   bot: BotIcon,
   'briefcase-filled': BriefcaseFilledIcon,
   briefcase: BriefcaseIcon,
   'calendar-filled': CalendarFilledIcon,
   calendar: CalendarIcon,
+  'camera-filled': CameraFilledIcon,
+  camera: CameraIcon,
   'chart-line': ChartLineIcon,
   check: CheckIcon,
   'chevron-down': ChevronDownIcon,
@@ -201,6 +224,8 @@ export const iconComponents = {
   'cloud-filled': CloudFilledIcon,
   cloud: CloudIcon,
   code: CodeIcon,
+  'compass-filled': CompassFilledIcon,
+  compass: CompassIcon,
   copy: CopyIcon,
   'cursor-arrow': CursorArrowIcon,
   cybertruck: CybertruckIcon,
@@ -234,6 +259,8 @@ export const iconComponents = {
   grip: GripIcon,
   'home-filled': HomeFilledIcon,
   home: HomeIcon,
+  'keyboard-filled': KeyboardFilledIcon,
+  keyboard: KeyboardIcon,
   'language-en': LanguageEnIcon,
   language: LanguageIcon,
   'language-ja': LanguageJaIcon,
@@ -244,6 +271,7 @@ export const iconComponents = {
   layers: LayersIcon,
   'layout-filled': LayoutFilledIcon,
   layout: LayoutIcon,
+  link: LinkIcon,
   linux: LinuxIcon,
   'lock-filled': LockFilledIcon,
   lock: LockIcon,
@@ -253,6 +281,8 @@ export const iconComponents = {
   'mail-open-filled': MailOpenFilledIcon,
   'mail-open': MailOpenIcon,
   maximize: MaximizeIcon,
+  'message-square-text-filled': MessageSquareTextFilledIcon,
+  'message-square-text': MessageSquareTextIcon,
   'microphone-filled': MicrophoneFilledIcon,
   microphone: MicrophoneIcon,
   minus: MinusIcon,
@@ -267,6 +297,10 @@ export const iconComponents = {
   'network-neighborhood': NetworkNeighborhoodIcon,
   'palette-filled': PaletteFilledIcon,
   palette: PaletteIcon,
+  'panel-left-filled': PanelLeftFilledIcon,
+  'panel-left': PanelLeftIcon,
+  'panel-top-filled': PanelTopFilledIcon,
+  'panel-top': PanelTopIcon,
   'pause-filled': PauseFilledIcon,
   pause: PauseIcon,
   'pin-filled': PinFilledIcon,
@@ -286,6 +320,8 @@ export const iconComponents = {
   settings: SettingsIcon,
   'shapes-filled': ShapesFilledIcon,
   shapes: ShapesIcon,
+  'shield-check-filled': ShieldCheckFilledIcon,
+  'shield-check': ShieldCheckIcon,
   'shirt-filled': ShirtFilledIcon,
   shirt: ShirtIcon,
   'sidebar-collapse': SidebarCollapseIcon,

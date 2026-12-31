@@ -30,6 +30,36 @@ const selectFormat = async (label: string, trigger = 'Code format') => {
   await userEvent.click(screen.getByRole('option', { name: label }));
 };
 describe('Icons platform', () => {
+  it.each([
+    ['camera', '相机', 'microphone'],
+    ['keyboard', '快捷键', 'arrow-enter'],
+    ['audio-lines', '声波', 'microphone'],
+    ['book-open', '手册', 'file-text'],
+    ['compass', '指南针', 'globe'],
+    ['shield-check', '防护', 'lock'],
+    ['message-square-text', '反馈', 'mail'],
+    ['panel-left', '左侧面板', 'panel-top'],
+    ['panel-top', '顶部面板', 'panel-left'],
+    ['link', '超链接', 'external-link'],
+  ] as const)(
+    'resolves %s in the catalogue, variant picker and related results',
+    (id, query, other) => {
+      const family = iconManifest.filter((icon) => icon.family === id);
+      const category = family[0]!.category;
+      for (const term of [id, query]) {
+        const results = searchWebsiteIcons(term, category).map((icon) => icon.id);
+        expect(results).toEqual(expect.arrayContaining(family.map((icon) => icon.id)));
+      }
+      for (const variant of family) {
+        const page = mount(<IconDetail id={variant.id} />);
+        expect(
+          document.querySelector('.icon-related-card[href="/icons/' + other + '"]'),
+        ).toBeInTheDocument();
+        expect(screen.getByTestId('large-icon-glyph')).toBeInTheDocument();
+        page.unmount();
+      }
+    },
+  );
   it('lists the silver Grok bot with its public import and original SVG export', async () => {
     expect(searchWebsiteIcons('亮银 机器人').map((icon) => icon.id)).toEqual(['grok-bot']);
     mount(<IconDetail id="grok-bot" />);

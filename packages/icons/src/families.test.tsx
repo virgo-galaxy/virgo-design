@@ -9,6 +9,15 @@ import { iconComponents } from './registry';
 import { iconComponentName, validateIconSvg } from './tooling';
 
 const dualFamilies = [
+  'camera',
+  'keyboard',
+  'book-open',
+  'compass',
+  'shield-check',
+  'message-square-text',
+  'panel-top',
+  'panel-left',
+
   'bell',
   'bot',
   'briefcase',

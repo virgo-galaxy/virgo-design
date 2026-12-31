@@ -12,8 +12,14 @@ export { ArrowLeftIcon, type ArrowLeftIconProps } from './generated/ArrowLeftIco
 export { ArrowReturnIcon, type ArrowReturnIconProps } from './generated/ArrowReturnIcon.js';
 export { ArrowRightIcon, type ArrowRightIconProps } from './generated/ArrowRightIcon.js';
 export { ArrowUpIcon, type ArrowUpIconProps } from './generated/ArrowUpIcon.js';
+export { AudioLinesIcon, type AudioLinesIconProps } from './generated/AudioLinesIcon.js';
 export { BellFilledIcon, type BellFilledIconProps } from './generated/BellFilledIcon.js';
 export { BellIcon, type BellIconProps } from './generated/BellIcon.js';
+export {
+  BookOpenFilledIcon,
+  type BookOpenFilledIconProps,
+} from './generated/BookOpenFilledIcon.js';
+export { BookOpenIcon, type BookOpenIconProps } from './generated/BookOpenIcon.js';
 export { BotFilledIcon, type BotFilledIconProps } from './generated/BotFilledIcon.js';
 export { BotIcon, type BotIconProps } from './generated/BotIcon.js';
 export {
@@ -26,6 +32,8 @@ export {
   type CalendarFilledIconProps,
 } from './generated/CalendarFilledIcon.js';
 export { CalendarIcon, type CalendarIconProps } from './generated/CalendarIcon.js';
+export { CameraFilledIcon, type CameraFilledIconProps } from './generated/CameraFilledIcon.js';
+export { CameraIcon, type CameraIconProps } from './generated/CameraIcon.js';
 export { ChartLineIcon, type ChartLineIconProps } from './generated/ChartLineIcon.js';
 export { CheckIcon, type CheckIconProps } from './generated/CheckIcon.js';
 export { ChevronDownIcon, type ChevronDownIconProps } from './generated/ChevronDownIcon.js';
@@ -54,6 +62,8 @@ export { CloseIcon, type CloseIconProps } from './generated/CloseIcon.js';
 export { CloudFilledIcon, type CloudFilledIconProps } from './generated/CloudFilledIcon.js';
 export { CloudIcon, type CloudIconProps } from './generated/CloudIcon.js';
 export { CodeIcon, type CodeIconProps } from './generated/CodeIcon.js';
+export { CompassFilledIcon, type CompassFilledIconProps } from './generated/CompassFilledIcon.js';
+export { CompassIcon, type CompassIconProps } from './generated/CompassIcon.js';
 export { CopyIcon, type CopyIconProps } from './generated/CopyIcon.js';
 export { CursorArrowIcon, type CursorArrowIconProps } from './generated/CursorArrowIcon.js';
 export { CybertruckIcon, type CybertruckIconProps } from './generated/CybertruckIcon.js';
@@ -102,6 +112,11 @@ export { GlobeIcon, type GlobeIconProps } from './generated/GlobeIcon.js';
 export { GripIcon, type GripIconProps } from './generated/GripIcon.js';
 export { HomeFilledIcon, type HomeFilledIconProps } from './generated/HomeFilledIcon.js';
 export { HomeIcon, type HomeIconProps } from './generated/HomeIcon.js';
+export {
+  KeyboardFilledIcon,
+  type KeyboardFilledIconProps,
+} from './generated/KeyboardFilledIcon.js';
+export { KeyboardIcon, type KeyboardIconProps } from './generated/KeyboardIcon.js';
 export { LanguageEnIcon, type LanguageEnIconProps } from './generated/LanguageEnIcon.js';
 export { LanguageIcon, type LanguageIconProps } from './generated/LanguageIcon.js';
 export { LanguageJaIcon, type LanguageJaIconProps } from './generated/LanguageJaIcon.js';
@@ -112,6 +127,7 @@ export { LayersFilledIcon, type LayersFilledIconProps } from './generated/Layers
 export { LayersIcon, type LayersIconProps } from './generated/LayersIcon.js';
 export { LayoutFilledIcon, type LayoutFilledIconProps } from './generated/LayoutFilledIcon.js';
 export { LayoutIcon, type LayoutIconProps } from './generated/LayoutIcon.js';
+export { LinkIcon, type LinkIconProps } from './generated/LinkIcon.js';
 export { LinuxIcon, type LinuxIconProps } from './generated/LinuxIcon.js';
 export { LockFilledIcon, type LockFilledIconProps } from './generated/LockFilledIcon.js';
 export { LockIcon, type LockIconProps } from './generated/LockIcon.js';
@@ -124,6 +140,14 @@ export {
 } from './generated/MailOpenFilledIcon.js';
 export { MailOpenIcon, type MailOpenIconProps } from './generated/MailOpenIcon.js';
 export { MaximizeIcon, type MaximizeIconProps } from './generated/MaximizeIcon.js';
+export {
+  MessageSquareTextFilledIcon,
+  type MessageSquareTextFilledIconProps,
+} from './generated/MessageSquareTextFilledIcon.js';
+export {
+  MessageSquareTextIcon,
+  type MessageSquareTextIconProps,
+} from './generated/MessageSquareTextIcon.js';
 export {
   MicrophoneFilledIcon,
   type MicrophoneFilledIconProps,
@@ -150,6 +174,16 @@ export {
 } from './generated/NetworkNeighborhoodIcon.js';
 export { PaletteFilledIcon, type PaletteFilledIconProps } from './generated/PaletteFilledIcon.js';
 export { PaletteIcon, type PaletteIconProps } from './generated/PaletteIcon.js';
+export {
+  PanelLeftFilledIcon,
+  type PanelLeftFilledIconProps,
+} from './generated/PanelLeftFilledIcon.js';
+export { PanelLeftIcon, type PanelLeftIconProps } from './generated/PanelLeftIcon.js';
+export {
+  PanelTopFilledIcon,
+  type PanelTopFilledIconProps,
+} from './generated/PanelTopFilledIcon.js';
+export { PanelTopIcon, type PanelTopIconProps } from './generated/PanelTopIcon.js';
 export { PauseFilledIcon, type PauseFilledIconProps } from './generated/PauseFilledIcon.js';
 export { PauseIcon, type PauseIconProps } from './generated/PauseIcon.js';
 export { PinFilledIcon, type PinFilledIconProps } from './generated/PinFilledIcon.js';
@@ -184,6 +218,11 @@ export {
 export { SettingsIcon, type SettingsIconProps } from './generated/SettingsIcon.js';
 export { ShapesFilledIcon, type ShapesFilledIconProps } from './generated/ShapesFilledIcon.js';
 export { ShapesIcon, type ShapesIconProps } from './generated/ShapesIcon.js';
+export {
+  ShieldCheckFilledIcon,
+  type ShieldCheckFilledIconProps,
+} from './generated/ShieldCheckFilledIcon.js';
+export { ShieldCheckIcon, type ShieldCheckIconProps } from './generated/ShieldCheckIcon.js';
 export { ShirtFilledIcon, type ShirtFilledIconProps } from './generated/ShirtFilledIcon.js';
 export { ShirtIcon, type ShirtIconProps } from './generated/ShirtIcon.js';
 export {

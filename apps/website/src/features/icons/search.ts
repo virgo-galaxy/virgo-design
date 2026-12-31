@@ -6,6 +6,16 @@ import {
 
 import { type IconId, iconManifest } from './catalogue';
 export const chineseIconKeywords = {
+  camera: ['相机', '拍照', '摄影', '照片', '头像'],
+  keyboard: ['键盘', '快捷键', '输入', '按键'],
+  'audio-lines': ['音频', '声波', '波形', '声音', '语音'],
+  'book-open': ['书本', '打开的书', '阅读', '文档', '手册', '指南'],
+  compass: ['指南针', '探索', '导航', '发现', '方向'],
+  'shield-check': ['安全', '防护', '验证', '隐私', '盾牌'],
+  'message-square-text': ['消息', '对话', '聊天', '反馈', '评论'],
+  'panel-top': ['顶部面板', '顶栏', '页眉', '窗口'],
+  'panel-left': ['左侧面板', '侧栏', '导航', '窗口'],
+  link: ['链接', '超链接', '连接', '网址'],
   'grok-bot': ['管理员', '机器人', '头像', '银色', '亮银', 'Bot'],
   'resize-corner-bottom-left': ['缩放', '等比缩放', '调整大小', '缩放角', '左下'],
   'resize-corner-bottom-right': ['缩放', '等比缩放', '调整大小', '缩放角', '右下'],
