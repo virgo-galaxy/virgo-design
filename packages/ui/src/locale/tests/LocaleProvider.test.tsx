@@ -11,6 +11,7 @@ import { DatePicker } from '../../components/DatePicker';
 import { Input } from '../../components/Input';
 import { Pagination } from '../../components/Pagination';
 import { Select } from '../../components/Select';
+import { Slider } from '../../components/Slider';
 import { Table } from '../../components/Table';
 import { Tabs } from '../../components/Tabs';
 import { Tag } from '../../components/Tag';
@@ -20,6 +21,28 @@ import { enUS, zhCN } from '..';
 import { LocaleProvider } from '../provider/LocaleProvider';
 
 describe('LocaleProvider', () => {
+  it('localizes range thumbs and carousel roles without replacing explicit labels', () => {
+    render(
+      <LocaleProvider locale={zhCN}>
+        <Slider.Range defaultValue={[10, 20]} thumbLabels={['Minimum']} />
+        <Carousel count={2} aria-label="Demo">
+          <Carousel.Item index={0}>First</Carousel.Item>
+          <Carousel.Item index={1} aria-roledescription="Page">
+            Second
+          </Carousel.Item>
+        </Carousel>
+      </LocaleProvider>,
+    );
+    expect(screen.getByRole('slider', { name: 'Minimum' })).toBeInTheDocument();
+    expect(screen.getByRole('slider', { name: '值 2' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Demo' })).toHaveAttribute(
+      'aria-roledescription',
+      '轮播',
+    );
+    expect(screen.getByText('First')).toHaveAttribute('aria-roledescription', '幻灯片');
+    expect(screen.getByText('Second')).toHaveAttribute('aria-roledescription', 'Page');
+  });
+
   it('localizes color editing controls and preserves an individual field override', async () => {
     const user = userEvent.setup();
     const picker = (

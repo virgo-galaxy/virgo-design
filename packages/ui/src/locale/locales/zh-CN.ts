@@ -64,7 +64,10 @@ export const zhCN: UILocale = {
     sortDescending: '点击降序',
     clearSorting: '取消排序',
   },
+  slider: { thumbLabel: (position) => `值 ${position}` },
   carousel: {
+    roleDescription: '轮播',
+    slideRoleDescription: '幻灯片',
     previousSlide: '上一页',
     nextSlide: '下一页',
     goToSlide: (slide) => `前往页码 ${slide}`,

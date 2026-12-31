@@ -37,6 +37,7 @@ export const CarouselRoot = forwardRef<HTMLDivElement, CarouselProps>(function C
   },
   ref,
 ) {
+  const labels = useLocale().carousel;
   const [stacked, setStacked] = useState(false);
 
   useEffect(() => {
@@ -54,6 +55,7 @@ export const CarouselRoot = forwardRef<HTMLDivElement, CarouselProps>(function C
     <SizeContext.Provider value={size}>
       <ArrowContext.Provider value={arrows}>
         <PrimitiveCarousel
+          aria-roledescription={labels.roleDescription}
           {...props}
           ref={ref}
           layout={stackBelow !== undefined && stacked ? 'stacked' : layout}
@@ -133,8 +135,10 @@ export const CarouselItem = forwardRef<HTMLDivElement, CarouselItemProps>(functi
   { className, ...props },
   ref,
 ) {
+  const labels = useLocale().carousel;
   return (
     <PrimitiveCarousel.Item
+      aria-roledescription={labels.slideRoleDescription}
       {...props}
       ref={ref}
       data-slot="item"

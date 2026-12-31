@@ -51,7 +51,10 @@ export interface UILocale {
     sortDescending: string;
     clearSorting: string;
   };
+  slider?: { thumbLabel: (position: number) => string };
   carousel: {
+    roleDescription?: string;
+    slideRoleDescription?: string;
     previousSlide: string;
     nextSlide: string;
     goToSlide: (slide: number) => string;

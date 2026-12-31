@@ -64,7 +64,10 @@ export const enUS: UILocale = {
     sortDescending: 'Click to sort descending',
     clearSorting: 'Click to cancel sorting',
   },
+  slider: { thumbLabel: (position) => `Value ${position}` },
   carousel: {
+    roleDescription: 'carousel',
+    slideRoleDescription: 'slide',
     previousSlide: 'Previous slide',
     nextSlide: 'Next slide',
     goToSlide: (slide) => `Go to slide ${slide}`,

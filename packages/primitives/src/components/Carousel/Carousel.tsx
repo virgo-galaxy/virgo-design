@@ -141,7 +141,7 @@ export const CarouselRoot = forwardRef<HTMLDivElement, CarouselProps>(function C
         {...props}
         ref={ref}
         role={props.role ?? 'region'}
-        aria-roledescription="carousel"
+        aria-roledescription={props['aria-roledescription'] ?? 'carousel'}
         data-index={index}
         data-layout={layout}
         data-dragging={dragging || undefined}
@@ -334,7 +334,7 @@ export const CarouselItem = forwardRef<HTMLDivElement, CarouselItemProps>(functi
       {...props}
       ref={ref}
       role={props.role ?? 'group'}
-      aria-roledescription="slide"
+      aria-roledescription={props['aria-roledescription'] ?? 'slide'}
       aria-label={props['aria-label'] ?? `${index + 1} / ${state.count}`}
       data-active={active}
       aria-hidden={active ? props['aria-hidden'] : true}
