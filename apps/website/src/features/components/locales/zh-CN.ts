@@ -106,7 +106,8 @@ export const componentsZhCN = {
     input: '接收单行文本，支持可选装饰、清空、密码显示与原生输入语义。',
     radio: '使用标准圆形单选控件，在分组中选择一个值。',
     'segmented-control': '以相连分段呈现紧凑的互斥选项，基于单选组语义。',
-    select: '通过支持键盘访问的 Virgo 下拉控件，从选项列表中选择一个值。',
+    select:
+      '用键盘选择一个或多个值。用 Select.Group 为相关选项分组命名，用 Select.Separator 添加视觉分隔线。',
     switch: '通过熟悉的胶囊形控件或控制台推子外观切换即时二元状态。',
     cursor: '限定范围的鼠标跟踪、半透明 Virgo 指针与可复用的指针跟随反馈。',
     accordion: '将相关章节组织为可独立或互斥展开的支持主题换肤的面板。',

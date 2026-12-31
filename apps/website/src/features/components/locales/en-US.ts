@@ -121,7 +121,7 @@ export const componentsEnUS = {
     'segmented-control':
       'Presents a compact set of mutually exclusive choices as connected segments backed by radio-group semantics.',
     select:
-      'Chooses one value from a list of options through a keyboard-accessible Virgo dropdown control.',
+      'Choose one or more values with the keyboard. Use Select.Group to label related options and Select.Separator to divide them visually.',
     switch:
       'Toggles an immediate binary state with either a familiar pill control or a console-style fader appearance.',
     cursor:

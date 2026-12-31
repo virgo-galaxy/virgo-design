@@ -452,7 +452,7 @@ export const primitiveDetails = {
     publicApi: ['Radio', 'Radio.Group', 'RadioProps', 'RadioGroupProps'],
   },
   select: {
-    parts: ['Root', 'Multiple', 'Trigger', 'Content', 'Option', 'Remove'],
+    parts: ['Root', 'Multiple', 'Trigger', 'Content', 'Group', 'Separator', 'Option', 'Remove'],
     behaviors: [
       'primitives.docs.select.behaviors.item1',
       'primitives.docs.select.behaviors.item2',
@@ -467,6 +467,8 @@ export const primitiveDetails = {
       'Select.Multiple',
       'Select.Trigger',
       'Select.Content',
+      'Select.Group',
+      'Select.Separator',
       'Select.Option',
       'Select.Remove',
     ],
