@@ -7,7 +7,12 @@ export default function App() {
   const { t } = useTranslation();
 
   return (
-    <div className={styles.root!}>
+    <div
+      className={styles.root!}
+      role="region"
+      aria-label={t('examples.layout.copy.stickyHeader')}
+      tabIndex={0}
+    >
       <Layout className={styles.layout!}>
         <Layout.Header
           contentAlign="center"
