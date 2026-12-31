@@ -2,6 +2,12 @@ import type { ApiDescriptionResources } from '../../api-description-resources';
 
 export const messages = {
   components: {
+    kbd: {
+      api: {
+        'kbd-props.properties.size.description': '按鍵尺寸。',
+        'kbd-group-props.properties.size.description': '組合快速鍵中按鍵的預設尺寸。',
+      },
+    },
     accordion: {
       api: {
         'accordion-props.properties.type.description':
@@ -278,6 +284,10 @@ export const messages = {
     },
     'color-picker': {
       api: {
+        'color-picker-panel-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
+        'color-picker-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
         'color-picker-props.properties.size.description': '視覺密度。',
         'color-picker-props.properties.open.description': '受控的取色面板展開狀態。',
         'color-picker-props.properties.default-open.description': '取色面板的初始展開狀態。',
@@ -414,6 +424,8 @@ export const messages = {
     },
     'context-menu': {
       api: {
+        'context-menu-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
         'context-menu-props.description': '帶樣式的上下文選單，用於操作觸發選單的物件。',
         'context-menu-props.properties.size.description': '選單行密度，巢狀選單會繼承此設定。',
         'context-menu-props.properties.open.description': '受控模式下的選單顯示狀態。',
@@ -468,6 +480,8 @@ export const messages = {
     },
     'date-picker': {
       api: {
+        'date-picker-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
         'date-picker-props.properties.size.description': '視覺密度。',
         'date-picker-props.properties.value.description':
           '受控日期，格式為 YYYY-MM-DD，空字串表示未選擇。',
@@ -777,6 +791,8 @@ export const messages = {
     },
     'floating-action': {
       api: {
+        'floating-action-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
         'floating-action-props.properties.aria-label.description':
           '操作沒有可見文字標籤，因此必須提供無障礙名稱。',
         'floating-action-props.properties.children.description': '按鈕唯一可見內容中的圖示。',
@@ -821,6 +837,12 @@ export const messages = {
     },
     input: {
       api: {
+        'textarea-props.properties.auto-size.description':
+          '高度隨內容變化。省略時保留手動調整大小的行為。',
+        'textarea-props.properties.min-rows.description':
+          '自動調整高度時的最少可見行數，預設使用 rows 或 1。',
+        'textarea-props.properties.max-rows.description':
+          '自動調整高度時開始捲動前的最大行數，預設不限制。',
         'input-stepper-repeat-options.properties.delay.description':
           '按住按鈕後開始重複步進之前的延遲，單位毫秒。',
         'input-stepper-repeat-options.properties.interval.description':
@@ -980,6 +1002,8 @@ export const messages = {
     },
     menu: {
       api: {
+        'menu-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
         'menu-content-props.properties.placement.description':
           '首選彈層位置；會自動翻轉和偏移以保持在視口內。',
         'menu-content-props.properties.offset.description': '錨點與彈層之間的距離，單位為畫素。',
@@ -1042,6 +1066,8 @@ export const messages = {
     },
     menubar: {
       api: {
+        'menubar-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
         'menubar-props.properties.size.description': '內建控制元件的尺寸規格。',
         'menubar-props.properties.value.description': '開啟的頂層選單值；null 關閉全部選單。',
         'menubar-props.properties.default-value.description':
@@ -1137,6 +1163,8 @@ export const messages = {
     },
     popover: {
       api: {
+        'popover-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
         'popover-props.properties.open.description': '受控的顯示狀態。',
         'popover-props.properties.default-open.description': '未傳 open 時的初始顯示狀態。',
         'popover-props.properties.on-open-change.description': '元件請求開啟或關閉時呼叫。',
@@ -1225,6 +1253,11 @@ export const messages = {
     },
     select: {
       api: {
+        'select-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
+        'select-content-props.properties.align-item-with-trigger.description':
+          '在上方或下方展開且空間足夠時，將初始選取項目與觸發按鈕的中心對齊。',
+        'select-group-props.properties.label.description': '可見的群組標題，預設用作無障礙名稱。',
         'select-props.properties.children.description': '此選擇器的觸發器與選項。',
         'select-props.properties.size.description': '與選項匹配的受控值。',
         'select-props.properties.invalid.description': '標記選擇值無效。',
@@ -1576,6 +1609,23 @@ export const messages = {
     },
     toast: {
       api: {
+        'toast-props.properties.timer-key.description':
+          '變更此鍵可重新開始自動關閉倒數，保留目前的訊息節點。',
+        'toast-root-props.properties.timer-key.description':
+          '變更此鍵可重新開始自動關閉倒數，保留目前的訊息節點。',
+        'toast-options.properties.id.description': '重複使用相同 ID 會取代目前的訊息並重設計時器。',
+        'toast-options.properties.description.description': '在訊息下方顯示的補充資訊。',
+        'toast-options.properties.appearance.description': '面板通知或依內容寬度顯示的精簡提示。',
+        'toast-options.properties.priority.description': '螢幕閱讀器的播報優先順序。',
+        'toast-options.properties.duration.description': '自動關閉前的毫秒數。設為 0 可維持顯示。',
+        'toast-options.properties.icon.description': '取代狀態圖示。設為 false 可隱藏。',
+        'toast-options.properties.intent.description': '決定圖示和強調色的語意狀態。',
+        'toaster-props.properties.manager.description':
+          '每個通知堆疊使用一個管理器。請在渲染週期外或狀態初始化函式中建立一次。',
+        'toaster-props.properties.placement.description': '通知堆疊在可視區域中的位置。',
+        'toaster-props.properties.portal.description':
+          '將通知掛載到頁面版面外並保留主題與方向，設為 false 時在原位置顯示。',
+        'toaster-props.properties.hotkey.description': '將焦點移入通知區域的快速鍵。',
         'toast-provider-props.properties.children.description': '共享此提供器的通知和顯示區域。',
         'toast-provider-props.properties.hotkey.description': '將焦點移入訊息視口的鍵盤快捷鍵。',
         'toast-props.properties.intent.description': '決定圖示和強調色的語義狀態。',
@@ -1620,6 +1670,10 @@ export const messages = {
     },
     tooltip: {
       api: {
+        'tooltip-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
+        'tooltip-provider-props.properties.open-delay.description':
+          '游標停留時的預設延遲毫秒數。鍵盤聚焦時立即顯示。',
         'tooltip-props.properties.anchor-ref.description':
           '受控提示可使用已有元素作為外部錨點；使用方處理懸停和聚焦。',
         'tooltip-props.properties.open.description': '受控的顯示狀態。',

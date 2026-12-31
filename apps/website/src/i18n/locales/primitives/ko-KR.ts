@@ -39,6 +39,8 @@ export const messages = {
     },
     'color-picker': {
       api: {
+        'color-picker-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
         'color-picker-props.properties.open.description': '제어 가능한 패널의 개방 상태.',
         'color-picker-props.properties.default-open.description': '초기 패널이 열린 상태.',
         'color-picker-props.properties.on-open-change.description':
@@ -86,6 +88,8 @@ export const messages = {
     },
     'date-picker': {
       api: {
+        'date-picker-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
         'date-picker-props.properties.value.description':
           '제어된 날짜 형식은 YYYY-MM-DD이며, 빈 문자열은 선택되지 않음을 나타냅니다.',
         'date-picker-props.properties.default-value.description': '초기 선택된 날짜.',
@@ -601,6 +605,8 @@ export const messages = {
     },
     'context-menu': {
       api: {
+        'context-menu-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
         'context-menu-content-props.properties.placement.description':
           '최적의 스테이블 위치; 자동으로 뒤집히거나 이동하여 시야 내에 유지됩니다.',
         'context-menu-content-props.properties.offset.description':
@@ -824,6 +830,8 @@ export const messages = {
     },
     menu: {
       api: {
+        'menu-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
         'menu-checkbox-item-props.properties.checked.description':
           '제어 가능한 선택 상태로, 일부 항목을 선택할 수 있습니다.',
         'menu-checkbox-item-props.properties.default-checked.description':
@@ -875,6 +883,8 @@ export const messages = {
     },
     menubar: {
       api: {
+        'menubar-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
         'menubar-content-props.properties.placement.description':
           '최적의 스테이블 위치; 자동으로 뒤집히거나 이동하여 시야 내에 유지됩니다.',
         'menubar-content-props.properties.offset.description':
@@ -963,6 +973,8 @@ export const messages = {
     },
     popover: {
       api: {
+        'popover-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
         'popover-props.properties.open.description': '제어 가능한 표시 상태.',
         'popover-props.properties.default-open.description':
           'open이 전송되지 않을 경우의 초기 표시 상태입니다.',
@@ -1002,6 +1014,10 @@ export const messages = {
     },
     select: {
       api: {
+        'select-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
+        'select-content-props.properties.align-item-with-trigger.description':
+          '위아래로 열 때 공간이 충분하면 처음 선택된 항목을 버튼 중앙에 맞춥니다.',
         'select-state.properties.multiple.description':
           '단일 선택 값과 다중 선택 값 배열을 구분합니다.',
         'select-state.properties.value.description':
@@ -1072,6 +1088,10 @@ export const messages = {
     },
     toast: {
       api: {
+        'toast-props.properties.timer-key.description':
+          '키를 바꾸면 알림을 다시 마운트하지 않고 자동 닫힘 시간을 초기화합니다.',
+        'toast-root-props.properties.timer-key.description':
+          '키를 바꾸면 알림을 다시 마운트하지 않고 자동 닫힘 시간을 초기화합니다.',
         'toast-provider-props.properties.children.description':
           '이 제공자의 알림 및 표시 영역을 공유합니다.',
         'toast-provider-props.properties.hotkey.description':
@@ -1102,6 +1122,8 @@ export const messages = {
     },
     tooltip: {
       api: {
+        'tooltip-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
         'tooltip-props.properties.anchor-ref.description':
           '제어된 팝업은 기존의 요소를 외부 앵커로 사용할 수 있습니다. 사용자는 홀짝임 및 포커스 처리를 할 수 있습니다.',
         'tooltip-props.properties.open.description': '제어 가능한 표시 상태.',

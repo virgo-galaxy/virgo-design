@@ -2,6 +2,11 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const selectApiZhCN = {
   api: {
+    'select-content-props.properties.align-offset.description':
+      '浮层限制在视口内之前的交叉轴偏移量，单位为像素。正值向右或向下移动。',
+    'select-content-props.properties.align-item-with-trigger.description':
+      '在上方或下方展开且空间足够时，将初始选中项与触发按钮的中心对齐。',
+    'select-group-props.properties.label.description': '可见的分组标题，默认用作无障碍名称。',
     'select-props.properties.children.description': '此选择器的触发器与选项。',
     'select-props.properties.size.description': '与选项匹配的受控值。',
     'select-props.properties.invalid.description': '标记选择值无效。',

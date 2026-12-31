@@ -2,6 +2,12 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const inputApiZhCN = {
   api: {
+    'textarea-props.properties.auto-size.description':
+      '高度随内容变化。省略时保留手动调整大小的行为。',
+    'textarea-props.properties.min-rows.description':
+      '自动调整高度时的最少可见行数，默认使用 rows 或 1。',
+    'textarea-props.properties.max-rows.description':
+      '自动调整高度时开始滚动前的最大行数，默认不限制。',
     'input-password-props.properties.root-class-name.description':
       '输入框外框的业务类名；className 设置原生输入样式。',
     'input-props.properties.root-class-name.description':

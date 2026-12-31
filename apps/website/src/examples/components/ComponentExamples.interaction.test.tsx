@@ -237,8 +237,9 @@ describe('Independent component examples', () => {
     const viewport = screen.getByRole('region', { name: 'Stacked messages' });
     await user.click(screen.getByRole('button', { name: 'Add two toasts' }));
     expect(within(viewport).getAllByRole('status')).toHaveLength(2);
-    await user.click(within(viewport).getAllByRole('button', { name: 'Dismiss message' })[0]!);
+    await user.click(within(viewport).getAllByRole('button', { name: 'Dismiss notification' })[0]!);
     expect(within(viewport).getAllByRole('status')).toHaveLength(1);
+    expect(within(viewport).getByRole('status')).toHaveAccessibleName('Message # 2');
     await user.click(screen.getByRole('button', { name: 'Add two toasts' }));
     expect(within(viewport).getAllByRole('status')).toHaveLength(3);
   });

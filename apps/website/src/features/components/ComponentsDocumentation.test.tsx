@@ -93,9 +93,9 @@ describe('Components documentation integration', () => {
         'light',
       );
       expect(screen.queryByRole('group', { name: 'Preview theme' })).not.toBeInTheDocument();
-      expect(componentRoutes).toHaveLength(54);
+      expect(componentRoutes).toHaveLength(55);
       expect(componentRoutes.map((route) => route.index)).toEqual(
-        Array.from({ length: 54 }, (_, index) => String(index + 1).padStart(2, '0')),
+        Array.from({ length: 55 }, (_, index) => String(index + 1).padStart(2, '0')),
       );
       expect(componentGroups.map((group) => group.id)).toEqual([
         'general',
@@ -125,12 +125,12 @@ describe('Components documentation integration', () => {
       ).toEqual(Array(8).fill('feedback'));
       expect(componentRoutes.find((route) => route.id === 'floating-action')).toMatchObject({
         group: 'actions',
-        index: '51',
+        index: '52',
       });
       expect(componentRoutes.at(-1)).toMatchObject({
         id: 'toolbar',
         group: 'actions',
-        index: '54',
+        index: '55',
       });
       expect(componentRoutes.some((route) => route.id === ('textarea' as string))).toBe(false);
 

@@ -168,6 +168,8 @@ import { formEnUS } from '@/features/components/pages/form/locales/en-US';
 import { formZhCN } from '@/features/components/pages/form/locales/zh-CN';
 import { inputEnUS } from '@/features/components/pages/input/locales/en-US';
 import { inputZhCN } from '@/features/components/pages/input/locales/zh-CN';
+import { kbdEnUS } from '@/features/components/pages/kbd/locales/en-US';
+import { kbdZhCN } from '@/features/components/pages/kbd/locales/zh-CN';
 import { layoutEnUS as componentLayoutEnUS } from '@/features/components/pages/layout/locales/en-US';
 import { layoutZhCN as componentLayoutZhCN } from '@/features/components/pages/layout/locales/zh-CN';
 import { menuSystemEnUS } from '@/features/components/pages/menu-system/locales/en-US';
@@ -341,6 +343,7 @@ export const enUS = {
     avatar: avatarEnUS,
     badge: badgeEnUS,
     breadcrumb: breadcrumbEnUS,
+    kbd: kbdEnUS,
     toolbar: toolbarEnUS,
     button: buttonEnUS,
     card: cardEnUS,
@@ -479,6 +482,7 @@ export const zhCN = {
     avatar: avatarZhCN,
     badge: badgeZhCN,
     breadcrumb: breadcrumbZhCN,
+    kbd: kbdZhCN,
     toolbar: toolbarZhCN,
     button: buttonZhCN,
     card: cardZhCN,

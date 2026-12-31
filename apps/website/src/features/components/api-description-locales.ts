@@ -25,6 +25,7 @@ import { fieldApiZhCN } from './pages/field/locales/field.api.zh-CN';
 import { floatingActionApiZhCN } from './pages/floating-action/locales/floatingAction.api.zh-CN';
 import { formApiZhCN } from './pages/form/locales/form.api.zh-CN';
 import { inputApiZhCN } from './pages/input/locales/input.api.zh-CN';
+import { kbdApiZhCN } from './pages/kbd/locales/kbd.api.zh-CN';
 import { layoutApiZhCN } from './pages/layout/locales/layout.api.zh-CN';
 import { contextMenuApiZhCN } from './pages/menu-system/locales/contextMenu.api.zh-CN';
 import { menuApiZhCN } from './pages/menu-system/locales/menu.api.zh-CN';
@@ -107,6 +108,7 @@ export const componentsApiZhCN = {
   surface: surfaceApiZhCN,
   switch: switchApiZhCN,
   tabs: tabsApiZhCN,
+  kbd: kbdApiZhCN,
   tag: tagApiZhCN,
   toast: toastApiZhCN,
   tooltip: tooltipApiZhCN,

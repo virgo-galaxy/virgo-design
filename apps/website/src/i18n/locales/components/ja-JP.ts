@@ -2,6 +2,12 @@ import type { ApiDescriptionResources } from '../../api-description-resources';
 
 export const messages = {
   components: {
+    kbd: {
+      api: {
+        'kbd-props.properties.size.description': 'キーのサイズ。',
+        'kbd-group-props.properties.size.description': 'ショートカット内のキーの既定サイズ。',
+      },
+    },
     accordion: {
       api: {
         'accordion-props.properties.type.description':
@@ -329,6 +335,10 @@ export const messages = {
     },
     'color-picker': {
       api: {
+        'color-picker-panel-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
+        'color-picker-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
         'color-picker-props.properties.size.description': '視覚的密度。',
         'color-picker-props.properties.open.description': '制御された色選択パネルの展開状態。',
         'color-picker-props.properties.default-open.description': 'カラーガイドの初期の展開状態。',
@@ -506,6 +516,8 @@ export const messages = {
     },
     'context-menu': {
       api: {
+        'context-menu-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
         'context-menu-props.description':
           'スタイル付きのコンテキストメニューで、メニューを操作する対象のオブジェクトに使用されます。',
         'context-menu-props.properties.size.description':
@@ -575,6 +587,8 @@ export const messages = {
     },
     'date-picker': {
       api: {
+        'date-picker-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
         'date-picker-props.properties.size.description': '視覚的密度。',
         'date-picker-props.properties.value.description':
           '制御された日付形式はYYYY-MM-DDです。空の文字列は選択されていないことを表します。',
@@ -948,6 +962,8 @@ export const messages = {
     },
     'floating-action': {
       api: {
+        'floating-action-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
         'floating-action-props.properties.aria-label.description':
           '操作には目に見えるテキストタグがないため、アクセシビリティに配慮した名称を提供する必要があります。',
         'floating-action-props.properties.children.description':
@@ -999,6 +1015,12 @@ export const messages = {
     },
     input: {
       api: {
+        'textarea-props.properties.auto-size.description':
+          '内容に合わせて高さを調整します。省略時は手動で変更できます。',
+        'textarea-props.properties.min-rows.description':
+          '自動調整時の最小表示行数。既定値は rows または 1 です。',
+        'textarea-props.properties.max-rows.description':
+          '自動調整時にスクロールを開始する最大行数。既定では制限なしです。',
         'input-stepper-repeat-options.properties.delay.description':
           'ボタンを長押しした後、以前の遅延時間を繰り返し行います。単位はミリ秒です。',
         'input-stepper-repeat-options.properties.interval.description':
@@ -1195,6 +1217,8 @@ export const messages = {
     },
     menu: {
       api: {
+        'menu-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
         'menu-content-props.properties.placement.description':
           '優先選択されるエリアの位置です。自動的に反転やオフセットが行われ、視界内に保持されます。',
         'menu-content-props.properties.offset.description':
@@ -1273,6 +1297,8 @@ export const messages = {
     },
     menubar: {
       api: {
+        'menubar-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
         'menubar-props.properties.size.description': '内蔵コントロールのサイズ仕様。',
         'menubar-props.properties.value.description':
           '開いているトップメニューの値；nullの場合は、すべてのメニューを閉じます。',
@@ -1398,6 +1424,8 @@ export const messages = {
     },
     popover: {
       api: {
+        'popover-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
         'popover-props.properties.open.description': '制御された表示状態。',
         'popover-props.properties.default-open.description': 'openされていない時の初期表示状態。',
         'popover-props.properties.on-open-change.description':
@@ -1510,6 +1538,12 @@ export const messages = {
     },
     select: {
       api: {
+        'select-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
+        'select-content-props.properties.align-item-with-trigger.description':
+          '上下に開く際に十分なスペースがあれば、選択中の項目をボタンの中央に合わせます。',
+        'select-group-props.properties.label.description':
+          'グループの見出し。既定でアクセシブルな名前にも使われます。',
         'select-props.properties.children.description': 'このセレクターのトリガーとオプション。',
         'select-props.properties.size.description': 'オプションに合致する制御値。',
         'select-props.properties.invalid.description': 'マーク選択値が有効ではありません。',
@@ -1950,6 +1984,27 @@ export const messages = {
     },
     toast: {
       api: {
+        'toast-props.properties.timer-key.description':
+          'キーを変更すると通知を再マウントせずに自動終了のタイマーをリセットします。',
+        'toast-root-props.properties.timer-key.description':
+          'キーを変更すると通知を再マウントせずに自動終了のタイマーをリセットします。',
+        'toast-options.properties.id.description':
+          '同じ ID で通知を置き換え、タイマーをリセットします。',
+        'toast-options.properties.description.description': 'メッセージの下に表示する補足情報。',
+        'toast-options.properties.appearance.description':
+          'パネル形式の通知または内容に合わせたコンパクトな通知。',
+        'toast-options.properties.priority.description': '読み上げの優先度。',
+        'toast-options.properties.duration.description':
+          '自動で閉じるまでのミリ秒数。0 で表示を維持します。',
+        'toast-options.properties.icon.description':
+          'ステータスアイコンを置き換えます。false で非表示にします。',
+        'toast-options.properties.intent.description': 'アイコンとアクセントカラーを決める状態。',
+        'toaster-props.properties.manager.description':
+          '通知スタックごとにレンダーの外か状態の初期化関数でマネージャーを一度だけ作成します。',
+        'toaster-props.properties.placement.description': 'ビューポート内の通知スタックの位置。',
+        'toaster-props.properties.portal.description':
+          'テーマと方向を維持してレイアウトの外に通知を表示します。false でインライン表示します。',
+        'toaster-props.properties.hotkey.description': '通知領域にフォーカスを移すショートカット。',
         'toast-provider-props.properties.children.description':
           'このプロセッサの通知や表示領域を共有します。',
         'toast-provider-props.properties.hotkey.description':
@@ -2009,6 +2064,10 @@ export const messages = {
     },
     tooltip: {
       api: {
+        'tooltip-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
+        'tooltip-provider-props.properties.open-delay.description':
+          'ホバー時の既定の遅延（ミリ秒）。キーボードフォーカスではすぐに開きます。',
         'tooltip-props.properties.anchor-ref.description':
           '制御されたヒントでは、既存の要素を外部のアンカーポイントとして使用することができます。ユーザーは、ハイライトやフォーカス処理を操作できます。',
         'tooltip-props.properties.open.description': '制御された表示状態。',

@@ -11,7 +11,9 @@ export default function App() {
       <Textarea
         aria-label={t('examples.input.copy.defaultTextarea')}
         placeholder={t('examples.input.copy.describeTheContent')}
-        rows={4}
+        autoSize
+        minRows={2}
+        maxRows={6}
       />
       <Textarea
         disabled

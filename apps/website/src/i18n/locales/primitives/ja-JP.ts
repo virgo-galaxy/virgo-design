@@ -39,6 +39,8 @@ export const messages = {
     },
     'color-picker': {
       api: {
+        'color-picker-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
         'color-picker-props.properties.open.description': '制御された色選択パネルの展開状態。',
         'color-picker-props.properties.default-open.description': 'カラーガイドの初期の展開状態。',
         'color-picker-props.properties.on-open-change.description':
@@ -87,6 +89,8 @@ export const messages = {
     },
     'date-picker': {
       api: {
+        'date-picker-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
         'date-picker-props.properties.value.description':
           '制御された日付形式はYYYY-MM-DDです。空の文字列は選択されていないことを表します。',
         'date-picker-props.properties.default-value.description': '初期選択された日付。',
@@ -599,6 +603,8 @@ export const messages = {
     },
     'context-menu': {
       api: {
+        'context-menu-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
         'context-menu-content-props.properties.placement.description':
           '優先選択されるエリアの位置です。自動的に反転やオフセットが行われ、視界内に保持されます。',
         'context-menu-content-props.properties.offset.description':
@@ -815,6 +821,8 @@ export const messages = {
     },
     menu: {
       api: {
+        'menu-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
         'menu-checkbox-item-props.properties.checked.description':
           '制御されたチェック状態で、一部の項目を選択することができます。',
         'menu-checkbox-item-props.properties.default-checked.description':
@@ -867,6 +875,8 @@ export const messages = {
     },
     menubar: {
       api: {
+        'menubar-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
         'menubar-content-props.properties.placement.description':
           '優先選択されるエリアの位置です。自動的に反転やオフセットが行われ、視界内に保持されます。',
         'menubar-content-props.properties.offset.description':
@@ -958,6 +968,8 @@ export const messages = {
     },
     popover: {
       api: {
+        'popover-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
         'popover-props.properties.open.description': '制御された表示状態。',
         'popover-props.properties.default-open.description': 'openされていない時の初期表示状態。',
         'popover-props.properties.on-open-change.description':
@@ -996,6 +1008,10 @@ export const messages = {
     },
     select: {
       api: {
+        'select-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
+        'select-content-props.properties.align-item-with-trigger.description':
+          '上下に開く際に十分なスペースがあれば、選択中の項目をボタンの中央に合わせます。',
         'select-state.properties.multiple.description': '単選値と複選値の配列を区別する。',
         'select-state.properties.value.description':
           '現在選択されている値。単選リストの場合、空のままになることもあります。',
@@ -1067,6 +1083,10 @@ export const messages = {
     },
     toast: {
       api: {
+        'toast-props.properties.timer-key.description':
+          'キーを変更すると通知を再マウントせずに自動終了のタイマーをリセットします。',
+        'toast-root-props.properties.timer-key.description':
+          'キーを変更すると通知を再マウントせずに自動終了のタイマーをリセットします。',
         'toast-provider-props.properties.children.description':
           'このプロセッサの通知や表示領域を共有します。',
         'toast-provider-props.properties.hotkey.description':
@@ -1096,6 +1116,8 @@ export const messages = {
     },
     tooltip: {
       api: {
+        'tooltip-content-props.properties.align-offset.description':
+          '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
         'tooltip-props.properties.anchor-ref.description':
           '制御されたヒントでは、既存の要素を外部のアンカーポイントとして使用することができます。ユーザーは、ハイライトやフォーカス処理を操作できます。',
         'tooltip-props.properties.open.description': '制御された表示状態。',

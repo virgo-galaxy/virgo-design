@@ -1,0 +1,14 @@
+.root {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  justify-items: end;
+  width: min(100%, 20rem);
+  gap: var(--vd-spacing-12);
+  color: var(--vd-text-secondary);
+
+  > span:nth-child(odd) {
+    justify-self: start;
+    color: var(--vd-text-primary);
+  }
+}

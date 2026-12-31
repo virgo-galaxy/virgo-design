@@ -2,6 +2,12 @@ import type { ApiDescriptionResources } from '../../api-description-resources';
 
 export const messages = {
   components: {
+    kbd: {
+      api: {
+        'kbd-props.properties.size.description': '키 크기입니다.',
+        'kbd-group-props.properties.size.description': '단축키 그룹의 기본 키 크기입니다.',
+      },
+    },
     accordion: {
       api: {
         'accordion-props.properties.type.description':
@@ -331,6 +337,10 @@ export const messages = {
     },
     'color-picker': {
       api: {
+        'color-picker-panel-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
+        'color-picker-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
         'color-picker-props.properties.size.description': '시각적 밀도.',
         'color-picker-props.properties.open.description': '제어 가능한 패널의 개방 상태.',
         'color-picker-props.properties.default-open.description': '초기 패널이 열린 상태.',
@@ -505,6 +515,8 @@ export const messages = {
     },
     'context-menu': {
       api: {
+        'context-menu-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
         'context-menu-props.description':
           '스타일이 있는 컨텍스트 메뉴로, 메뉴를 조작하는 객체에 사용됩니다.',
         'context-menu-props.properties.size.description':
@@ -578,6 +590,8 @@ export const messages = {
     },
     'date-picker': {
       api: {
+        'date-picker-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
         'date-picker-props.properties.size.description': '시각적 밀도.',
         'date-picker-props.properties.value.description':
           '제어된 날짜 형식은 YYYY-MM-DD이며, 빈 문자열은 선택되지 않음을 나타냅니다.',
@@ -956,6 +970,8 @@ export const messages = {
     },
     'floating-action': {
       api: {
+        'floating-action-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
         'floating-action-props.properties.aria-label.description':
           '작업에는 보기 쉬운 텍스트 태그가 없으므로, 접근성에 맞는 이름을 제공해야 합니다.',
         'floating-action-props.properties.children.description':
@@ -1007,6 +1023,12 @@ export const messages = {
     },
     input: {
       api: {
+        'textarea-props.properties.auto-size.description':
+          '내용에 따라 높이를 조절합니다. 생략하면 수동으로 크기를 조절할 수 있습니다.',
+        'textarea-props.properties.min-rows.description':
+          '자동 조절 시 최소 표시 행 수입니다. 기본값은 rows 또는 1입니다.',
+        'textarea-props.properties.max-rows.description':
+          '자동 조절 시 스크롤을 시작하기 전 최대 표시 행 수입니다. 기본값은 제한 없음입니다.',
         'input-stepper-repeat-options.properties.delay.description':
           '버튼을 누른 상태에서, 이전의 지연 시간을 반복적으로 증가시키는 과정을 시작합니다. 단위는 마이크로초입니다.',
         'input-stepper-repeat-options.properties.interval.description':
@@ -1205,6 +1227,8 @@ export const messages = {
     },
     menu: {
       api: {
+        'menu-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
         'menu-content-props.properties.placement.description':
           '최적의 스테이블 위치; 자동으로 뒤집히거나 이동하여 시야 내에 유지됩니다.',
         'menu-content-props.properties.offset.description':
@@ -1282,6 +1306,8 @@ export const messages = {
     },
     menubar: {
       api: {
+        'menubar-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
         'menubar-props.properties.size.description': '내장된 컨트롤의 크기 사양입니다.',
         'menubar-props.properties.value.description':
           '열린 상위 메뉴 값; null은 모든 메뉴를 닫습니다.',
@@ -1406,6 +1432,8 @@ export const messages = {
     },
     popover: {
       api: {
+        'popover-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
         'popover-props.properties.open.description': '제어 가능한 표시 상태.',
         'popover-props.properties.default-open.description':
           'open이 전송되지 않을 경우의 초기 표시 상태입니다.',
@@ -1518,6 +1546,12 @@ export const messages = {
     },
     select: {
       api: {
+        'select-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
+        'select-content-props.properties.align-item-with-trigger.description':
+          '위아래로 열 때 공간이 충분하면 처음 선택된 항목을 버튼 중앙에 맞춥니다.',
+        'select-group-props.properties.label.description':
+          '표시되는 그룹 제목입니다. 기본적으로 접근 가능한 이름으로 사용됩니다.',
         'select-props.properties.children.description': '이 선택지에 속하는 트리거와 옵션들.',
         'select-props.properties.size.description': '옵션과 일치하는 제어값입니다.',
         'select-props.properties.invalid.description': '마크 선택 값이 유효하지 않습니다.',
@@ -1953,6 +1987,28 @@ export const messages = {
     },
     toast: {
       api: {
+        'toast-props.properties.timer-key.description':
+          '키를 바꾸면 알림을 다시 마운트하지 않고 자동 닫힘 시간을 초기화합니다.',
+        'toast-root-props.properties.timer-key.description':
+          '키를 바꾸면 알림을 다시 마운트하지 않고 자동 닫힘 시간을 초기화합니다.',
+        'toast-options.properties.id.description':
+          '같은 ID를 사용하면 기존 메시지를 교체하고 타이머를 초기화합니다.',
+        'toast-options.properties.description.description': '메시지 아래에 표시할 추가 정보입니다.',
+        'toast-options.properties.appearance.description':
+          '패널형 알림 또는 내용 너비에 맞춘 간결한 알림입니다.',
+        'toast-options.properties.priority.description': '스크린 리더 알림 우선순위입니다.',
+        'toast-options.properties.duration.description':
+          '자동으로 닫히기까지의 시간(밀리초)입니다. 0이면 계속 표시됩니다.',
+        'toast-options.properties.icon.description':
+          '상태 아이콘을 교체합니다. false로 설정하면 숨깁니다.',
+        'toast-options.properties.intent.description': '아이콘과 강조색을 결정하는 상태입니다.',
+        'toaster-props.properties.manager.description':
+          '알림 스택마다 렌더링 외부나 상태 초기화 함수에서 관리자를 한 번만 만듭니다.',
+        'toaster-props.properties.placement.description': '화면 내 알림 스택의 위치입니다.',
+        'toaster-props.properties.portal.description':
+          '테마와 방향을 유지하면서 레이아웃 외부에 알림을 표시합니다. false면 원래 위치에 표시합니다.',
+        'toaster-props.properties.hotkey.description':
+          '알림 영역으로 포커스를 이동하는 단축키입니다.',
         'toast-provider-props.properties.children.description':
           '이 제공자의 알림 및 표시 영역을 공유합니다.',
         'toast-provider-props.properties.hotkey.description':
@@ -2013,6 +2069,10 @@ export const messages = {
     },
     tooltip: {
       api: {
+        'tooltip-content-props.properties.align-offset.description':
+          '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
+        'tooltip-provider-props.properties.open-delay.description':
+          '마우스를 올렸을 때의 기본 지연 시간(밀리초)입니다. 키보드로 포커스하면 즉시 표시합니다.',
         'tooltip-props.properties.anchor-ref.description':
           '제어된 팝업은 기존의 요소를 외부 앵커로 사용할 수 있습니다. 사용자는 홀짝임 및 포커스 처리를 할 수 있습니다.',
         'tooltip-props.properties.open.description': '제어 가능한 표시 상태.',

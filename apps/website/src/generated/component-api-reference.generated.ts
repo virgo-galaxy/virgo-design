@@ -2605,6 +2605,17 @@ export const componentApiReference: ApiReferenceRegistry = {
             descriptionTranslationKey:
               'components.color-picker.api.color-picker-panel-props.properties.offset.description',
           },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.color-picker.api.color-picker-panel-props.properties.align-offset.description',
+          },
         ],
         descriptionTranslationKey:
           'components.color-picker.api.color-picker-panel-props.description',
@@ -2704,6 +2715,17 @@ export const componentApiReference: ApiReferenceRegistry = {
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.color-picker.api.color-picker-content-props.properties.offset.description',
+          },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.color-picker.api.color-picker-content-props.properties.align-offset.description',
           },
         ],
         descriptionTranslationKey:
@@ -3761,6 +3783,17 @@ export const componentApiReference: ApiReferenceRegistry = {
             descriptionTranslationKey:
               'components.context-menu.api.context-menu-content-props.properties.offset.description',
           },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.context-menu.api.context-menu-content-props.properties.align-offset.description',
+          },
         ],
         descriptionTranslationKey:
           'components.context-menu.api.context-menu-content-props.description',
@@ -4655,6 +4688,17 @@ export const componentApiReference: ApiReferenceRegistry = {
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.date-picker.api.date-picker-content-props.properties.offset.description',
+          },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.date-picker.api.date-picker-content-props.properties.align-offset.description',
           },
         ],
         descriptionTranslationKey:
@@ -7043,6 +7087,17 @@ export const componentApiReference: ApiReferenceRegistry = {
             descriptionTranslationKey:
               'components.floating-action.api.floating-action-content-props.properties.offset.description',
           },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.floating-action.api.floating-action-content-props.properties.align-offset.description',
+          },
         ],
         descriptionTranslationKey:
           'components.floating-action.api.floating-action-content-props.description',
@@ -7363,8 +7418,86 @@ export const componentApiReference: ApiReferenceRegistry = {
             descriptionTranslationKey:
               'components.input.api.textarea-props.properties.invalid.description',
           },
+          {
+            name: 'autoSize',
+            type: 'boolean',
+            required: false,
+            defaultValue: '',
+            description:
+              'Expand and shrink with content. Manual resizing stays enabled when omitted.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey:
+              'components.input.api.textarea-props.properties.auto-size.description',
+          },
+          {
+            name: 'minRows',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description: 'Minimum visible rows with autoSize. Defaults to rows or one.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey:
+              'components.input.api.textarea-props.properties.min-rows.description',
+          },
+          {
+            name: 'maxRows',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Maximum visible rows before scrolling with autoSize. Defaults to no limit.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey:
+              'components.input.api.textarea-props.properties.max-rows.description',
+          },
         ],
         descriptionTranslationKey: 'components.input.api.textarea-props.description',
+      },
+    ],
+  },
+  kbd: {
+    packageName: '@virgo-design/ui',
+    declarations: [
+      {
+        name: 'KbdProps',
+        kind: 'interface',
+        signature: 'extends HTMLAttributes<HTMLElement>',
+        description: '',
+        source: '@virgo-design/ui',
+        reExported: false,
+        properties: [
+          {
+            name: 'size',
+            type: "'small' | 'medium'",
+            required: false,
+            defaultValue: "'medium'",
+            description: 'Keycap density.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey: 'components.kbd.api.kbd-props.properties.size.description',
+          },
+        ],
+        descriptionTranslationKey: 'components.kbd.api.kbd-props.description',
+      },
+      {
+        name: 'KbdGroupProps',
+        kind: 'interface',
+        signature: 'extends HTMLAttributes<HTMLSpanElement>',
+        description: '',
+        source: '@virgo-design/ui',
+        reExported: false,
+        properties: [
+          {
+            name: 'size',
+            type: "KbdProps['size']",
+            required: false,
+            defaultValue: "'medium'",
+            description: 'Default size of the keys in this shortcut.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey:
+              'components.kbd.api.kbd-group-props.properties.size.description',
+          },
+        ],
+        descriptionTranslationKey: 'components.kbd.api.kbd-group-props.description',
       },
     ],
   },
@@ -8381,6 +8514,17 @@ export const componentApiReference: ApiReferenceRegistry = {
             descriptionTranslationKey:
               'components.menu.api.menu-content-props.properties.offset.description',
           },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.menu.api.menu-content-props.properties.align-offset.description',
+          },
         ],
         descriptionTranslationKey: 'components.menu.api.menu-content-props.description',
       },
@@ -8995,6 +9139,17 @@ export const componentApiReference: ApiReferenceRegistry = {
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.menubar.api.menubar-content-props.properties.offset.description',
+          },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.menubar.api.menubar-content-props.properties.align-offset.description',
           },
         ],
         descriptionTranslationKey: 'components.menubar.api.menubar-content-props.description',
@@ -9960,6 +10115,17 @@ export const componentApiReference: ApiReferenceRegistry = {
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.popover.api.popover-content-props.properties.offset.description',
+          },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.popover.api.popover-content-props.properties.align-offset.description',
           },
         ],
         descriptionTranslationKey: 'components.popover.api.popover-content-props.description',
@@ -10954,6 +11120,28 @@ export const componentApiReference: ApiReferenceRegistry = {
             descriptionTranslationKey:
               'components.select.api.select-content-props.properties.placement.description',
           },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.select.api.select-content-props.properties.align-offset.description',
+          },
+          {
+            name: 'alignItemWithTrigger',
+            type: 'boolean',
+            required: false,
+            defaultValue: '',
+            description:
+              'Center the opening selection on the trigger for vertical placements when space permits.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.select.api.select-content-props.properties.align-item-with-trigger.description',
+          },
         ],
         descriptionTranslationKey: 'components.select.api.select-content-props.description',
       },
@@ -11008,6 +11196,37 @@ export const componentApiReference: ApiReferenceRegistry = {
           },
         ],
         descriptionTranslationKey: 'components.select.api.select-option-props.description',
+      },
+      {
+        name: 'SelectGroupProps',
+        kind: 'interface',
+        signature: 'extends PrimitiveSelectGroupProps',
+        description: '',
+        source: '@virgo-design/ui',
+        reExported: false,
+        properties: [
+          {
+            name: 'label',
+            type: 'ReactNode',
+            required: false,
+            defaultValue: '',
+            description: 'Visible group heading used as the accessible name by default.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey:
+              'components.select.api.select-group-props.properties.label.description',
+          },
+        ],
+        descriptionTranslationKey: 'components.select.api.select-group-props.description',
+      },
+      {
+        name: 'SelectSeparatorProps',
+        kind: 'type',
+        signature: 'PrimitiveSelectSeparatorProps',
+        description: '',
+        source: '@virgo-design/ui',
+        reExported: false,
+        properties: [],
+        descriptionTranslationKey: 'components.select.api.select-separator-props.description',
       },
     ],
   },
@@ -13716,6 +13935,17 @@ export const componentApiReference: ApiReferenceRegistry = {
               'components.toast.api.toast-props.properties.duration.description',
           },
           {
+            name: 'timerKey',
+            type: 'string | number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Change this key to restart the full dismissal interval without remounting the toast.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.toast.api.toast-props.properties.timer-key.description',
+          },
+          {
             name: 'priority',
             type: "'polite' | 'assertive'",
             required: false,
@@ -13805,6 +14035,17 @@ export const componentApiReference: ApiReferenceRegistry = {
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.toast.api.toast-root-props.properties.duration.description',
+          },
+          {
+            name: 'timerKey',
+            type: 'string | number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Change this key to restart the full dismissal interval without remounting the toast.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.toast.api.toast-root-props.properties.timer-key.description',
           },
           {
             name: 'priority',
@@ -13912,6 +14153,142 @@ export const componentApiReference: ApiReferenceRegistry = {
           },
         ],
         descriptionTranslationKey: 'components.toast.api.toast-viewport-props.description',
+      },
+      {
+        name: 'ToastOptions',
+        kind: 'interface',
+        signature:
+          "extends Pick< ToastProps, 'appearance' | 'priority' | 'duration' | 'icon' | 'intent' >",
+        description: '',
+        source: '@virgo-design/ui',
+        reExported: false,
+        properties: [
+          {
+            name: 'id',
+            type: 'string',
+            required: false,
+            defaultValue: '',
+            description: 'Reusing this ID replaces the current message and restarts its timer.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey:
+              'components.toast.api.toast-options.properties.id.description',
+          },
+          {
+            name: 'description',
+            type: 'ReactNode',
+            required: false,
+            defaultValue: '',
+            description: 'Additional detail below the message.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey:
+              'components.toast.api.toast-options.properties.description.description',
+          },
+          {
+            name: 'appearance',
+            type: "'panel' | 'compact'",
+            required: false,
+            defaultValue: "'panel'",
+            description: 'Panel notification or compact, content-sized feedback.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey:
+              'components.toast.api.toast-options.properties.appearance.description',
+          },
+          {
+            name: 'priority',
+            type: "'polite' | 'assertive'",
+            required: false,
+            defaultValue: "'polite'",
+            description: 'Announcement priority.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.toast.api.toast-options.properties.priority.description',
+          },
+          {
+            name: 'duration',
+            type: 'number',
+            required: false,
+            defaultValue: '5000',
+            description: 'Auto-dismiss delay in milliseconds. Use 0 to keep the toast open.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.toast.api.toast-options.properties.duration.description',
+          },
+          {
+            name: 'icon',
+            type: 'ReactNode | false',
+            required: false,
+            defaultValue: '',
+            description: 'Overrides the status icon. Use false to hide it.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey:
+              'components.toast.api.toast-options.properties.icon.description',
+          },
+          {
+            name: 'intent',
+            type: 'ToastIntent',
+            required: false,
+            defaultValue: '',
+            description: 'Semantic status used for the icon and accent.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey:
+              'components.toast.api.toast-options.properties.intent.description',
+          },
+        ],
+        descriptionTranslationKey: 'components.toast.api.toast-options.description',
+      },
+      {
+        name: 'ToasterProps',
+        kind: 'interface',
+        signature:
+          "extends Omit<ToastViewportProps, 'children'>, Pick<ToastProviderProps, 'hotkey'>",
+        description: '',
+        source: '@virgo-design/ui',
+        reExported: false,
+        properties: [
+          {
+            name: 'manager',
+            type: "import('./manager').ToastManager",
+            required: true,
+            defaultValue: '',
+            description:
+              'One manager per notification stack. Create it once outside the render cycle or in a state initializer.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey:
+              'components.toast.api.toaster-props.properties.manager.description',
+          },
+          {
+            name: 'placement',
+            type: 'ToastPlacement',
+            required: false,
+            defaultValue: '',
+            description: 'Location of the notification stack within the viewport.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey:
+              'components.toast.api.toaster-props.properties.placement.description',
+          },
+          {
+            name: 'portal',
+            type: 'boolean',
+            required: false,
+            defaultValue: 'true',
+            description:
+              'Places notifications outside clipping and isolated page layouts, preserving theme and direction. Set false for an inline viewport.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey:
+              'components.toast.api.toaster-props.properties.portal.description',
+          },
+          {
+            name: 'hotkey',
+            type: 'readonly string[]',
+            required: false,
+            defaultValue: "['F8']",
+            description: 'Keyboard shortcut that moves focus into the toast viewport.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.toast.api.toaster-props.properties.hotkey.description',
+          },
+        ],
+        descriptionTranslationKey: 'components.toast.api.toaster-props.description',
       },
     ],
   },
@@ -14149,6 +14526,16 @@ export const componentApiReference: ApiReferenceRegistry = {
               'components.tooltip.api.tooltip-provider-props.properties.children.description',
           },
           {
+            name: 'openDelay',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description: 'Default hover delay in milliseconds. Keyboard focus opens immediately.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey:
+              'components.tooltip.api.tooltip-provider-props.properties.open-delay.description',
+          },
+          {
             name: 'size',
             type: 'TooltipSize',
             required: false,
@@ -14281,6 +14668,17 @@ export const componentApiReference: ApiReferenceRegistry = {
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.tooltip.api.tooltip-content-props.properties.offset.description',
+          },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.tooltip.api.tooltip-content-props.properties.align-offset.description',
           },
         ],
         descriptionTranslationKey: 'components.tooltip.api.tooltip-content-props.description',

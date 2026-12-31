@@ -372,7 +372,7 @@ export const messages = {
     preview: 'インターフェースのプレビュー',
     previewNote: 'ボタンのアイコンは、20×20pxのサイズでレンダリングされます。',
     icon: 'アイコン',
-    search: '検索アイコン…',
+    search: 'アイコンを検索…',
     categories: '分類',
     animationFilter: 'アニメーションの選択',
     animated: '動的な効果があります',
@@ -433,11 +433,11 @@ export const messages = {
     copying: 'コピー中…',
     component: 'Reactコンポーネント',
     family: 'アイコンファミリー',
-    variant: '変種',
+    variant: 'バリエーション',
     variantNames: {
-      outline: '概要 / 輪郭',
+      outline: 'アウトライン',
       filled: '塗りつぶし',
-      color: '色 / カラー',
+      color: 'カラー',
     },
     downloadSvg: 'SVGをダウンロードする',
     copied: 'コピーしました',
@@ -3718,6 +3718,7 @@ export const messages = {
         card: 'カード',
         empty: '空の状態',
         popover: 'ポップオーバー',
+        kbd: 'キーボードのキー',
         tag: 'タグ',
         tooltip: 'ツールチップ',
         alert: 'アラート',
@@ -3798,6 +3799,7 @@ export const messages = {
         empty: '組織が提供する空のコンテンツメッセージと、選択可能な操作。',
         popover:
           'コンテキスト情報やインタラクティブなコンテンツ用の、非モダンなフローティングパネルです。',
+        kbd: '単独のキーやショートカットの組み合わせを表示します。',
         tag: 'コンパクトで独立した分類や状態のメタ情報を表示します。',
         tooltip:
           'ホバー状態やキーボードの焦点を当てた時に、短い非インタラクティブな説明が表示されます。',
@@ -4099,6 +4101,18 @@ export const messages = {
         description:
           '実行時の値は、ReactNodeのエントリ内容によって自然に表示され、ルーティングの統合は不要です。',
       },
+    },
+    kbd: {
+      description: '単独のキーやショートカットの組み合わせを表示します。',
+      referenceSpecimen: '表示例',
+      actions: 'キーの組み合わせ',
+      keyboard: 'Kbd はキーを表示します。ショートカットの処理はアプリ側で行います。',
+      exampleDescription:
+        'グループ内のキーのサイズをそろえ、記号の組み合わせに読み上げ用の名前を付けます。',
+      command: 'コマンド、シフト、P',
+      control: 'コントロール、K',
+      search: '検索',
+      dismiss: '閉じる',
     },
     toolbar: {
       exampleDescription:

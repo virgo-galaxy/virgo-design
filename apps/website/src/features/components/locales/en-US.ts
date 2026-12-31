@@ -54,6 +54,7 @@ export const componentsEnUS = {
     card: 'Content grouping',
     empty: 'No content',
     popover: 'Contextual panel',
+    kbd: 'Keyboard keys',
     tag: 'Metadata marker',
     tooltip: 'Contextual hint',
     alert: 'Inline feedback',
@@ -132,6 +133,7 @@ export const componentsEnUS = {
     card: 'Organizes a related group of content without adding interaction semantics.',
     empty: 'Structures an application-provided empty-content message and optional action.',
     popover: 'A non-modal floating panel for contextual information and interactive content.',
+    kbd: 'Show individual keys and shortcut combinations.',
     tag: 'Displays a compact, standalone piece of classification or status metadata.',
     tooltip: 'A brief, non-interactive description shown on hover or keyboard focus.',
     alert:

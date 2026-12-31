@@ -2,6 +2,8 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const floatingActionApiZhCN = {
   api: {
+    'floating-action-content-props.properties.align-offset.description':
+      '浮层限制在视口内之前的交叉轴偏移量，单位为像素。正值向右或向下移动。',
     'floating-action-props.properties.leading-icon.description': '纯图标模式下不支持后置图标。',
     'floating-action-props.properties.trailing-icon.description': '纯图标模式下不支持后置图标。',
     'floating-action-group-props.properties.open.description': '受控的显示状态。',

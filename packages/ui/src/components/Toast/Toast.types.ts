@@ -45,7 +45,8 @@ export interface ToastOptions extends Pick<
   description?: ReactNode;
 }
 
-export interface ToasterProps extends Omit<ToastViewportProps, 'children'> {
+export interface ToasterProps
+  extends Omit<ToastViewportProps, 'children'>, Pick<ToastProviderProps, 'hotkey'> {
   /** One manager per notification stack. Create it once outside the render cycle or in a state initializer. */
   manager: import('./manager').ToastManager;
 }

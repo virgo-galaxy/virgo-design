@@ -2,6 +2,8 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const menuApiZhCN = {
   api: {
+    'menu-content-props.properties.align-offset.description':
+      '浮层限制在视口内之前的交叉轴偏移量，单位为像素。正值向右或向下移动。',
     'menu-radio-group-props.properties.value.description': '受控的菜单单选项值。',
     'menu-radio-group-props.properties.default-value.description': '初始选中的菜单单选项值。',
     'menu-radio-group-props.properties.on-value-change.description':

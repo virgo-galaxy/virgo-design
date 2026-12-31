@@ -6,10 +6,10 @@ import type { ToasterProps } from './Toast.types';
 const empty: readonly never[] = [];
 const serverSnapshot = () => empty;
 
-export function Toaster({ manager, ...viewport }: ToasterProps) {
+export function Toaster({ manager, hotkey, ...viewport }: ToasterProps) {
   const messages = useSyncExternalStore(manager.subscribe, manager.getSnapshot, serverSnapshot);
   return (
-    <Toast.Provider>
+    <Toast.Provider {...(hotkey ? { hotkey } : {})}>
       {messages.map(({ id, title, description, revision, ...props }) => (
         <Toast.Root
           {...props}

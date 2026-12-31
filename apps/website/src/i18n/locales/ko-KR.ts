@@ -373,7 +373,7 @@ export const messages = {
     preview: '인터페이스 미리보기',
     previewNote: '버튼 아이콘의 크기는 20 × 20px입니다.',
     icon: '아이콘',
-    search: '검색 아이콘…',
+    search: '아이콘 검색…',
     categories: '분류',
     animationFilter: '애니메이션 필터링',
     animated: '동적인 효과가 있어요.',
@@ -436,9 +436,9 @@ export const messages = {
     family: '아이콘 패밀리',
     variant: '변형',
     variantNames: {
-      outline: '개요 / 개략',
+      outline: '윤곽선',
       filled: '채우기',
-      color: '색상 / 색깔',
+      color: '컬러',
     },
     downloadSvg: 'SVG 파일 다운로드',
     copied: '복사됨',
@@ -3657,6 +3657,7 @@ export const messages = {
         card: '카드',
         empty: '빈 상태',
         popover: '팝오버',
+        kbd: '키보드 키',
         tag: '태그',
         tooltip: '툴팁',
         alert: '알림',
@@ -3731,6 +3732,7 @@ export const messages = {
         card: '관련된 내용들을 하나의 그룹으로 구성하되, 상호작용 관련된 의미는 추가하지 않습니다.',
         empty: '조직이 제공하는 응용 프로그램의 빈 콘텐츠 메시지와 선택적 작업들.',
         popover: '콘텐츠와 상호작용을 위한 비동기적인 부동 패널입니다.',
+        kbd: '개별 키와 단축키 조합을 표시합니다.',
         tag: '콤팩트하고 독립적인 분류 또는 상태 메타 정보를 표현합니다.',
         tooltip: '잠시 멈추거나 키보드가 초점을 맞추었을 때, 간단한 비교태적 설명이 표시됩니다.',
         alert:
@@ -4029,6 +4031,17 @@ export const messages = {
         description:
           '실행 시 값은 ReactNode 엔트리의 내용을 통해 자연스럽게 표시될 수 있으며, 라우팅을 통합할 필요가 없습니다.',
       },
+    },
+    kbd: {
+      description: '개별 키와 단축키 조합을 표시합니다.',
+      referenceSpecimen: '표시 예시',
+      actions: '단축키 조합',
+      keyboard: 'Kbd는 키를 표시하고 앱에서 단축키 동작을 처리합니다.',
+      exampleDescription: '그룹의 키 크기를 통일하고 기호 조합에 스크린 리더용 이름을 지정합니다.',
+      command: '커맨드 시프트 P',
+      control: '컨트롤 K',
+      search: '검색',
+      dismiss: '닫기',
     },
     toolbar: {
       exampleDescription:

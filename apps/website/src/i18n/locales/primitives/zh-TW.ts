@@ -32,6 +32,8 @@ export const messages = {
     },
     'color-picker': {
       api: {
+        'color-picker-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
         'color-picker-props.properties.open.description': '受控的取色面板展開狀態。',
         'color-picker-props.properties.default-open.description': '取色面板的初始展開狀態。',
         'color-picker-props.properties.on-open-change.description': '取色面板開啟或關閉時呼叫。',
@@ -76,6 +78,8 @@ export const messages = {
     },
     'date-picker': {
       api: {
+        'date-picker-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
         'date-picker-props.properties.value.description':
           '受控日期，格式為 YYYY-MM-DD，空字串表示未選擇。',
         'date-picker-props.properties.default-value.description': '初始選中日期。',
@@ -498,6 +502,8 @@ export const messages = {
     },
     'context-menu': {
       api: {
+        'context-menu-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
         'context-menu-content-props.properties.placement.description':
           '首選彈層位置；會自動翻轉和偏移以保持在視口內。',
         'context-menu-content-props.properties.offset.description':
@@ -674,6 +680,8 @@ export const messages = {
     },
     menu: {
       api: {
+        'menu-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
         'menu-checkbox-item-props.properties.checked.description': '受控勾選狀態，支援部分選中。',
         'menu-checkbox-item-props.properties.default-checked.description':
           '非受控模式下的初始勾選狀態。',
@@ -718,6 +726,8 @@ export const messages = {
     },
     menubar: {
       api: {
+        'menubar-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
         'menubar-content-props.properties.placement.description':
           '首選彈層位置；會自動翻轉和偏移以保持在視口內。',
         'menubar-content-props.properties.offset.description': '錨點與彈層之間的距離，單位為畫素。',
@@ -792,6 +802,8 @@ export const messages = {
     },
     popover: {
       api: {
+        'popover-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
         'popover-props.properties.open.description': '受控的顯示狀態。',
         'popover-props.properties.default-open.description': '未傳 open 時的初始顯示狀態。',
         'popover-props.properties.on-open-change.description': '元件請求開啟或關閉時呼叫。',
@@ -823,6 +835,10 @@ export const messages = {
     },
     select: {
       api: {
+        'select-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
+        'select-content-props.properties.align-item-with-trigger.description':
+          '在上方或下方展開且空間足夠時，將初始選取項目與觸發按鈕的中心對齊。',
         'select-state.properties.multiple.description': '區分單選值和多選值陣列。',
         'select-state.properties.value.description': '當前選中值。單選時可能為空。',
         'select-props.properties.children.description': '此選擇器的觸發器與選項。',
@@ -876,6 +892,10 @@ export const messages = {
     },
     toast: {
       api: {
+        'toast-props.properties.timer-key.description':
+          '變更此鍵可重新開始自動關閉倒數，保留目前的訊息節點。',
+        'toast-root-props.properties.timer-key.description':
+          '變更此鍵可重新開始自動關閉倒數，保留目前的訊息節點。',
         'toast-provider-props.properties.children.description': '共享此提供器的通知和顯示區域。',
         'toast-provider-props.properties.hotkey.description': '將焦點移入訊息視口的鍵盤快捷鍵。',
         'toast-props.properties.open.description': '受控的顯示狀態。',
@@ -899,6 +919,8 @@ export const messages = {
     },
     tooltip: {
       api: {
+        'tooltip-content-props.properties.align-offset.description':
+          '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
         'tooltip-props.properties.anchor-ref.description':
           '受控提示可使用已有元素作為外部錨點；使用方處理懸停和聚焦。',
         'tooltip-props.properties.open.description': '受控的顯示狀態。',

@@ -413,6 +413,17 @@ export const primitiveApiReference: ApiReferenceRegistry = {
             descriptionTranslationKey:
               'primitives.color-picker.api.color-picker-content-props.properties.offset.description',
           },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'primitives.color-picker.api.color-picker-content-props.properties.align-offset.description',
+          },
         ],
         descriptionTranslationKey:
           'primitives.color-picker.api.color-picker-content-props.description',
@@ -786,6 +797,17 @@ export const primitiveApiReference: ApiReferenceRegistry = {
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'primitives.date-picker.api.date-picker-content-props.properties.offset.description',
+          },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'primitives.date-picker.api.date-picker-content-props.properties.align-offset.description',
           },
         ],
         descriptionTranslationKey:
@@ -4085,6 +4107,17 @@ export const primitiveApiReference: ApiReferenceRegistry = {
             descriptionTranslationKey:
               'primitives.context-menu.api.context-menu-content-props.properties.offset.description',
           },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'primitives.context-menu.api.context-menu-content-props.properties.align-offset.description',
+          },
         ],
         descriptionTranslationKey:
           'primitives.context-menu.api.context-menu-content-props.description',
@@ -5715,6 +5748,17 @@ export const primitiveApiReference: ApiReferenceRegistry = {
             descriptionTranslationKey:
               'primitives.menu.api.menu-content-props.properties.offset.description',
           },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'primitives.menu.api.menu-content-props.properties.align-offset.description',
+          },
         ],
         descriptionTranslationKey: 'primitives.menu.api.menu-content-props.description',
       },
@@ -6015,6 +6059,17 @@ export const primitiveApiReference: ApiReferenceRegistry = {
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'primitives.menubar.api.menubar-content-props.properties.offset.description',
+          },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'primitives.menubar.api.menubar-content-props.properties.align-offset.description',
           },
         ],
         descriptionTranslationKey: 'primitives.menubar.api.menubar-content-props.description',
@@ -6778,6 +6833,17 @@ export const primitiveApiReference: ApiReferenceRegistry = {
             descriptionTranslationKey:
               'primitives.popover.api.popover-content-props.properties.offset.description',
           },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'primitives.popover.api.popover-content-props.properties.align-offset.description',
+          },
         ],
         descriptionTranslationKey: 'primitives.popover.api.popover-content-props.description',
       },
@@ -7236,6 +7302,28 @@ export const primitiveApiReference: ApiReferenceRegistry = {
             descriptionTranslationKey:
               'primitives.select.api.select-content-props.properties.offset.description',
           },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'primitives.select.api.select-content-props.properties.align-offset.description',
+          },
+          {
+            name: 'alignItemWithTrigger',
+            type: 'boolean',
+            required: false,
+            defaultValue: '',
+            description:
+              'Center the opening selection on the trigger for vertical placements when space permits.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'primitives.select.api.select-content-props.properties.align-item-with-trigger.description',
+          },
         ],
         descriptionTranslationKey: 'primitives.select.api.select-content-props.description',
       },
@@ -7269,6 +7357,26 @@ export const primitiveApiReference: ApiReferenceRegistry = {
           },
         ],
         descriptionTranslationKey: 'primitives.select.api.select-option-props.description',
+      },
+      {
+        name: 'SelectGroupProps',
+        kind: 'type',
+        signature: 'HTMLAttributes<HTMLDivElement>',
+        description: '',
+        source: '@virgo-design/primitives',
+        reExported: false,
+        properties: [],
+        descriptionTranslationKey: 'primitives.select.api.select-group-props.description',
+      },
+      {
+        name: 'SelectSeparatorProps',
+        kind: 'type',
+        signature: "Omit<HTMLAttributes<HTMLDivElement>, 'children'>",
+        description: '',
+        source: '@virgo-design/primitives',
+        reExported: false,
+        properties: [],
+        descriptionTranslationKey: 'primitives.select.api.select-separator-props.description',
       },
     ],
   },
@@ -7488,6 +7596,17 @@ export const primitiveApiReference: ApiReferenceRegistry = {
               'primitives.toast.api.toast-props.properties.duration.description',
           },
           {
+            name: 'timerKey',
+            type: 'string | number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Change this key to restart the full dismissal interval without remounting the toast.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'primitives.toast.api.toast-props.properties.timer-key.description',
+          },
+          {
             name: 'priority',
             type: "'polite' | 'assertive'",
             required: false,
@@ -7547,6 +7666,17 @@ export const primitiveApiReference: ApiReferenceRegistry = {
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'primitives.toast.api.toast-root-props.properties.duration.description',
+          },
+          {
+            name: 'timerKey',
+            type: 'string | number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Change this key to restart the full dismissal interval without remounting the toast.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'primitives.toast.api.toast-root-props.properties.timer-key.description',
           },
           {
             name: 'priority',
@@ -7813,6 +7943,17 @@ export const primitiveApiReference: ApiReferenceRegistry = {
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'primitives.tooltip.api.tooltip-content-props.properties.offset.description',
+          },
+          {
+            name: 'alignOffset',
+            type: 'number',
+            required: false,
+            defaultValue: '',
+            description:
+              'Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'primitives.tooltip.api.tooltip-content-props.properties.align-offset.description',
           },
         ],
         descriptionTranslationKey: 'primitives.tooltip.api.tooltip-content-props.description',

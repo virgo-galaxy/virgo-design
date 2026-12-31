@@ -1,6 +1,10 @@
 import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 export const colorPickerApiZhCN = {
   api: {
+    'color-picker-panel-props.properties.align-offset.description':
+      '浮层限制在视口内之前的交叉轴偏移量，单位为像素。正值向右或向下移动。',
+    'color-picker-content-props.properties.align-offset.description':
+      '浮层限制在视口内之前的交叉轴偏移量，单位为像素。正值向右或向下移动。',
     'color-picker-panel-props.properties.size.description': '内置面板控件的视觉密度。',
     'color-picker-trigger-props.properties.variant.description':
       '内置紧凑色块或固定宽度的色点与颜色值触发器。',
