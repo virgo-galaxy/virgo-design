@@ -143,6 +143,18 @@ for (const { id } of themePresets) {
         };
         check('text/background', 'var(--vd-text-primary)', 'var(--vd-surface-background)');
         check('muted/surface', 'var(--vd-text-secondary)', 'var(--vd-surface-default)');
+        for (const background of ['background', 'default', 'elevated']) {
+          for (const role of [
+            'text-tertiary',
+            'text-placeholder',
+            'brand-link',
+            'status-success-text',
+            'status-danger-text',
+          ]) {
+            check(`${role}/${background}`, `var(--vd-${role})`, `var(--vd-surface-${background})`);
+          }
+        }
+        check('link/selection', 'var(--vd-brand-link)', 'var(--vd-fill-selected)');
         check('primary/foreground', 'var(--vd-brand-foreground)', 'var(--vd-brand-primary)');
         check('selected/foreground', 'var(--vd-text-primary)', 'var(--vd-fill-selected)');
         for (const state of ['hover', 'selected'])
