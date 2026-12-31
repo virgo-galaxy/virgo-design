@@ -5,5 +5,9 @@ export function translateApiDescription(
   translationKey: string,
   fallback: string,
 ): string {
-  return t(translationKey as never, { defaultValue: fallback }) || fallback;
+  const namespace = translationKey.startsWith('components.') ? 'componentApi' : 'primitiveApi';
+  return (
+    t(translationKey as never, { ns: [namespace, 'translation'], defaultValue: fallback }) ||
+    fallback
+  );
 }

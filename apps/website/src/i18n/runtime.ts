@@ -1,7 +1,8 @@
 import i18nInstance from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import { type AppLocale, getLocaleFontFamily, normalizeAppLocale } from './locale';
+import { type AppLocale, getLocaleFontFamily, isAppLocale, normalizeAppLocale } from './locale';
+import { localeBackend } from './locales/backend';
 import { enUS, zhCN } from './registry';
 
 const STORAGE_KEY = 'virgo-design-locale';
@@ -17,7 +18,7 @@ function getInitialLocale(): AppLocale {
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
 
-    return saved === 'en-US' || saved === 'zh-CN' ? saved : defaultLocale;
+    return isAppLocale(saved) ? saved : defaultLocale;
   } catch {
     return defaultLocale;
   }
@@ -36,22 +37,28 @@ const initialLocale = getInitialLocale();
 
 applyDocumentLocale(initialLocale);
 
-void i18nInstance.use(initReactI18next).init({
-  resources: {
-    'en-US': {
-      translation: enUS,
+export const localeReady = i18nInstance
+  .use(localeBackend)
+  .use(initReactI18next)
+  .init({
+    partialBundledLanguages: true,
+    load: 'currentOnly',
+    initAsync: false,
+    resources: {
+      'en-US': {
+        translation: enUS,
+      },
+      'zh-CN': {
+        translation: zhCN,
+      },
     },
-    'zh-CN': {
-      translation: zhCN,
+    lng: initialLocale,
+    fallbackLng: 'en-US',
+    returnNull: false,
+    interpolation: {
+      escapeValue: false,
     },
-  },
-  lng: initialLocale,
-  fallbackLng: 'en-US',
-  returnNull: false,
-  interpolation: {
-    escapeValue: false,
-  },
-});
+  });
 
 i18nInstance.on('languageChanged', (language) => {
   applyDocumentLocale(normalizeAppLocale(language));

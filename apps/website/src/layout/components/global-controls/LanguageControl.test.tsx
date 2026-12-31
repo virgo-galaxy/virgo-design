@@ -17,25 +17,23 @@ afterEach(async () => {
 });
 
 describe('LanguageControl', () => {
-  it('toggles locale, icon, action label, tooltip, and persisted preference', async () => {
+  it('switches directly between all languages and persists the selection', async () => {
     const user = userEvent.setup();
     render(<LanguageControl />);
+    const button = screen.getByRole('button', { name: 'Language' });
 
-    const button = screen.getByRole('button', { name: 'Switch to Chinese' });
-    expect(screen.getAllByRole('button')).toHaveLength(1);
-    expect(button.querySelector('svg')).toHaveAttribute('viewBox', '0 0 24 24');
-    expect(button.querySelectorAll('path')).toHaveLength(3);
-
-    await user.tab();
-    expect(screen.getByRole('tooltip')).toHaveTextContent('Switch to Chinese');
-
-    await user.click(button);
-
-    await waitFor(() => {
-      expect(screen.getByRole('button', { name: '切换到英文' })).toBe(button);
-    });
-    expect(button.querySelectorAll('path')).toHaveLength(2);
-    expect(screen.getByRole('tooltip')).toHaveTextContent('切换到英文');
-    expect(window.localStorage.getItem('virgo-design-locale')).toBe('zh-CN');
+    for (const [name, locale] of [
+      ['繁體中文', 'zh-TW'],
+      ['日本語', 'ja-JP'],
+      ['한국어', 'ko-KR'],
+      ['简体中文', 'zh-CN'],
+      ['English', 'en-US'],
+    ] as const) {
+      await user.click(button);
+      const item = await screen.findByText(name);
+      await user.click(item);
+      await waitFor(() => expect(document.documentElement.lang).toBe(locale));
+      expect(window.localStorage.getItem('virgo-design-locale')).toBe(locale);
+    }
   });
 });

@@ -14,8 +14,7 @@ export const layoutEnUS = {
   controls: {
     loadingPage: 'Loading page…',
     globalControls: 'Global controls',
-    switchToChinese: 'Switch to Chinese',
-    switchToEnglish: 'Switch to English',
+
     switchToLightMode: 'Switch to light mode',
     switchToDarkMode: 'Switch to dark mode',
   },

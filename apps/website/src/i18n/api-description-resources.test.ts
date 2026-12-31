@@ -34,25 +34,33 @@ describe('API description translations', () => {
     );
   });
 
-  it('resolves every description to canonical JSDoc in English and an override in Chinese', async () => {
-    expect(entries.length).toBeGreaterThan(0);
-    await setAppLocale('en-US');
-    for (const entry of entries)
-      expect(
-        translateApiDescription(i18nInstance.t, entry.descriptionTranslationKey, entry.description),
-      ).toBe(entry.description);
-    await setAppLocale('zh-CN');
-    for (const entry of entries) {
-      const description = translateApiDescription(
-        i18nInstance.t,
-        entry.descriptionTranslationKey,
-        entry.description,
-      );
-      expect(description, entry.descriptionTranslationKey).not.toBe(entry.description);
-      expect(description.trim(), entry.descriptionTranslationKey).not.toBe('');
-      expect(description, entry.descriptionTranslationKey).not.toBe(
-        entry.descriptionTranslationKey,
-      );
-    }
-  });
+  it.each(['zh-CN', 'zh-TW', 'ja-JP', 'ko-KR'] as const)(
+    'resolves canonical JSDoc in English and overrides in %s',
+    async (locale) => {
+      expect(entries.length).toBeGreaterThan(0);
+      await setAppLocale('en-US');
+      for (const entry of entries)
+        expect(
+          translateApiDescription(
+            i18nInstance.t,
+            entry.descriptionTranslationKey,
+            entry.description,
+          ),
+        ).toBe(entry.description);
+      await i18nInstance.loadNamespaces(['componentApi', 'primitiveApi']);
+      await setAppLocale(locale);
+      for (const entry of entries) {
+        const description = translateApiDescription(
+          i18nInstance.t,
+          entry.descriptionTranslationKey,
+          entry.description,
+        );
+        expect(description, entry.descriptionTranslationKey).not.toBe(entry.description);
+        expect(description.trim(), entry.descriptionTranslationKey).not.toBe('');
+        expect(description, entry.descriptionTranslationKey).not.toBe(
+          entry.descriptionTranslationKey,
+        );
+      }
+    },
+  );
 });

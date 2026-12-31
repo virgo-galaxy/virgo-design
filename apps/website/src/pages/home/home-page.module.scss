@@ -75,6 +75,27 @@
   display: block;
 }
 
+.heroCopy:is(:lang(ja), :lang(ko)) {
+  container-type: inline-size;
+
+  h1 {
+    font-size: min(68px, 10.8cqi);
+    line-height: 1.22;
+  }
+
+  h1 span {
+    display: block;
+  }
+}
+
+.heroCopy:lang(ko) {
+  word-break: keep-all;
+
+  h1 {
+    font-size: min(78px, 13.5cqi);
+  }
+}
+
 .heroDescription {
   max-width: 30ch;
   margin-block: 28px 36px;

@@ -75,10 +75,11 @@ describe('SiteHeader', () => {
     const user = userEvent.setup();
     renderHeader();
 
-    const languageControl = screen.getByRole('button', { name: 'Switch to Chinese' });
+    const languageControl = screen.getByRole('button', { name: 'Language' });
     expect(screen.getByRole('group', { name: 'Global controls' })).toBeInTheDocument();
 
     await user.click(languageControl);
+    await user.click(await screen.findByText('简体中文'));
 
     expect(await screen.findByRole('group', { name: '全局控制' })).toBeInTheDocument();
   });

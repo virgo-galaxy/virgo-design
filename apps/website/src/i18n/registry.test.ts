@@ -1,27 +1,31 @@
 import { describe, expect, it } from 'vitest';
 
+import { messages as jaJP } from './locales/ja-JP';
+import { messages as koKR } from './locales/ko-KR';
+import { messages as zhTW } from './locales/zh-TW';
 import { enUS, zhCN } from './registry';
 
-function leafKeys(value: object, prefix = ''): string[] {
-  return Object.entries(value).flatMap(([key, entry]) => {
-    const path = prefix ? `${prefix}.${key}` : key;
-
-    return typeof entry === 'string' ? [path] : leafKeys(entry as object, path);
-  });
+function messageShape(value: object, prefix = ''): Record<string, string[]> {
+  return Object.fromEntries(
+    Object.entries(value).flatMap(([key, entry]): [string, string[]][] => {
+      const path = prefix ? `${prefix}.${key}` : key;
+      if (typeof entry === 'string') {
+        return [[path, entry.match(/\{\{[^}]+\}\}/g)?.sort() ?? []]];
+      }
+      return Object.entries(messageShape(entry, path));
+    }),
+  );
 }
 
 describe('locale registry', () => {
-  it('assembles one default translation tree with complete locale parity', () => {
-    const enUSKeys = leafKeys(enUS).sort();
-    const zhCNKeys = leafKeys(zhCN).sort();
-
-    expect(enUSKeys.length).toBeGreaterThan(0);
-    expect(zhCNKeys.length).toBeGreaterThan(0);
-    expect(zhCNKeys).toEqual(enUSKeys);
-
-    expect(enUS).toHaveProperty('app');
-    expect(enUS).toHaveProperty('foundations');
-    expect(enUS).toHaveProperty('tokens');
-    expect(enUS).toHaveProperty('docs');
-  });
+  it.each(Object.entries({ zhCN, zhTW, jaJP, koKR }))(
+    'keeps %s keys and placeholders aligned',
+    (_, messages) => {
+      expect(messageShape(messages)).toEqual(messageShape(enUS));
+      expect(enUS).toHaveProperty('app');
+      expect(enUS).toHaveProperty('foundations');
+      expect(enUS).toHaveProperty('tokens');
+      expect(enUS).toHaveProperty('docs');
+    },
+  );
 });

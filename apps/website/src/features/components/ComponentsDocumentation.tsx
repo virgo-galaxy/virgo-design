@@ -39,6 +39,7 @@ export interface ComponentsDocumentationProps {
 
 export function ComponentsDocumentation({ renderRelationships }: ComponentsDocumentationProps) {
   const { t } = useTranslation();
+  useTranslation('componentApi');
   const { appearance } = useAppearance();
   const location = useLocation();
   const previousPathname = useRef(location.pathname);

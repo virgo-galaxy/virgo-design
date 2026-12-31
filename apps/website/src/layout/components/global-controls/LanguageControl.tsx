@@ -1,45 +1,34 @@
-import { LanguageEnIcon, LanguageZhIcon } from '@virgo-design/icons';
-import { Button, Tooltip } from '@virgo-design/ui';
+import { LanguageIcon } from '@virgo-design/icons';
+import { Dropdown } from '@virgo-design/ui';
 import { useTranslation } from 'react-i18next';
 
 import { setAppLocale, useAppLocale } from '@/i18n';
+import { localeOptions } from '@/i18n/locale';
 
 import styles from './global-controls.module.scss';
 
-export function LanguageControl() {
+export function LanguageControl({ className = styles.button }: { className?: string | undefined }) {
   const { t } = useTranslation();
   const locale = useAppLocale();
-
-  const nextLocale = locale === 'en-US' ? 'zh-CN' : 'en-US';
-  const actionLabel = t(
-    locale === 'en-US' ? 'app.controls.switchToChinese' : 'app.controls.switchToEnglish',
-  );
-  const LocaleIcon = locale === 'en-US' ? LanguageZhIcon : LanguageEnIcon;
-
-  function toggleLocale() {
-    void setAppLocale(nextLocale);
-  }
+  const label = t('home.header.language');
 
   return (
-    <Tooltip className={styles.control} closeOnClick={false} smoothTransition>
-      <Tooltip.Trigger
-        aria-label={actionLabel}
-        onClick={toggleLocale}
-        render={(triggerProps) => (
-          <Button
-            {...triggerProps}
-            iconOnly
-            aria-label={actionLabel}
-            className={styles.button}
-            variant="text"
+    <Dropdown size="small" trigger="click">
+      <Dropdown.Trigger iconOnly variant="text" className={className} aria-label={label}>
+        <LanguageIcon aria-hidden="true" />
+      </Dropdown.Trigger>
+      <Dropdown.Content arrow={false} placement="bottomRight" aria-label={label}>
+        {localeOptions.map(({ value, label: name }) => (
+          <Dropdown.Item
+            key={value}
+            lang={value}
+            checked={locale === value}
+            onSelect={() => void setAppLocale(value)}
           >
-            <LocaleIcon aria-hidden="true" />
-          </Button>
-        )}
-      />
-      <Tooltip.Content arrow={false} placement="bottom" size="small">
-        {actionLabel}
-      </Tooltip.Content>
-    </Tooltip>
+            {name}
+          </Dropdown.Item>
+        ))}
+      </Dropdown.Content>
+    </Dropdown>
   );
 }

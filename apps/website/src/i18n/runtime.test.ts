@@ -33,6 +33,20 @@ describe('i18n runtime', () => {
     expect(window.localStorage.getItem('virgo-design-locale')).toBe('zh-CN');
   });
 
+  it.each([
+    ['zh-TW', '語言', internationalSans.zhHantTW.family],
+    ['ja-JP', '言語', internationalSans.ja.family],
+    ['ko-KR', '언어', internationalSans.ko.family],
+  ] as const)(
+    'loads %s on demand and updates the document and font',
+    async (locale, label, family) => {
+      await setAppLocale(locale);
+      expect(i18nInstance.t('home.header.language')).toBe(label);
+      expect(document.documentElement.lang).toBe(locale);
+      expect(document.documentElement.style.getPropertyValue('--app-font-family')).toBe(family);
+    },
+  );
+
   it('exposes the English registry as the typed default translation schema', () => {
     expect(i18nInstance.t('app.navigation.components')).toBe('Components');
     expect(i18nInstance.t('foundations.colors.title')).toBe('Colors');

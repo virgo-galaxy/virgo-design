@@ -1,10 +1,10 @@
-import { GithubIcon, LanguageIcon, MoonFilledIcon, SunFilledIcon } from '@virgo-design/icons';
-import { Button, Dropdown, Layout, NavigationMenu } from '@virgo-design/ui';
+import { GithubIcon, MoonFilledIcon, SunFilledIcon } from '@virgo-design/icons';
+import { Button, Layout, NavigationMenu } from '@virgo-design/ui';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 import { VirgoBrand } from '@/components/brand/VirgoBrand/VirgoBrand';
-import { setAppLocale, useAppLocale } from '@/i18n';
+import { LanguageControl } from '@/layout/components/global-controls/LanguageControl';
 import { ROUTE_PATHS } from '@/shared/routes/route-config';
 import { useAppearance } from '@/shared/theme/use-appearance';
 
@@ -14,7 +14,6 @@ import styles from '../home-header.module.scss';
 
 export function HomeHeader() {
   const { t } = useTranslation();
-  const locale = useAppLocale();
   const { appearance, setAppearance } = useAppearance();
   const links = [
     { path: ROUTE_PATHS.root, label: 'home.header.home' },
@@ -32,34 +31,7 @@ export function HomeHeader() {
       logo={<VirgoBrand className={styles.brand} />}
       actions={
         <div className={styles.actions}>
-          <Dropdown size="small" trigger="click">
-            <Dropdown.Trigger
-              iconOnly
-              variant="text"
-              className={styles.language}
-              aria-label={t('home.header.language')}
-            >
-              <LanguageIcon aria-hidden="true" />
-            </Dropdown.Trigger>
-            <Dropdown.Content
-              arrow={false}
-              placement="bottomRight"
-              aria-label={t('home.header.language')}
-            >
-              <Dropdown.Item
-                checked={locale === 'zh-CN'}
-                onSelect={() => void setAppLocale('zh-CN')}
-              >
-                简体中文
-              </Dropdown.Item>
-              <Dropdown.Item
-                checked={locale === 'en-US'}
-                onSelect={() => void setAppLocale('en-US')}
-              >
-                English
-              </Dropdown.Item>
-            </Dropdown.Content>
-          </Dropdown>
+          <LanguageControl className={styles.language} />
           <Button
             className={styles.appearance}
             size="small"

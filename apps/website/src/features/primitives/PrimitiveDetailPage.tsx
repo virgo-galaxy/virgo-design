@@ -61,6 +61,7 @@ export interface PrimitiveDetailPageProps {
 
 export function PrimitiveDetailPage({ renderRelationships }: PrimitiveDetailPageProps) {
   const { t } = useTranslation();
+  useTranslation('primitiveApi');
   const locale = useAppLocale();
   const { slug = '' } = useParams();
   const { appearance } = useAppearance();
@@ -111,7 +112,7 @@ export function PrimitiveDetailPage({ renderRelationships }: PrimitiveDetailPage
                       <DocumentationSidebarCopy>
                         <strong>{primitive.exportName}</strong>
                         <small>
-                          {locale === 'zh-CN'
+                          {locale !== 'en-US'
                             ? t(`primitives.catalogue.names.${primitive.slug}`)
                             : t('primitives.catalogue.headless')}
                         </small>

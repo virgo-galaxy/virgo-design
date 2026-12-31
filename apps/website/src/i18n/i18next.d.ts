@@ -7,6 +7,8 @@ declare module 'i18next' {
     defaultNS: 'translation';
     resources: {
       translation: typeof enUS;
+      componentApi: Record<string, string>;
+      primitiveApi: Record<string, string>;
     };
     returnNull: false;
   }

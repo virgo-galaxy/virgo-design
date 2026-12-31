@@ -18,8 +18,7 @@ export const layoutZhCN = {
   controls: {
     loadingPage: '页面加载中…',
     globalControls: '全局控制',
-    switchToChinese: '切换到中文',
-    switchToEnglish: '切换到英文',
+
     switchToLightMode: '切换到浅色模式',
     switchToDarkMode: '切换到深色模式',
   },
