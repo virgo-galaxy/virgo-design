@@ -8,6 +8,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  version,
 } from 'react';
 
 import { useComposedRefs } from '../../internal/utils/composeRefs';
@@ -217,7 +218,8 @@ function SidebarContents({
         data-slot="sidebar-contents"
         className={styles.sidebarContents}
         hidden={hidden}
-        inert={hidden || undefined}
+        // React 18 serializes inert only as a string.
+        inert={hidden ? (version.startsWith('18.') ? ('' as unknown as true) : true) : undefined}
       >
         {header != null ? <div className={styles.sidebarHeader}>{renderSlot(header)}</div> : null}
         <div data-slot="sidebar-body" className={styles.sidebarBody}>

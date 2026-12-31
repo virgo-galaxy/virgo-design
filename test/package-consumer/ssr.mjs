@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { createElement, version } from 'react';
 import { renderToString } from 'react-dom/server';
 import { Button } from '@virgo-design/ui';
-import { Button as PrimitiveButton } from '@virgo-design/primitives';
+import { Button as PrimitiveButton, Collapsible, Carousel, Layout } from '@virgo-design/primitives';
 import { UserIcon } from '@virgo-design/icons';
 import { Sparkline } from '@virgo-design/charts/sparkline';
 import { createThemeRuntime } from '@virgo-design/themes';
@@ -23,6 +23,26 @@ assert(
     tokens: getDefaultThemeTokens(),
   }).valid,
 );
+// Exercise the actual peer version, including React 18's non-boolean inert handling.
+const hiddenContent = renderToString(
+  createElement(
+    'div',
+    null,
+    createElement(
+      Collapsible,
+      null,
+      createElement(Collapsible.Content, { keepMounted: true }, 'Details'),
+    ),
+    createElement(
+      Carousel,
+      { count: 2 },
+      createElement(Carousel.Item, { index: 0 }, 'Active'),
+      createElement(Carousel.Item, { index: 1 }, 'Inactive'),
+    ),
+    createElement(Layout.Sidebar, { defaultState: 'hidden' }, 'Sidebar'),
+  ),
+);
+assert.equal(hiddenContent.match(/\sinert=""/g)?.length, 3, hiddenContent);
 const html = renderToString(
   createElement(
     'main',

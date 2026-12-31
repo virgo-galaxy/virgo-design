@@ -1,6 +1,7 @@
 import { createContext, forwardRef, useContext, useId, useMemo } from 'react';
 
 import { useControllableState } from '../../internal/hooks/useControllableState';
+import { inertAttribute } from '../../internal/utils/inert';
 import type {
   CollapsibleContentProps,
   CollapsibleProps,
@@ -106,7 +107,7 @@ export const CollapsibleContent = forwardRef<HTMLDivElement, CollapsibleContentP
         aria-label={label}
         aria-labelledby={labelledBy ?? (label ? undefined : context.triggerId)}
         aria-hidden={context.open ? props['aria-hidden'] : true}
-        inert={!context.open || inert}
+        inert={!context.open || inert ? inertAttribute : undefined}
         data-state={context.open ? 'open' : 'closed'}
         hidden={!context.open && !keepMounted}
       />

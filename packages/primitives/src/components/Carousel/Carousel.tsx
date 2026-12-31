@@ -3,6 +3,7 @@ import { createContext, forwardRef, useContext, useEffect, useRef, useState } fr
 
 import { useControllableState } from '../../internal/hooks/useControllableState';
 import { composeRefs } from '../../internal/utils/composeRefs';
+import { inertAttribute } from '../../internal/utils/inert';
 import type {
   CarouselItemProps,
   CarouselProps,
@@ -337,7 +338,7 @@ export const CarouselItem = forwardRef<HTMLDivElement, CarouselItemProps>(functi
       aria-label={props['aria-label'] ?? `${index + 1} / ${state.count}`}
       data-active={active}
       aria-hidden={active ? props['aria-hidden'] : true}
-      inert={!active || props.inert}
+      inert={!active || props.inert ? inertAttribute : undefined}
     />
   );
 });

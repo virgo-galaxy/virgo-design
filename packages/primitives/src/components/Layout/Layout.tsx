@@ -10,6 +10,7 @@ import {
 
 import { useControllableState } from '../../internal/hooks/useControllableState';
 import { composeRefs } from '../../internal/utils/composeRefs';
+import { inertAttribute } from '../../internal/utils/inert';
 import type {
   LayoutContentProps,
   LayoutFooterProps,
@@ -129,7 +130,7 @@ export const LayoutSidebar = forwardRef<HTMLElement, LayoutSidebarProps>(functio
         id={state.id}
         data-state={state.state}
         aria-hidden={state.state === 'hidden' || props['aria-hidden'] || undefined}
-        inert={state.state === 'hidden' || props.inert || undefined}
+        inert={state.state === 'hidden' || props.inert ? inertAttribute : undefined}
         onFocusCapture={(event) => {
           props.onFocusCapture?.(event);
           state.focusedInside.current = true;
