@@ -10,6 +10,9 @@ export type TabsVisualContextValue = {
   onAdd: (() => void) | undefined;
 };
 
+// Close buttons are siblings of the tablist in the accessibility tree.
+export const CloseLayerContext = createContext<HTMLDivElement | null>(null);
+
 export const TabsVisualContext = createContext<TabsVisualContextValue | null>(null);
 
 export function useTabsVisualContext(componentName: string) {

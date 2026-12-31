@@ -40,9 +40,20 @@
   justify-content: center;
 }
 
+.cardViewport {
+  position: relative;
+  min-width: 0;
+}
+
+.closeLayer {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
 .editableList .list {
-  width: auto;
-  flex: 0 1 auto;
   border-block-end: 0;
 }
 
@@ -322,7 +333,13 @@
   position: absolute;
   z-index: 4;
   top: 50%;
-  right: var(--vd-spacing-6);
+  left: calc(
+    var(--tabs-item-end, 0px) - var(--vd-spacing-6) - var(--vd-sizing-20) - var(
+        --vd-stroke-width,
+        var(--vd-border-width-1)
+      )
+  );
+  pointer-events: auto;
   width: var(--vd-sizing-20);
   height: var(--vd-sizing-20);
   border-radius: var(--vd-shape-radius-4, var(--vd-radius-4));

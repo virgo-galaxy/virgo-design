@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { type ComponentProps, createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -170,6 +170,14 @@ describe('Tabs', () => {
 
     expect(overview).toHaveAttribute('aria-keyshortcuts', 'Delete');
     expect(closeOverview).toHaveAttribute('tabindex', '-1');
+    expect(screen.getByRole('tablist')).not.toContainElement(closeOverview);
+    const item = overview.parentElement!;
+    const list = screen.getByRole('tablist');
+    Object.defineProperty(item, 'offsetLeft', { value: 40 });
+    Object.defineProperty(item, 'offsetWidth', { value: 100 });
+    list.scrollLeft = 20;
+    fireEvent.scroll(list);
+    expect(closeOverview.style.getPropertyValue('--tabs-item-end')).toBe('120px');
     expect(screen.getByRole('tablist', { name: 'Open tabs' })).not.toContainElement(addAction);
 
     beforeTabs.focus();

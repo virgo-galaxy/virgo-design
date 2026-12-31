@@ -1,10 +1,12 @@
 import { CloseIcon } from '@virgo-design/icons';
 import { Tabs as PrimitiveTabs } from '@virgo-design/primitives';
-import { forwardRef, useCallback } from 'react';
+import { forwardRef, useCallback, useContext, useId, useRef } from 'react';
+import { createPortal } from 'react-dom';
 
+import { useComposedRefs } from '../../internal/utils/composeRefs';
 import { useLocale } from '../../locale/context/locale-context';
 import type { TabProps } from './Tabs.types';
-import { useTabsVisualContext } from './TabsContext';
+import { CloseLayerContext, useTabsVisualContext } from './TabsContext';
 
 import styles from './Tabs.module.scss';
 
@@ -30,6 +32,10 @@ export const Tab = forwardRef<HTMLButtonElement, TabProps>(function Tab(
   forwardedRef,
 ) {
   const locale = useLocale();
+  const closeLayer = useContext(CloseLayerContext);
+  const closeId = useId();
+  const tabRef = useRef<HTMLButtonElement>(null);
+  const setTabRef = useComposedRefs(forwardedRef, tabRef);
   const { variant } = useTabsVisualContext('Tab');
   const showsCloseAction = variant === 'card' && closable;
 
@@ -61,11 +67,12 @@ export const Tab = forwardRef<HTMLButtonElement, TabProps>(function Tab(
       className={joinClassNames(styles.item, className)}
       data-slot="item"
       data-closable={showsCloseAction || undefined}
+      data-close-id={showsCloseAction ? closeId : undefined}
       data-disabled={disabled || undefined}
     >
       <PrimitiveTabs.Tab
         {...props}
-        ref={forwardedRef}
+        ref={setTabRef}
         className={joinClassNames(styles.tab, tabClassName)}
         data-slot="tab"
         disabled={disabled}
@@ -90,25 +97,27 @@ export const Tab = forwardRef<HTMLButtonElement, TabProps>(function Tab(
         </span>
       </PrimitiveTabs.Tab>
 
-      {showsCloseAction ? (
-        <button
-          className={styles.closeAction}
-          type="button"
-          aria-label={closeLabel ?? locale.tabs.close}
-          data-slot="close-action"
-          disabled={disabled}
-          tabIndex={-1}
-          onClick={(event) => {
-            event.stopPropagation();
+      {showsCloseAction && closeLayer
+        ? createPortal(
+            <button
+              data-close-id={closeId}
+              className={styles.closeAction}
+              type="button"
+              aria-label={closeLabel ?? locale.tabs.close}
+              data-slot="close-action"
+              disabled={disabled}
+              tabIndex={-1}
+              onClick={(event) => {
+                event.stopPropagation();
 
-            const item = event.currentTarget.parentElement;
-            const currentTab = item?.querySelector<HTMLButtonElement>('[role="tab"]');
-            closeTab(currentTab ?? null);
-          }}
-        >
-          <CloseIcon aria-hidden="true" />
-        </button>
-      ) : null}
+                closeTab(tabRef.current);
+              }}
+            >
+              <CloseIcon aria-hidden="true" />
+            </button>,
+            closeLayer,
+          )
+        : null}
     </div>
   );
 });
