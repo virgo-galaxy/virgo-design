@@ -102,39 +102,48 @@ export function readChartTheme(element: HTMLElement, customColors: string[] = []
     'diverging-positive-default',
     'diverging-positive-strong',
   ];
-  const probes = [
+  const properties = [
     ...keys.map((key) => `--chart-${key}`),
     ...paletteKeys.map((key) => `--vd-data-${key}`),
-  ].map((property) => {
-    const probe = document.createElement('span');
-    probe.style.color = `var(${property})`;
-    probe.style.position = 'absolute';
-    probe.style.visibility = 'hidden';
-    probe.style.pointerEvents = 'none';
-    return probe;
-  });
-  element.append(...probes);
-  const colors = probes.map((probe) => engineColor(getComputedStyle(probe).color));
-  probes.forEach((probe) => probe.remove());
-  const custom = customColors.map((color) => {
-    const probe = document.createElement('span');
-    probe.style.color = color;
-    probe.style.visibility = 'hidden';
-    probe.style.position = 'absolute';
-    element.append(probe);
-    const resolved = engineColor(getComputedStyle(probe).color);
-    probe.remove();
-    return [color, resolved];
-  });
-  const shadowProbe = document.createElement('span');
+  ];
+  const inputs = properties.map(
+    (property) => css.getPropertyValue(property).trim() || `var(${property})`,
+  );
+  const resolved = new Map<string, string>();
+  const probes = new Map<string, HTMLSpanElement>();
+  const makeProbe = () => {
+    const span = element.ownerDocument.createElement('span');
+    span.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none';
+    return span;
+  };
+  // Most palette values are opaque hex. Resolve them without touching the DOM.
+  // Let the browser handle currentColor, color-mix(), nested variables and shadows
+  // in one layout pass scoped to this chart, including custom series colors.
+  for (const color of new Set([...inputs, ...customColors])) {
+    if (/^#[a-f0-9]{6}$/i.test(color)) {
+      const rgb = Number.parseInt(color.slice(1), 16);
+      resolved.set(color, `rgb(${rgb >> 16}, ${(rgb >> 8) & 255}, ${rgb & 255})`);
+    } else {
+      const probe = makeProbe();
+      probe.style.color = color;
+      probes.set(color, probe);
+    }
+  }
+  const shadowProbe = makeProbe();
   shadowProbe.style.boxShadow = 'var(--chart-tooltip-shadow)';
-  shadowProbe.style.position = 'absolute';
-  shadowProbe.style.visibility = 'hidden';
-  element.append(shadowProbe);
-  const tooltipShadow = getComputedStyle(shadowProbe).boxShadow || 'none';
-  shadowProbe.remove();
+  let tooltipShadow: string;
+  element.append(...probes.values(), shadowProbe);
+  try {
+    for (const [color, probe] of probes)
+      resolved.set(color, engineColor(getComputedStyle(probe).color));
+    tooltipShadow = getComputedStyle(shadowProbe).boxShadow || 'none';
+  } finally {
+    for (const probe of probes.values()) probe.remove();
+    shadowProbe.remove();
+  }
+  const colors = inputs.map((color) => resolved.get(color)!);
   return {
-    colors: Object.fromEntries(custom),
+    colors: Object.fromEntries(customColors.map((color) => [color, resolved.get(color)!])),
     axis: colors[0]!,
     axisLabel: colors[1]!,
     grid: colors[2]!,

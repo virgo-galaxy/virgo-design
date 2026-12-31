@@ -58,3 +58,37 @@ it('reads high categorical, sequential and diverging slots from their own semant
   expect(calls).toContain('var(--chart-tooltip-foreground)');
   expect(host.childElementCount).toBe(0);
 });
+
+it('resolves repeated colors once per chart without sharing values across theme scopes', () => {
+  const host = document.createElement('div');
+  const append = vi.spyOn(host, 'append');
+  let color = '#1122aa';
+  const read = vi.spyOn(window, 'getComputedStyle').mockImplementation(
+    () =>
+      ({
+        getPropertyValue: (key: string) => (key.includes('series-') ? color : 'currentColor'),
+        color: 'rgb(2, 3, 4)',
+        boxShadow: 'none',
+      }) as CSSStyleDeclaration,
+  );
+  const first = readChartTheme(host, ['currentColor', '#ffeedd', 'currentColor']);
+  expect(first.palette[0]).toBe('rgb(17, 34, 170)');
+  expect(first.colors?.['#ffeedd']).toBe('rgb(255, 238, 221)');
+  expect(first.colors?.currentColor).toBe('rgb(2, 3, 4)');
+  expect(append).toHaveBeenCalledOnce();
+  expect(read).toHaveBeenCalledTimes(3);
+  expect(host.childElementCount).toBe(0);
+  color = '#00ffcc';
+  expect(readChartTheme(host).palette[0]).toBe('rgb(0, 255, 204)');
+});
+
+it('removes measurement nodes if reading computed styles fails', () => {
+  const host = document.createElement('div');
+  const content = host.appendChild(document.createElement('canvas'));
+  vi.spyOn(window, 'getComputedStyle').mockImplementation((element) => {
+    if (element !== host) throw new Error('style failure');
+    return { getPropertyValue: () => '' } as unknown as CSSStyleDeclaration;
+  });
+  expect(() => readChartTheme(host)).toThrow('style failure');
+  expect([...host.children]).toEqual([content]);
+});
