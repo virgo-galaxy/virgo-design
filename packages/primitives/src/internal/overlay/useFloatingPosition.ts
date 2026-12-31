@@ -1,4 +1,11 @@
-import { type CSSProperties, type RefObject, useContext, useLayoutEffect, useState } from 'react';
+import {
+  type CSSProperties,
+  type RefObject,
+  useContext,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from 'react';
 
 import { LayerScope } from './layers';
 import { PortalContainerContext } from './Portal';
@@ -42,9 +49,11 @@ export function useFloatingPosition({
     themeStyle: undefined,
     direction: 'ltr',
   });
+  const openingScroll = useRef<number | null>(null);
   const [triggerWidth, setTriggerWidth] = useState(0);
 
   useLayoutEffect(() => {
+    openingScroll.current = null;
     if (!active) {
       setPosition(null);
       return;
@@ -58,7 +67,7 @@ export function useFloatingPosition({
     const alignedItem = alignItemSelector
       ? content.querySelector<HTMLElement>(alignItemSelector)
       : null;
-    let initialScroll = true;
+    let itemMaxHeight: number | undefined;
     const update = () => {
       const nextEnvironment = readPortalEnvironment(anchor);
       setEnvironment((previous) =>
@@ -84,20 +93,38 @@ export function useFloatingPosition({
             }
           : reference;
 
+      // Long labels must wrap at the final field width on the first measurement.
+      if (
+        alignedItem &&
+        content.style.getPropertyValue('--overlay-trigger-width') !== referenceRect.width + 'px'
+      ) {
+        content.style.setProperty('--overlay-trigger-width', referenceRect.width + 'px');
+      }
+      // Resolve the CSS row limit only once, after the trigger width has settled
+      // and before we apply the viewport constraint.
+      if (alignedItem && itemMaxHeight === undefined) {
+        const limit = getComputedStyle(content).maxHeight;
+        itemMaxHeight = limit.endsWith('px') ? Number.parseFloat(limit) : Infinity;
+      }
       const rect = content.getBoundingClientRect();
       // Layout dimensions stay stable while a panel's enter/exit transform is scaling it.
       const width = content.offsetWidth || rect.width;
       const contentHeight = content.offsetHeight || rect.height;
       const viewport = content.querySelector<HTMLElement>('[data-overlay-viewport]');
       // Use natural content height to avoid flip/resize oscillation after constraining a tall panel.
-      const height = viewport
-        ? Math.min(
-            Number.parseFloat(getComputedStyle(viewport).maxHeight) || Infinity,
-            viewport.scrollHeight,
-          ) +
-          contentHeight -
-          (viewport.offsetHeight || viewport.getBoundingClientRect().height)
-        : Math.max(contentHeight, content.scrollHeight);
+      const height = alignedItem
+        ? Math.max(
+            contentHeight,
+            content.scrollHeight + content.offsetHeight - content.clientHeight,
+          )
+        : viewport
+          ? Math.min(
+              Number.parseFloat(getComputedStyle(viewport).maxHeight) || Infinity,
+              viewport.scrollHeight,
+            ) +
+            contentHeight -
+            (viewport.offsetHeight || viewport.getBoundingClientRect().height)
+          : Math.max(contentHeight, content.scrollHeight);
 
       const arrow = content.querySelector<HTMLElement>(':scope > [data-slot="arrow"]');
       const panelStyle = getComputedStyle(content);
@@ -160,15 +187,11 @@ export function useFloatingPosition({
         nextEnvironment.direction,
         Boolean(arrow) && content.getAttribute('data-pointer-follow') !== 'true',
         arrowInset,
-        { alignOffset, itemCenter },
+        { alignOffset, itemCenter, itemMaxHeight: itemMaxHeight ?? Infinity },
       );
-      if (
-        initialScroll &&
-        itemCenter !== undefined &&
-        (next.side === 'top' || next.side === 'bottom')
-      ) {
-        initialScroll = false;
-        content.scrollTop = itemCenter + next.top - referenceRect.top - referenceRect.height / 2;
+      if (itemCenter !== undefined && (next.side === 'top' || next.side === 'bottom')) {
+        openingScroll.current =
+          itemCenter + next.top - referenceRect.top - referenceRect.height / 2;
       }
       // Absolute arrow coordinates start inside the panel border, unlike viewport coordinates.
       next.arrowX -= content.clientLeft;
@@ -221,6 +244,15 @@ export function useFloatingPosition({
     containerRef,
   ]);
 
+  const positioned = position !== null;
+  useLayoutEffect(() => {
+    // Wait for the measured max-height before scrolling. Leave keyboard and
+    // pointer scrolling alone after the panel becomes visible.
+    if (active && positioned && contentRef.current && openingScroll.current !== null) {
+      contentRef.current.scrollTop = openingScroll.current;
+    }
+  }, [active, positioned, contentRef]);
+
   const style = {
     position: containerRef ? 'absolute' : 'fixed',
     '--vd-overlay-layer': `calc(var(--vd-overlay-base-layer, 100) + ${depth})`,
@@ -229,11 +261,11 @@ export function useFloatingPosition({
     maxWidth: containerRef?.current
       ? `${containerRef.current.clientWidth - 16}px`
       : 'calc(100vw - 16px)',
-    maxHeight: position?.maxHeight ?? 'calc(100vh - 16px)',
+    maxHeight: position?.maxHeight ?? (alignItemSelector ? undefined : 'calc(100vh - 16px)'),
     visibility: position ? 'visible' : 'hidden',
     '--overlay-arrow-x': `${position?.arrowX ?? 0}px`,
     '--overlay-arrow-y': `${position?.arrowY ?? 0}px`,
-    '--overlay-trigger-width': `${triggerWidth}px`,
+    '--overlay-trigger-width': alignItemSelector && !position ? undefined : `${triggerWidth}px`,
   } as CSSProperties;
 
   return {

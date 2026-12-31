@@ -24,6 +24,24 @@ describe('Overlay positioning', () => {
     expect(align(500).top).toBe(8);
   });
 
+  it('fits long aligned lists at both edges and respects a CSS row limit', () => {
+    const place = (top: number, itemCenter: number) =>
+      positionOverlay(
+        { ...anchor, top },
+        { ...menu, height: 1600 },
+        viewport,
+        'bottomStart',
+        4,
+        'ltr',
+        false,
+        20,
+        { itemCenter, itemMaxHeight: 224 },
+      );
+    expect(place(60, 1500)).toMatchObject({ top: 8, maxHeight: 172 });
+    expect(place(700, 60)).toMatchObject({ top: 660, maxHeight: 132 });
+    expect(place(300, 800)).toMatchObject({ top: 208, maxHeight: 224 });
+  });
+
   it('mirrors logical Start/End in RTL while keeping physical placements unchanged', () => {
     expect(positionOverlay(anchor, menu, viewport, 'bottomStart', 8, 'ltr').left).toBe(400);
     expect(positionOverlay(anchor, menu, viewport, 'bottomStart', 8, 'rtl').left).toBe(340);

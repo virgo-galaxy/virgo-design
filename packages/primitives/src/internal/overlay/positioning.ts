@@ -39,7 +39,15 @@ export function positionOverlay(
   direction: 'ltr' | 'rtl' = 'ltr',
   arrow = false,
   arrowInset = 20,
-  { alignOffset = 0, itemCenter }: { alignOffset?: number; itemCenter?: number | undefined } = {},
+  {
+    alignOffset = 0,
+    itemCenter,
+    itemMaxHeight = Infinity,
+  }: {
+    alignOffset?: number;
+    itemCenter?: number | undefined;
+    itemMaxHeight?: number;
+  } = {},
 ) {
   const margin = 8;
   const side = (['bottom', 'top', 'left', 'right'] as const).find((value) =>
@@ -67,10 +75,20 @@ export function positionOverlay(
     extent > space[side] && space[opposite[side]] > space[side] ? opposite[side] : side;
   const vertical = resolved === 'top' || resolved === 'bottom';
   const alignItem = vertical && itemCenter !== undefined;
-  const maxHeight = Math.max(
-    0,
-    vertical && !alignItem ? space[resolved] : viewport.height - margin * 2,
-  );
+  const center = anchor.top + anchor.height / 2;
+  let alignedTop;
+  let maxHeight = Math.max(0, vertical ? space[resolved] : viewport.height - margin * 2);
+  if (alignItem) {
+    // If there are only two rows below the selection, leave only two rows below
+    // the trigger. A taller panel cannot scroll far enough to align the item.
+    const above = Math.max(0, Math.min(itemCenter, center - margin));
+    const below = Math.max(
+      0,
+      Math.min(menu.height - itemCenter, viewport.height - margin - center),
+    );
+    maxHeight = Math.min(itemMaxHeight, above + below);
+    alignedTop = center - Math.min(above, Math.max(maxHeight / 2, maxHeight - below));
+  }
   const height = Math.min(menu.height, maxHeight);
   const width = Math.min(menu.width, viewport.width - margin * 2);
   let left = vertical
@@ -93,7 +111,7 @@ export function positionOverlay(
         : anchor.top + (anchor.height - height) / 2;
   if (vertical) left += alignOffset;
   else top += alignOffset;
-  if (alignItem) top = anchor.top + anchor.height / 2 - itemCenter;
+  if (alignedTop !== undefined) top = alignedTop;
   left = Math.max(margin, Math.min(left, viewport.width - width - margin));
   top = Math.max(margin, Math.min(top, viewport.height - height - margin));
   // Leave room for the rotated arrow's base beside the panel's rounded corners.
