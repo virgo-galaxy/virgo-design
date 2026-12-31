@@ -41,9 +41,9 @@ text; application copy is managed by the application's translation system.
 ## Package exports
 
 - `@virgo-design/ui`: components, public types, `LocaleProvider` and `PortalProvider`.
-- `/locale`: built-in `enUS` and `zhCN` packs and the complete `UILocale` contract.
+- `/locale`: built-in `enUS`, `zhCN`, `zhTW`, `jaJP` and `koKR` packs and the complete `UILocale` contract.
 - `/metadata`: component metadata for documentation and tooling.
 - `/styles.css`: compiled component styles; load after token and theme styles.
 
-Connect the application's language to `LocaleProvider` using `enUS`, `zhCN` or a complete custom
+Connect the application's language to `LocaleProvider` using one of these locale packs or a complete custom
 `UILocale` pack. Component APIs are documented in the Virgo Design website's Components section.

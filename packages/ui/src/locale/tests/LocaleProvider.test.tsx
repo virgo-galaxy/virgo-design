@@ -17,10 +17,33 @@ import { Tabs } from '../../components/Tabs';
 import { Tag } from '../../components/Tag';
 import { TimePicker } from '../../components/TimePicker';
 import { Toast } from '../../components/Toast';
-import { enUS, zhCN } from '..';
+import { enUS, jaJP, koKR, zhCN, zhTW } from '..';
 import { LocaleProvider } from '../provider/LocaleProvider';
 
 describe('LocaleProvider', () => {
+  it.each([
+    [zhTW, '關閉提示', '下一頁', '共 12 筆', '選擇日期'],
+    [jaJP, 'アラートを閉じる', '次のページ', '全 12 件', '日付を選択'],
+    [koKR, '알림 닫기', '다음 페이지', '총 12개', '날짜 선택'],
+  ] as const)('updates controls in place for $0.locale', (pack, close, next, total, date) => {
+    const renderControls = (locale: typeof enUS) => (
+      <LocaleProvider locale={locale}>
+        <Alert>
+          <Alert.Close />
+        </Alert>
+        <Pagination total={12} pageSize={5} showTotal />
+      </LocaleProvider>
+    );
+
+    const { rerender } = render(renderControls(enUS));
+    const control = screen.getByRole('button', { name: enUS.alert.close });
+    rerender(renderControls(pack));
+    expect(screen.getByRole('button', { name: close })).toBe(control);
+    expect(screen.getByRole('button', { name: next })).toBeInTheDocument();
+    expect(screen.getByText(total)).toBeInTheDocument();
+    expect(pack.datePicker.chooseDate).toBe(date);
+  });
+
   it('localizes range thumbs and carousel roles without replacing explicit labels', () => {
     render(
       <LocaleProvider locale={zhCN}>
