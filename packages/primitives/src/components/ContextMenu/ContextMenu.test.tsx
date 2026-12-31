@@ -33,6 +33,7 @@ describe('ContextMenu', () => {
         : original.call(this);
     });
     render(<Example />);
+    expect(screen.getByRole('group')).toHaveAttribute('aria-expanded', 'false');
     fireEvent.contextMenu(screen.getByText('File.txt'), { clientX: 990, clientY: 790 });
     expect(screen.getByRole('menu')).toHaveStyle({ left: '812px', top: '550px' });
     expect(screen.getByRole('menu')).toHaveAttribute('data-side', 'top');

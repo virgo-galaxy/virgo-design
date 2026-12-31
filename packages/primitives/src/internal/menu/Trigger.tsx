@@ -149,6 +149,6 @@ export const ContextTrigger = forwardRef<HTMLDivElement, ContextMenuTriggerProps
       },
     };
 
-    return render ? render(triggerProps) : <div {...triggerProps} />;
+    return render ? render(triggerProps) : <div role="group" {...triggerProps} />;
   },
 );

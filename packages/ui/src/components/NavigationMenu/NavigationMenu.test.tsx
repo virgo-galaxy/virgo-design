@@ -588,7 +588,7 @@ describe('NavigationMenu groups', () => {
     expect(groupRef.current).toBe(group);
     expect(group.tagName).toBe('DIV');
     expect(group.parentElement?.tagName).toBe('LI');
-    expect(group.parentElement).toHaveAttribute('role', 'presentation');
+    expect(group.parentElement).toBe(group.closest('li:not([role])'));
     expect(group.parentElement?.parentElement?.tagName).toBe('UL');
     expect(group).toHaveClass('custom-group');
     expect(group).toHaveStyle({ marginTop: '12px' });

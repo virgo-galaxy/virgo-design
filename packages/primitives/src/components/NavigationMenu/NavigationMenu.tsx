@@ -171,7 +171,7 @@ export const NavigationMenuGroup = forwardRef<HTMLDivElement, NavigationMenuGrou
   function NavigationMenuGroup(props, forwardedRef) {
     useNavigationMenuContext('NavigationMenu.Group');
     return (
-      <li role="presentation" data-slot="group-item">
+      <li data-slot="group-item">
         <div role="group" {...props} ref={forwardedRef} data-slot="group" />
       </li>
     );

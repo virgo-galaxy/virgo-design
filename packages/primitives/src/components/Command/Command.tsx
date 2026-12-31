@@ -357,6 +357,6 @@ export const CommandItem = forwardRef<HTMLDivElement, CommandItemProps>(function
 
 export const CommandSeparator = forwardRef<HTMLDivElement, CommandSeparatorProps>(
   function CommandSeparator(props, ref) {
-    return <div {...props} ref={ref} role="separator" aria-orientation="horizontal" />;
+    return <div {...props} ref={ref} aria-hidden="true" />;
   },
 );

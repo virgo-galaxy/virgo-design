@@ -20,7 +20,7 @@ function Example() {
             Disabled action
           </Command.Item>
         </Command.Group>
-        <Command.Separator />
+        <Command.Separator data-testid="divider" />
         <Command.Item value="settings">Settings</Command.Item>
       </Command.List>
     </Command.Root>
@@ -33,6 +33,7 @@ describe('Command primitive', () => {
     render(<Example />);
     const input = screen.getByRole('combobox', { name: 'Search commands' });
 
+    expect(screen.getByTestId('divider')).toHaveAttribute('aria-hidden', 'true');
     await user.type(input, 'create');
     expect(screen.getByRole('option', { name: 'New item' })).toBeVisible();
     expect(screen.queryByRole('option', { name: 'Open item' })).not.toBeInTheDocument();
