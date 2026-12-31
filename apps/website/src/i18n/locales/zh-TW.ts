@@ -10,6 +10,23 @@ export const messages = {
       language: '語言',
       navigation: '首頁導覽',
     },
+    skill: {
+      label: 'AI 技能',
+      title: 'Virgo Design Skill',
+      description: '讓程式設計助理依照專案實際安裝的 Virgo 套件，建立及審查 React 頁面。',
+      install: '從 GitHub 安裝',
+      instructions:
+        '在專案目錄執行以下指令，選擇你使用的助理。也可以手動複製整個 virgo-design 技能目錄，保留其中的參考資料和指令碼。',
+      copied: '已複製',
+      copyInstall: '複製安裝指令',
+      try: '試著請助理實作',
+      prompt:
+        '用 Virgo Design 建立有搜尋功能和編輯側欄的使用者清單。先核對專案已安裝的 API，沿用現有主題和多語系設定，再驗證鍵盤操作。',
+      copyPrompt: '複製範例提示詞',
+      details:
+        '選用的本機指令碼只讀取套件版本和文件，不執行應用程式碼。舊版套件缺少離線文件時，助理仍可核對 TypeScript 型別宣告。',
+      source: '技能原始碼',
+    },
     hero: {
       firstLine: '從元件，',
       secondLine: '到應用。',

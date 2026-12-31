@@ -71,6 +71,16 @@ component's import statement, parts and accessibility guidance. Check the instal
 TypeScript declarations for supported props. The [component examples](apps/website/src/examples/components)
 follow the current source tree.
 
+## Agent Skill
+
+Install the [Virgo Design Skill](https://design.virgogalaxy.com/skills/virgo-design) in your project to help compatible coding agents use the installed package APIs, compose accessible pages and review theme and locale behavior.
+
+```sh
+npx skills add virgo-galaxy/virgo-design --skill virgo-design
+```
+
+[Browse the complete Skill](skills/virgo-design/SKILL.md) or use the [documentation index](https://design.virgogalaxy.com/llms.txt) without installing it.
+
 ## Localization
 
 The website, Starter and Pro support English, Simplified Chinese, Traditional Chinese, Japanese

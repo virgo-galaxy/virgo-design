@@ -16,3 +16,5 @@ export function createProjectCommand(
 
 export const repositoryUrl = 'https://github.com/virgo-galaxy/virgo-design';
 export const proDemoUrl = 'https://pro.design.virgogalaxy.com';
+export const skillCommand = 'npx skills add virgo-galaxy/virgo-design --skill virgo-design';
+export const skillRepository = repositoryUrl + '/tree/main/skills/virgo-design';

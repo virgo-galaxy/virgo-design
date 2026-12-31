@@ -69,6 +69,16 @@ pnpm add @virgo-design/ui @virgo-design/tokens @virgo-design/themes
 組成部分與無障礙指引。可用屬性請以專案中已安裝版本的 TypeScript 型別宣告為準。
 [元件範例](apps/website/src/examples/components)與儲存庫目前的原始碼同步。
 
+## AI 助理技能
+
+在專案中安裝 [Virgo Design Skill](https://design.virgogalaxy.com/zh-TW/skills/virgo-design)，讓相容的程式設計助理核對已安裝的套件和 API、組合無障礙頁面，並檢查主題與多語系顯示。
+
+```sh
+npx skills add virgo-galaxy/virgo-design --skill virgo-design
+```
+
+可以直接[查看技能原始碼](skills/virgo-design/SKILL.md)，也可以免安裝使用[文件索引](https://design.virgogalaxy.com/llms.txt)。
+
 ## 多語言支援
 
 官網、Starter 和 Pro 支援英文、簡體中文、繁體中文、日文和韓文。

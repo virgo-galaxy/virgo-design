@@ -10,6 +10,23 @@ export const homeZhCN = {
     language: '语言',
     navigation: '首页导航',
   },
+  skill: {
+    label: 'AI 技能',
+    title: 'Virgo Design Skill',
+    description: '让编程智能体根据项目实际安装的 Virgo 包，搭建和审查 React 页面。',
+    install: '从 GitHub 安装',
+    instructions:
+      '在项目目录运行以下命令，选择你使用的智能体。也可以手动复制整个 virgo-design 技能目录，保留其中的参考资料和脚本。',
+    copied: '已复制',
+    copyInstall: '复制安装命令',
+    try: '在智能体里试一试',
+    prompt:
+      '用 Virgo Design 做一个带搜索和编辑抽屉的用户列表。先核对项目已安装的 API，沿用现有主题和多语言方案，再验证键盘操作。',
+    copyPrompt: '复制示例提示词',
+    details:
+      '可选的本地脚本只读取包版本和文档，不执行应用代码。旧版包没有离线文档时，智能体仍可核对 TypeScript 类型声明。',
+    source: '技能源码',
+  },
   hero: {
     firstLine: '从组件，',
     secondLine: '到应用。',

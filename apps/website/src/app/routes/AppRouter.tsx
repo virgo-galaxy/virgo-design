@@ -11,6 +11,10 @@ const HomePage = lazy(() =>
   import('@/pages/home/HomePage').then((module) => ({ default: module.HomePage })),
 );
 
+const SkillPage = lazy(() =>
+  import('@/pages/skill/SkillPage').then((module) => ({ default: module.SkillPage })),
+);
+
 const ThemesPage = lazy(() =>
   import('@/pages/themes/ThemesPage').then((module) => ({ default: module.ThemesPage })),
 );
@@ -122,6 +126,7 @@ export function AppRouter() {
     <Suspense fallback={<RouteSkeleton />}>
       <Routes>
         <Route path={ROUTE_PATHS.root} element={<HomePage />} />
+        <Route path={ROUTE_PATHS.skill} element={<SkillPage />} />
         <Route path={ROUTE_PATHS.themes} element={<ThemesPage />} />
         <Route path={ROUTE_PATHS.charts} element={<ChartsPage />} />
         <Route path={ROUTE_PATHS.colors} element={<ColorsPage />} />

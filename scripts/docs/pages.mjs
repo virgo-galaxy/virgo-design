@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 
+import { skillCommand, skillRepository } from '../../apps/website/src/pages/home/model.ts';
 import { routeUrl } from '../../apps/website/src/shared/routes/documentation.ts';
+import { ROUTE_PATHS } from '../../apps/website/src/shared/routes/route-config.ts';
 import { code, inline, message, referencePage } from './reference.mjs';
 import { origin } from './sources.mjs';
 
@@ -158,6 +160,18 @@ export function pages(data, packages, locale) {
     }
     guides.push(add('/' + slug, copy.title, copy.description, sections));
   }
+  const skill = t.home.skill;
+  guides.push(
+    add(ROUTE_PATHS.skill, skill.title, skill.description, [
+      '## ' + skill.install,
+      skill.instructions,
+      code('sh', skillCommand),
+      '## ' + skill.try,
+      '> ' + skill.prompt,
+      skill.details,
+      `[${skill.source}](${skillRepository}) · [SKILL.md](${origin}${ROUTE_PATHS.skill}/SKILL.md) · [llms.txt](${origin}/llms.txt)`,
+    ]),
+  );
   const templates = t.home.templates;
   const example = packages.ui.guide.match(/```tsx\n[\s\S]*?```/)?.[0];
   assert(example, 'Missing UI setup example');

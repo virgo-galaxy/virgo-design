@@ -10,6 +10,7 @@ export const ROUTE_PATHS = {
   tokenColors: '/tokens/semantic/colors',
   tokenTypography: '/tokens/semantic/typography',
   charts: '/charts',
+  skill: '/skills/virgo-design',
   themes: '/themes',
   icons: '/icons',
   components: '/components',
@@ -31,6 +32,7 @@ export const DEVELOPMENT_NAVIGATION_ITEMS = [
   { path: ROUTE_PATHS.primitives, label: 'app.navigation.primitives' },
   { path: ROUTE_PATHS.components, label: 'app.navigation.components' },
   { path: ROUTE_PATHS.charts, label: 'app.navigation.charts' },
+  { path: ROUTE_PATHS.skill, label: 'home.skill.label' },
 ] as const;
 
 export function getPrimaryNavigationItems(pathname: string) {

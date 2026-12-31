@@ -6,6 +6,24 @@ export const homeEnUS = {
     language: 'Language',
     navigation: 'Home navigation',
   },
+  skill: {
+    label: 'AI Skill',
+    title: 'Virgo Design Skill',
+    description:
+      'Help your coding agent build and review React pages with the Virgo packages installed in your project.',
+    install: 'Install from GitHub',
+    instructions:
+      'Run this in your project and choose your agent. For a manual installation, copy the entire virgo-design skill directory, including references and scripts.',
+    copied: 'Copied',
+    copyInstall: 'Copy install command',
+    try: 'Try it in your agent',
+    prompt:
+      'Use Virgo Design to build a user list with search and an edit drawer. Check the installed APIs, reuse the existing theme and translations, and verify keyboard navigation.',
+    copyPrompt: 'Copy example prompt',
+    details:
+      'The optional local helper reads package versions and documentation without running application code. Older packages can still be checked against their TypeScript declarations.',
+    source: 'Skill source',
+  },
   hero: {
     firstLine: 'From components,',
     secondLine: 'to applications.',

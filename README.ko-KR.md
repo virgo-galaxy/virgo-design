@@ -70,6 +70,16 @@ pnpm add @virgo-design/ui @virgo-design/tokens @virgo-design/themes
 사용 가능한 속성은 프로젝트에 설치한 패키지의 TypeScript 타입 선언을 기준으로 확인하세요.
 [컴포넌트 예제](apps/website/src/examples/components)는 저장소의 현재 소스 코드를 기준으로 합니다.
 
+## 에이전트 스킬
+
+프로젝트에 [Virgo Design Skill](https://design.virgogalaxy.com/ko-KR/skills/virgo-design)을 설치하면 호환되는 코딩 에이전트가 설치된 패키지의 API를 확인하고 접근성을 고려한 페이지를 구성하며 테마와 다국어 동작을 검토할 수 있습니다.
+
+```sh
+npx skills add virgo-galaxy/virgo-design --skill virgo-design
+```
+
+[스킬 소스](skills/virgo-design/SKILL.md)를 확인하거나 설치 없이 [문서 색인](https://design.virgogalaxy.com/llms.txt)을 사용할 수 있습니다.
+
 ## 다국어 지원
 
 공식 사이트와 Starter, Pro는 영어, 중국어 간체, 중국어 번체, 일본어, 한국어를 지원합니다.

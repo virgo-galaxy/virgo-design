@@ -68,6 +68,16 @@ pnpm add @virgo-design/ui @virgo-design/tokens @virgo-design/themes
 组成部分和无障碍说明。可用属性以项目中已安装版本的 TypeScript 类型声明为准。
 [组件示例](apps/website/src/examples/components)与仓库当前源码同步。
 
+## 智能体技能
+
+在项目中安装 [Virgo Design Skill](https://design.virgogalaxy.com/zh-CN/skills/virgo-design)，让支持该规范的编程智能体核对实际安装的包和 API，组合无障碍页面，并检查主题和多语言表现。
+
+```sh
+npx skills add virgo-galaxy/virgo-design --skill virgo-design
+```
+
+可以直接[查看技能源码](skills/virgo-design/SKILL.md)，也可以免安装使用[文档索引](https://design.virgogalaxy.com/llms.txt)。
+
 ## 多语言
 
 官网、Starter 和 Pro 支持英语、简体中文、繁体中文、日语和韩语。

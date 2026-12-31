@@ -103,23 +103,28 @@ describe('SiteHeader', () => {
     expect(within(navigation).queryByRole('link', { name: 'Resources' })).not.toBeInTheDocument();
   });
 
-  it.each(['/components', '/components/button', '/primitives', '/primitives/dialog', '/charts'])(
-    'keeps the existing single-row navigation limited to development pages on %s',
-    (path) => {
-      renderHeader(path);
-      const navigation = screen.getByRole('navigation', { name: 'Primary navigation' });
-      expect(
-        within(navigation)
-          .getAllByRole('link')
-          .map((link) => [link.textContent, link.getAttribute('href')]),
-      ).toEqual([
-        ['Primitives', '/primitives'],
-        ['Components', '/components'],
-        ['Charts', '/charts'],
-      ]);
-      expect(screen.getAllByRole('navigation')).toHaveLength(1);
-    },
-  );
+  it.each([
+    '/components',
+    '/components/button',
+    '/primitives',
+    '/primitives/dialog',
+    '/charts',
+    '/skills/virgo-design',
+  ])('keeps the existing single-row navigation limited to development pages on %s', (path) => {
+    renderHeader(path);
+    const navigation = screen.getByRole('navigation', { name: 'Primary navigation' });
+    expect(
+      within(navigation)
+        .getAllByRole('link')
+        .map((link) => [link.textContent, link.getAttribute('href')]),
+    ).toEqual([
+      ['Primitives', '/primitives'],
+      ['Components', '/components'],
+      ['Charts', '/charts'],
+      ['AI Skill', '/skills/virgo-design'],
+    ]);
+    expect(screen.getAllByRole('navigation')).toHaveLength(1);
+  });
 
   it('keeps Colors active independently of Tokens', () => {
     renderHeader('/colors');

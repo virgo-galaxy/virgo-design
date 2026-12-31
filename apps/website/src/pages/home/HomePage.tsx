@@ -120,6 +120,7 @@ export function HomePage() {
               GitHub
             </a>
             <Link to={ROUTE_PATHS.components}>{t('home.footer.documentation')}</Link>
+            <Link to={ROUTE_PATHS.skill}>{t('home.skill.label')}</Link>
             <a href={`${repositoryUrl}/blob/main/LICENSE`} target="_blank" rel="noreferrer">
               MIT License
             </a>

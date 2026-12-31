@@ -10,6 +10,24 @@ export const messages = {
       language: '言語',
       navigation: 'ホームページナビゲーション',
     },
+    skill: {
+      label: 'AI スキル',
+      title: 'Virgo Design Skill',
+      description:
+        'プロジェクトにインストール済みの Virgo パッケージに合わせて、コーディングエージェントが React ページを実装・レビューできるようにします。',
+      install: 'GitHub からインストール',
+      instructions:
+        'プロジェクトのディレクトリで次のコマンドを実行し、エージェントを選択します。手動の場合は、資料とスクリプトを含む virgo-design スキルのディレクトリ全体をコピーしてください。',
+      copied: 'コピーしました',
+      copyInstall: 'インストールコマンドをコピー',
+      try: 'エージェントで試す',
+      prompt:
+        'Virgo Design で検索と編集用ドロワーを備えたユーザー一覧を作成してください。インストール済みの API を確認し、既存のテーマと翻訳を使って、キーボード操作を検証してください。',
+      copyPrompt: 'プロンプト例をコピー',
+      details:
+        '任意のローカルスクリプトはパッケージのバージョンとドキュメントだけを読み取り、アプリのコードは実行しません。オフライン資料のない旧版では TypeScript の型宣言を確認できます。',
+      source: 'スキルのソース',
+    },
     hero: {
       firstLine: 'コンポーネントから',
       secondLine: 'アプリまで。',

@@ -71,6 +71,16 @@ pnpm add @virgo-design/ui @virgo-design/tokens @virgo-design/themes
 利用できる props は、インストール済みのパッケージの TypeScript 型定義で確認してください。
 [コンポーネントの使用例](apps/website/src/examples/components)は、リポジトリの現在のソースコードに対応しています。
 
+## エージェントスキル
+
+プロジェクトに [Virgo Design Skill](https://design.virgogalaxy.com/ja-JP/skills/virgo-design) を導入すると、対応するコーディングエージェントがインストール済みの API を確認し、アクセシブルなページを構築して、テーマや言語の切り替えを検証できます。
+
+```sh
+npx skills add virgo-galaxy/virgo-design --skill virgo-design
+```
+
+[スキルのソース](skills/virgo-design/SKILL.md)を参照できます。インストールせずに[ドキュメント索引](https://design.virgogalaxy.com/llms.txt)を利用することもできます。
+
 ## 多言語対応
 
 公式サイト、Starter、Pro は英語、簡体字中国語、繁体字中国語、日本語、韓国語に対応しています。

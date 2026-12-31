@@ -10,6 +10,24 @@ export const messages = {
       language: '언어',
       navigation: '홈페이지 메뉴',
     },
+    skill: {
+      label: 'AI 스킬',
+      title: 'Virgo Design Skill',
+      description:
+        '코딩 에이전트가 프로젝트에 설치된 Virgo 패키지에 맞춰 React 페이지를 구현하고 검토하도록 도와줍니다.',
+      install: 'GitHub에서 설치',
+      instructions:
+        '프로젝트 디렉터리에서 다음 명령을 실행하고 에이전트를 선택하세요. 직접 설치하려면 참고 자료와 스크립트가 포함된 virgo-design 스킬 디렉터리 전체를 복사하세요.',
+      copied: '복사됨',
+      copyInstall: '설치 명령 복사',
+      try: '에이전트에서 사용해 보기',
+      prompt:
+        'Virgo Design으로 검색 기능과 편집용 드로어가 있는 사용자 목록을 만들어 주세요. 설치된 API를 확인하고 기존 테마와 번역을 활용한 다음 키보드 조작을 검증해 주세요.',
+      copyPrompt: '예시 프롬프트 복사',
+      details:
+        '선택적으로 사용하는 로컬 스크립트는 앱 코드를 실행하지 않고 패키지 버전과 문서만 읽습니다. 오프라인 문서가 없는 이전 버전은 TypeScript 타입 선언으로 확인할 수 있습니다.',
+      source: '스킬 소스',
+    },
     hero: {
       firstLine: '컴포넌트부터',
       secondLine: '앱까지.',

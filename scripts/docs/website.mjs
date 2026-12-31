@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { Marked } from 'marked';
 
@@ -9,7 +9,7 @@ import {
   structuredData,
 } from '../../apps/website/src/shared/routes/documentation.ts';
 import { collectSources, pages } from './pages.mjs';
-import { origin, publicPackages, website, withSources } from './sources.mjs';
+import { origin, publicPackages, root, website, withSources } from './sources.mjs';
 
 const dist = path.join(website, 'dist');
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
@@ -19,6 +19,12 @@ assert(
 );
 const packages = await publicPackages();
 const info = Object.values(packages).map(({ name, version }) => ({ name, version }));
+
+// Mirror the same installable files as GitHub, including relative reference links.
+const skillDir = 'skills/virgo-design';
+for (const file of ['SKILL.md', 'agents/openai.yaml', 'references', 'scripts']) {
+  await cp(path.join(root, skillDir, file), path.join(dist, skillDir, file), { recursive: true });
+}
 
 async function emit(route, data) {
   const file = path.resolve(dist, '.' + route);
