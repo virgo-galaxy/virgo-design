@@ -1,5 +1,14 @@
 # @virgo-design/tokens
 
+## 0.1.3
+
+### Patch Changes
+
+- be710d1: Include a versioned documentation index and offline guide in the npm archive. UI and Primitives also include a Markdown reference for each documented component with TypeScript signatures, property defaults and examples.
+- Updated dependencies [be710d1]
+  - @virgo-design/colors@0.1.3
+  - @virgo-design/fonts@0.1.2
+
 ## 0.1.2
 
 ### Patch Changes
