@@ -5,6 +5,7 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
 } from 'react';
 
@@ -346,8 +347,9 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
     };
   }, []);
 
-  useEffect(() => {
-    if (!context.open) {
+  useLayoutEffect(() => {
+    // Browsers ignore focus while the floating list is hidden for measurement.
+    if (!context.open || !floating.positioned) {
       return;
     }
 
@@ -369,8 +371,8 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
           ? options.at(-1)
           : (selectedOption ?? options[0]);
 
-    target?.focus();
-  }, [context.open, context.openFocusIntentRef, contentRef]);
+    (target ?? content).focus();
+  }, [context.open, context.openFocusIntentRef, contentRef, floating.positioned]);
 
   if (!context.open) {
     return null;
@@ -389,6 +391,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
         data-side={floating.side}
         style={{ ...style, ...floating.style }}
         role="listbox"
+        tabIndex={-1}
         aria-multiselectable={context.multiple || undefined}
         aria-labelledby={context.triggerId}
         data-state="open"

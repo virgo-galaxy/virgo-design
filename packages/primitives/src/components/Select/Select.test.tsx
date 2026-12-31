@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 
+import { Dialog } from '../Dialog';
 import { Select } from './index';
 
 function PrimitiveSelectExample({ onValueChange }: { onValueChange?: (value: string) => void }) {
@@ -21,6 +22,61 @@ function PrimitiveSelectExample({ onValueChange }: { onValueChange?: (value: str
 }
 
 describe('Select primitive', () => {
+  it('focuses the selection only after positioning and dismisses one layer at a time', async () => {
+    const user = userEvent.setup();
+    const visibility: string[] = [];
+    render(
+      <Dialog defaultOpen>
+        <Dialog.Portal>
+          <Dialog.Content>
+            <Dialog.Title>Settings</Dialog.Title>
+            <Select defaultValue="ja">
+              <Select.Trigger>Language</Select.Trigger>
+              <Select.Content
+                onFocus={(event) => visibility.push(event.currentTarget.style.visibility)}
+              >
+                <Select.Option value="en">English</Select.Option>
+                <Select.Option value="ja">Japanese</Select.Option>
+              </Select.Content>
+            </Select>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Language' });
+    trigger.focus();
+    await user.keyboard('{Enter}');
+    expect(visibility).toEqual(['visible']);
+    expect(screen.getByRole('option', { name: 'Japanese' })).toHaveFocus();
+    await user.keyboard('{ArrowUp}');
+    expect(screen.getByRole('option', { name: 'English' })).toHaveFocus();
+    await user.keyboard('{Escape}');
+    expect(trigger).toHaveFocus();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('keeps Escape available if no enabled option can take focus', async () => {
+    const user = userEvent.setup();
+    render(
+      <Select>
+        <Select.Trigger>Language</Select.Trigger>
+        <Select.Content>
+          <Select.Option value="en" disabled>
+            English
+          </Select.Option>
+        </Select.Content>
+      </Select>,
+    );
+    const trigger = screen.getByRole('button');
+    await user.click(trigger);
+    expect(screen.getByRole('listbox')).toHaveFocus();
+    await user.keyboard('{Escape}');
+    expect(trigger).toHaveFocus();
+    expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+  });
+
   it('toggles multiple options with the keyboard, keeps the list open and submits repeated form values', async () => {
     const user = userEvent.setup();
     const change = vi.fn();
