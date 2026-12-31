@@ -8,7 +8,9 @@ export const stepsExamplesZhCN = {
     stage1: '创建',
     stage2: '探索',
     stage3: '导出',
-    description: '继续下一步骤',
+    task1: '选择基础色',
+    task2: '对比色阶',
+    task3: '复制色板',
     label: '颜色工作流',
   },
 } as const satisfies LocaleOf<typeof stepsExamplesEnUS>;

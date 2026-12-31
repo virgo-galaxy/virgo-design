@@ -1,3 +1,4 @@
+import { CheckIcon } from '@virgo-design/icons';
 import { Steps } from '@virgo-design/ui';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -14,9 +15,9 @@ export default function App() {
           status={index === current ? 'current' : index < current ? 'complete' : 'upcoming'}
         >
           <Steps.Trigger onClick={() => setCurrent(index)}>
-            <Steps.Indicator>{String(stage).padStart(2, '0')}</Steps.Indicator>
+            <Steps.Indicator>{index < current ? <CheckIcon size={16} /> : stage}</Steps.Indicator>
             <Steps.Title>{t(`examples.steps.copy.stage${stage}`)}</Steps.Title>
-            <Steps.Description>{t('examples.steps.copy.description')}</Steps.Description>
+            <Steps.Description>{t(`examples.steps.copy.task${stage}`)}</Steps.Description>
           </Steps.Trigger>
         </Steps.Item>
       ))}

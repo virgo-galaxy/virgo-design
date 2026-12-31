@@ -6,7 +6,9 @@ export const stepsExamplesEnUS = {
     stage1: 'Create',
     stage2: 'Explore',
     stage3: 'Export',
-    description: 'Continue to the next stage',
+    task1: 'Pick a base color',
+    task2: 'Compare shades',
+    task3: 'Copy the palette',
     label: 'Color workflow',
   },
 } as const;
