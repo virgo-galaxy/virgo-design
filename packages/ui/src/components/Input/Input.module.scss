@@ -181,6 +181,10 @@
   }
 }
 
+.root:is([data-disabled='true'], :has(input:disabled)) .adornment:not(:has(svg)) {
+  color: var(--vd-text-secondary);
+}
+
 .adornment {
   width: auto;
   min-width: var(--input-icon-size);
