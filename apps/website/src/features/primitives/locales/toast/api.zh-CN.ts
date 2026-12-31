@@ -2,6 +2,10 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const toastApiZhCN = {
   api: {
+    'toast-props.properties.timer-key.description':
+      '更改此键可重新开始自动关闭倒计时，保留当前消息节点。',
+    'toast-root-props.properties.timer-key.description':
+      '更改此键可重新开始自动关闭倒计时，保留当前消息节点。',
     'toast-provider-props.properties.children.description': '共享此提供器的通知和显示区域。',
     'toast-props.properties.open.description': '受控的显示状态。',
     'toast-props.properties.default-open.description': '未传 open 时的初始显示状态。',

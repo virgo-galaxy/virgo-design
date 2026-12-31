@@ -2,6 +2,8 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const popoverApiZhCN = {
   api: {
+    'popover-content-props.properties.align-offset.description':
+      '浮层限制在视口内之前的交叉轴偏移量，单位为像素。正值向右或向下移动。',
     'popover-props.properties.open.description': '受控的显示状态。',
     'popover-props.properties.default-open.description': '未传 open 时的初始显示状态。',
     'popover-props.properties.on-open-change.description': '组件请求打开或关闭时调用。',

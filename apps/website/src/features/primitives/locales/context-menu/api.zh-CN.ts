@@ -2,6 +2,8 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const contextMenuApiZhCN = {
   api: {
+    'context-menu-content-props.properties.align-offset.description':
+      '浮层限制在视口内之前的交叉轴偏移量，单位为像素。正值向右或向下移动。',
     'context-menu-content-props.properties.placement.description':
       '首选弹层位置；会自动翻转和偏移以保持在视口内。',
     'context-menu-content-props.properties.offset.description':

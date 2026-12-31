@@ -1,6 +1,8 @@
 import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 export const datePickerApiZhCN = {
   api: {
+    'date-picker-content-props.properties.align-offset.description':
+      '浮层限制在视口内之前的交叉轴偏移量，单位为像素。正值向右或向下移动。',
     'date-range.description': '包含起止日期的区间；端点为空表示单边日期条件或正在选择的区间。',
     'date-picker-range-input-props.properties.type.description':
       '文本输入支持应用管理的日期格式；原生日期输入遵循浏览器语言。',

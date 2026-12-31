@@ -2,6 +2,8 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const menubarApiZhCN = {
   api: {
+    'menubar-content-props.properties.align-offset.description':
+      '浮层限制在视口内之前的交叉轴偏移量，单位为像素。正值向右或向下移动。',
     'menubar-menu-props.properties.value.description': '在菜单栏中标识该顶层菜单。',
     'menubar-props.properties.default-value.description': '初始展开的顶层菜单，null 表示全部关闭。',
     'menubar-props.properties.on-value-change.description':
