@@ -34,7 +34,7 @@ export default function App() {
         <section key={example.storage} className={styles.case!}>
           <div className={styles.label!}>
             <strong>{translateExampleText(t, 'dock', example.label)}</strong>
-            <span>{example.note}</span>
+            <span>{translateExampleText(t, 'dock', example.note)}</span>
           </div>
 
           <Dock.Boundary className={styles.boundary!}>

@@ -46,8 +46,8 @@ export const selectExamplesZhCN = {
   },
   details: {
     valueItem: '{{v0}} 条目',
-    itemA: 'Item A',
-    itemB: 'Item B',
-    itemC: 'Item C',
+    itemA: '设计系统',
+    itemB: '应用平台',
+    itemC: '工作空间',
   },
 } satisfies LocaleOf<typeof selectExamplesEnUS>;

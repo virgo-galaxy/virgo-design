@@ -35,6 +35,8 @@ export const contextMenuExamplesEnUS = {
       'A named radio group supplies mutually exclusive preferences.',
   },
   details: {
+    on: 'on',
+    off: 'off',
     new: 'New',
     rename: 'Rename',
     exportPdf: 'Export PDF',

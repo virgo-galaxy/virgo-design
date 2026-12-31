@@ -45,7 +45,7 @@ export default function App() {
       </Dropdown>
       <span>
         {t('examples.dropdown.copy.menu')}
-        {open ? 'open' : 'closed'}
+        {open ? t('examples.dropdown.details.open') : t('examples.dropdown.details.closed')}
       </span>
       <Button variant="text" onClick={() => setAction('nextControlReached')}>
         {t('examples.dropdown.copy.nextControl')}

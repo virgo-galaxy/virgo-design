@@ -29,7 +29,7 @@ export default function App() {
       </ContextMenu>
       <span role="status">
         {t('examples.contextMenu.copy.snapToGrid')}
-        {snap ? 'on' : 'off'}
+        {snap ? t('examples.contextMenu.details.on') : t('examples.contextMenu.details.off')}
       </span>
     </div>
   );

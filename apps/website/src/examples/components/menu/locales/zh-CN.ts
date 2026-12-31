@@ -31,6 +31,8 @@ export const menuExamplesZhCN = {
     rowsInheritTheRootSizeAndActiveTheme: '行继承根节点尺寸与当前主题。',
   },
   details: {
+    on: '开启',
+    off: '关闭',
     new: '新建',
     rename: '重命名',
     exportPdf: '导出 PDF',

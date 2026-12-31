@@ -45,6 +45,8 @@ export const dropdownExamplesZhCN = {
     clickToExplore: '点击探索',
   },
   details: {
+    open: '已展开',
+    closed: '已收起',
     profileSelected: '已选择示例详情',
     settingsSelected: '已选择设置',
     deleteSelected: '已选择删除',

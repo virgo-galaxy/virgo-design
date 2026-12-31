@@ -35,6 +35,8 @@ export const contextMenuExamplesZhCN = {
     aNamedRadioGroupSuppliesMutuallyExclusivePreferences: '命名单选组提供互斥偏好。',
   },
   details: {
+    on: '开启',
+    off: '关闭',
     new: '新建',
     rename: '重命名',
     exportPdf: '导出 PDF',

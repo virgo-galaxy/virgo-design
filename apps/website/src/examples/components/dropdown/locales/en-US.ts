@@ -50,6 +50,8 @@ export const dropdownExamplesEnUS = {
     clickToExplore: 'Click to explore',
   },
   details: {
+    open: 'open',
+    closed: 'closed',
     profileSelected: 'Details selected',
     settingsSelected: 'Settings selected',
     deleteSelected: 'Delete selected',

@@ -21,7 +21,7 @@ export default function App() {
       </Menu>
       <span role="status">
         {t('examples.menu.copy.grid')}
-        {grid ? 'on' : 'off'}
+        {grid ? t('examples.menu.details.on') : t('examples.menu.details.off')}
       </span>
     </div>
   );

@@ -31,6 +31,8 @@ export const menuExamplesEnUS = {
     rowsInheritTheRootSizeAndActiveTheme: 'Rows inherit the root size and active theme.',
   },
   details: {
+    on: 'on',
+    off: 'off',
     new: 'New',
     rename: 'Rename',
     exportPdf: 'Export PDF',
