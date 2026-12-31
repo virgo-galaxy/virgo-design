@@ -284,6 +284,32 @@ async function normalizeTemplateLineEndings(directory) {
   }
 }
 
+// The six development apps share platform-independent code. Ship the actual
+// implementation at each existing local path so generated projects remain editable.
+async function materializeProSources(application, directory) {
+  const shared = path.join(root, 'apps/pro/shared/src');
+  for (const file of await readdir(shared, { recursive: true, withFileTypes: true })) {
+    if (!file.isFile()) continue;
+    const source = path.join(file.parentPath, file.name);
+    const relative = path.relative(shared, source);
+    const entry = path.join(application, 'src', relative);
+    const specifier = path
+      .relative(path.dirname(entry), source)
+      .split(path.sep)
+      .join('/')
+      .replace(/\.ts$/, '');
+    const environment =
+      (await readText(source)).match(/^\/\/ @vitest-environment \w+\n/)?.[0] ?? '';
+    const statement = file.name.endsWith('.test.ts') ? 'import' : 'export * from';
+    assert.equal(
+      (await readText(entry)).trim(),
+      `${environment}${statement} '${specifier}';`,
+      `Unexpected Pro entry at ${entry}. Refusing to overwrite local changes.`,
+    );
+    await cp(source, path.join(directory, 'src', relative));
+  }
+}
+
 async function exportMinimal(output, variant, repository, base, libraryVersions) {
   const template = { ...variant, id: `minimal-${variant.id}`, tier: 'minimal' };
   const vite = variant.framework === 'vite';
@@ -542,6 +568,7 @@ export async function exportTemplates() {
         recursive: true,
       });
     }
+    await materializeProSources(application, directory);
     if (template.framework === 'next') await adaptNextPackageAssets(path.join(directory, 'src'));
     const manifest = await readJson(path.join(application, 'package.json'));
     delete manifest.repository;

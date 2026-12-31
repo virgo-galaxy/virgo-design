@@ -18,7 +18,16 @@ function sources(dir: string, includeTests = false): string[] {
   );
 }
 function imports(file: string) {
-  const ast = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
+  // Validate shared implementations at the same paths used in standalone Pro.
+  const entry = readFileSync(file, 'utf8');
+  const shared = /^export \* from '((?:\.\.\/)+shared\/src\/[^']+)';\s*$/.exec(entry);
+  let source = entry;
+  if (shared) {
+    const target = resolve(dirname(file), shared[1]! + '.ts');
+    expect(target).toBe(resolve(root, '../../shared/src', relative(root, file)));
+    source = readFileSync(target, 'utf8');
+  }
+  const ast = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
   const paths: string[] = [];
   function visit(node: ts.Node) {
     if (
