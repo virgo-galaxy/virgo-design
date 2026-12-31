@@ -1,3 +1,5 @@
+import { hexDigits } from '../hex.js';
+
 export interface HslColor {
   h: number;
   s: number;
@@ -35,16 +37,8 @@ export function normalizeHue(value: number): number {
 }
 
 export function normalizeHex(value: string): string {
-  let hex = value.trim().replace(/^#/, '');
-
-  if (hex.length === 3) {
-    hex = hex
-      .split('')
-      .map((character) => `${character}${character}`)
-      .join('');
-  }
-
-  if (!/^[0-9a-fA-F]{6}$/.test(hex)) {
+  const hex = hexDigits(value);
+  if (!hex) {
     throw new Error(`Invalid HEX color: ${value}`);
   }
 

@@ -1,3 +1,5 @@
+import { hexDigits } from './hex.js';
+
 export interface OklchColor {
   l: number;
   c: number;
@@ -27,10 +29,11 @@ function linearToSrgb(value: number) {
 }
 
 function parseHex(hex: string): RgbColor {
-  const normalized = hex.trim().replace(/^#/, '');
-
-  if (!/^[0-9a-fA-F]{6}$/.test(normalized)) {
-    throw new Error(`Expected a six-digit HEX color, received "${hex}".`);
+  const normalized = hexDigits(hex);
+  if (!normalized) {
+    throw new Error(
+      `Expected a six-digit HEX color or its three-digit shorthand, received "${hex}".`,
+    );
   }
 
   return {

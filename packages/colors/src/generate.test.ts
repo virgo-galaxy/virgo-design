@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
 import { generateColorScale } from './generate.js';
+import { generateColorScaleByModel } from './palette/generate-model-scale.js';
+
+it.each(['oklch', 'hsl', 'hsv'] as const)('accepts the same short HEX input for %s', (model) => {
+  const scale = generateColorScaleByModel(' #AbC ', model);
+  expect(scale).toEqual(generateColorScaleByModel('#AABBCC', model));
+  expect(scale[6]).toBe(model === 'oklch' ? '#aabbcc' : '#AABBCC');
+  expect(() => generateColorScaleByModel('#12G', model)).toThrow();
+});
 
 describe('generateColorScale', () => {
   it('generates ten color steps', () => {
