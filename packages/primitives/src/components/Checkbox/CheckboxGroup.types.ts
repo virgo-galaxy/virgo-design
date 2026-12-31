@@ -19,5 +19,6 @@ export interface CheckboxGroupProps extends Omit<
   /** Disables every checkbox in the group. */
   disabled?: boolean;
 
+  /** Checkboxes sharing the group's selected values. */
   children?: ReactNode;
 }

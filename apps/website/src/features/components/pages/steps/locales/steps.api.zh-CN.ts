@@ -1,6 +1,7 @@
 import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 export const stepsApiZhCN = {
   api: {
+    'steps-trigger-props.description': '默认使用文字按钮。纯图标触发器必须提供无障碍名称。',
     'steps-trigger-props.properties.aria-label.description':
       '当前元素的可访问名称。\n操作没有可见文字时必须提供可访问名称。',
     'steps-trigger-props.properties.size.description': '按钮的视觉尺寸。',

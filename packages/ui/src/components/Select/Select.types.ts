@@ -12,9 +12,13 @@ import type { TagIntent } from '../Tag/Tag.types';
 export type SelectSize = 'mini' | 'small' | 'medium' | 'large';
 
 export interface SelectProps extends Omit<PrimitiveSelectProps, 'children' | 'className'> {
+  /** Trigger and options belonging to this selection. */
   children: ReactNode;
+  /** Controlled value matching an option. */
   size?: SelectSize | undefined;
+  /** Marks the selection as invalid. */
   invalid?: boolean | undefined;
+  /** Class applied to the root container. */
   className?: string | undefined;
 }
 
@@ -22,14 +26,20 @@ export interface SelectMultipleProps extends Omit<
   PrimitiveSelectMultipleProps,
   'children' | 'className'
 > {
+  /** Trigger and options belonging to this selection. */
   children: ReactNode;
+  /** Control density for the built-in presentation. */
   size?: SelectSize | undefined;
+  /** Marks the selection as invalid. */
   invalid?: boolean | undefined;
+  /** Class applied to the root container. */
   className?: string | undefined;
 }
 
 export interface SelectTriggerProps extends Omit<PrimitiveSelectTriggerProps, 'children'> {
+  /** Custom content in place of the selected label. */
   children?: ReactNode;
+  /** Content displayed when no option is selected. */
   placeholder?: ReactNode;
   /** Render the selected value without changing option labels or keyboard behavior. */
   renderValue?: (value: string | undefined, label: ReactNode) => ReactNode;
@@ -39,10 +49,12 @@ export interface SelectTriggerProps extends Omit<PrimitiveSelectTriggerProps, 'c
 }
 
 export interface SelectContentProps extends Omit<PrimitiveSelectContentProps, 'children'> {
+  /** Option list displayed in the popup. */
   children: ReactNode;
 }
 
 export interface SelectOptionProps extends Omit<PrimitiveSelectOptionProps, 'children'> {
+  /** Label shown for this option. */
   children: ReactNode;
   /** Semantic color for the selected value and removable selected tag; dropdown rows stay neutral. */
   intent?: TagIntent | undefined;

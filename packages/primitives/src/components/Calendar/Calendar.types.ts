@@ -1,12 +1,19 @@
 import type { HTMLAttributes, ReactNode } from 'react';
 export type CalendarMode = 'month' | 'year';
 export interface CalendarHeaderRenderProps {
+  /** Displayed month in YYYY-MM format. */
   month: string;
+  /** Whether the panel shows days or a year of months. */
   mode: CalendarMode;
+  /** Prevents interaction when true. */
   disabled: boolean;
+  /** Earliest month available to the header. */
   minMonth: string;
+  /** Latest month available to the header. */
   maxMonth: string;
+  /** Requests navigation to a YYYY-MM month without selecting a date. */
   onMonthChange: (month: string) => void;
+  /** Requests a switch between the day and month grids. */
   onModeChange: (mode: CalendarMode) => void;
 }
 export interface CalendarProps extends Omit<

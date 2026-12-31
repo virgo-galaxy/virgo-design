@@ -9,6 +9,7 @@ interface AccordionCommonProps extends Omit<
 }
 
 export interface AccordionSingleProps extends AccordionCommonProps {
+  /** Use single for one open item or multiple for an array of open values. */
   type: 'single';
   /** Controlled open item value. Use an empty string when every item is closed. */
   value?: string;
@@ -19,6 +20,7 @@ export interface AccordionSingleProps extends AccordionCommonProps {
 }
 
 export interface AccordionMultipleProps extends AccordionCommonProps {
+  /** Use single for one open item or multiple for an array of open values. */
   type: 'multiple';
   /** Controlled open item values. */
   value?: readonly string[];

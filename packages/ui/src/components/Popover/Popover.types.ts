@@ -18,6 +18,7 @@ export interface PopoverTriggerProps extends PrimitiveTriggerProps {
 }
 
 export interface PopoverContentProps extends PrimitiveContentProps {
+  /** Shows a decorative arrow pointing to the trigger. */
   arrow?: boolean;
 }
 

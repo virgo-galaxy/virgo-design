@@ -13,6 +13,7 @@ export type TooltipProps = PrimitiveProps;
 export type TooltipSize = 'small' | 'medium';
 export type TooltipTone = 'default' | 'brand' | 'success' | 'warning' | 'danger' | 'info';
 export interface TooltipProviderProps {
+  /** Tooltips sharing these presentation defaults. */
   children: ReactNode;
   /** Default content density for descendant tooltips, including built-in control hints. */
   size?: TooltipSize;
@@ -21,14 +22,16 @@ export interface TooltipProviderProps {
 }
 
 export interface TooltipTriggerProps extends PrimitiveTriggerProps {
+  /** Visual style of the built-in button. */
   variant?: ButtonVariant;
+  /** Control density for the built-in presentation. */
   size?: ButtonSize;
 }
 
 export interface TooltipContentProps extends PrimitiveContentProps {
   /** Content density, independent of Tooltip.Trigger's button size. @default 'medium' */
   size?: TooltipSize;
-  /** @default true */
+  /** Shows a decorative arrow pointing to the trigger. @default true */
   arrow?: boolean;
   /** Theme-aware semantic color. @default 'default' */
   tone?: TooltipTone;

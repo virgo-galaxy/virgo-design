@@ -36,6 +36,7 @@ export interface NavigationMenuLinkProps extends Omit<
   PrimitiveNavigationMenuLinkProps,
   'children'
 > {
+  /** Link label or custom link content. */
   children?: ReactNode;
 }
 
@@ -43,6 +44,7 @@ export interface NavigationMenuTriggerProps extends Omit<
   PrimitiveNavigationMenuTriggerProps,
   'children'
 > {
+  /** Visible label of the submenu trigger. */
   children?: ReactNode;
 
   /** Whether to render the disclosure indicator. @default true */

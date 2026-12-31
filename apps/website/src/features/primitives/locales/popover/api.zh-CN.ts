@@ -2,6 +2,10 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const popoverApiZhCN = {
   api: {
+    'popover-props.properties.open.description': '受控的显示状态。',
+    'popover-props.properties.default-open.description': '未传 open 时的初始显示状态。',
+    'popover-props.properties.on-open-change.description': '组件请求打开或关闭时调用。',
+    'popover-props.properties.disabled.description': '启用后禁止交互。',
     'popover-props.properties.auto-focus.description':
       '展开时将焦点移入浮层；设为 false 时保留可编辑输入的焦点。',
     'popover-props.properties.anchor.description': '浮层相对于触发按钮或完整的根控件定位。',

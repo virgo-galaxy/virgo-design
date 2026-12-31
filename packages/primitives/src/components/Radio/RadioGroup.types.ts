@@ -24,5 +24,6 @@ export interface RadioGroupProps extends Omit<
   /** Layout orientation for the group. */
   orientation?: RadioGroupOrientation;
 
+  /** Radio options sharing the group's selected value. */
   children?: ReactNode;
 }

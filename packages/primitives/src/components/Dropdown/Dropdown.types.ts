@@ -7,9 +7,13 @@ export type DropdownPlacement = PhysicalPlacement;
 export interface DropdownProps extends HTMLAttributes<HTMLDivElement> {
   /** Pointer activation; keyboard and touch activation work in both modes. */
   trigger?: 'click' | 'hover';
+  /** Controlled visibility. */
   open?: boolean;
+  /** Initial visibility when open is omitted. */
   defaultOpen?: boolean;
+  /** Called when the component requests a visibility change. */
   onOpenChange?: (open: boolean) => void;
+  /** Prevents interaction when true. */
   disabled?: boolean;
 }
 
@@ -23,6 +27,7 @@ export interface DropdownTriggerProps extends ButtonHTMLAttributes<HTMLButtonEle
 export interface DropdownContentProps extends HTMLAttributes<HTMLDivElement> {
   /** Preferred physical placement; flips and shifts at viewport edges. */
   placement?: DropdownPlacement;
+  /** Gap between the trigger and popup in pixels. */
   offset?: number;
 }
 

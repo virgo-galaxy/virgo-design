@@ -2,6 +2,7 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const segmentedControlApiZhCN = {
   api: {
+    'segmented-control-props.properties.children.description': '共享组选中值的单选项。',
     'segmented-control-props.properties.variant.description': '分段控件的视觉样式。',
     'segmented-control-props.properties.size.description': '分段控件的视觉密度。',
     'segmented-control-props.properties.motion.description': '选中指示器的过渡样式。',

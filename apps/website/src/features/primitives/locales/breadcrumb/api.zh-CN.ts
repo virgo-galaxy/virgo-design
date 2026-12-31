@@ -2,6 +2,8 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const breadcrumbApiZhCN = {
   api: {
+    'breadcrumb-current-item-props.properties.href.description': '当前页不设置链接地址。',
+    'breadcrumb-current-item-props.properties.render.description': '当前页使用不可交互的文字标签。',
     'breadcrumb-item-props.properties.render.description':
       '路由适配函数，需要将属性、内容和 ref 转发给原生链接。',
     'breadcrumb-link-item-props.properties.render.description':

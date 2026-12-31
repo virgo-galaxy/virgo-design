@@ -2,6 +2,12 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const tooltipApiZhCN = {
   api: {
+    'tooltip-props.properties.open.description': '受控的显示状态。',
+    'tooltip-props.properties.default-open.description': '未传 open 时的初始显示状态。',
+    'tooltip-props.properties.on-open-change.description': '组件请求打开或关闭时调用。',
+    'tooltip-props.properties.disabled.description': '启用后禁止交互。',
+    'tooltip-content-props.properties.placement.description': '文字提示的首选方向与对齐方式。',
+    'tooltip-content-props.properties.offset.description': '触发器与浮层之间的像素间距。',
     'tooltip-props.properties.anchor-ref.description':
       '受控提示可使用已有元素作为外部锚点；使用方处理悬停和聚焦。',
     'tooltip-content-props.properties.anchor-ref.description':

@@ -40,7 +40,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '"single" | "multiple"',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Use single for one open item or multiple for an array of open values.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.accordion.api.accordion-props.properties.type.description',
@@ -123,7 +123,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '"single" | "multiple"',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Use single for one open item or multiple for an array of open values.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.accordion.api.accordion-root-props.properties.type.description',
@@ -238,7 +238,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Visible heading and trigger content.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.accordion.api.accordion-trigger-props.properties.children.description',
@@ -758,7 +758,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             required: false,
             defaultValue: '',
             description:
-              'Router adapter; forward all attributes, children and ref to a native link.',
+              'Router adapter; forward all attributes, children and ref to a native link.\nThe current page uses a noninteractive label.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.breadcrumb.api.breadcrumb-item-props.properties.render.description',
@@ -768,7 +768,8 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: 'Native link destination.',
+            description:
+              'Native link destination.\nOmit the link destination for the current page.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.breadcrumb.api.breadcrumb-item-props.properties.href.description',
@@ -945,7 +946,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'never',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Unavailable when the child is the only icon.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.button.api.icon-only-button-props.properties.leading-icon.description',
@@ -955,7 +956,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'never',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Unavailable when the child is the only icon.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.button.api.icon-only-button-props.properties.trailing-icon.description',
@@ -987,7 +988,8 @@ export const componentApiReference: ApiReferenceRegistry = {
         name: 'ButtonProps',
         kind: 'type',
         signature: 'TextButtonProps | IconOnlyButtonProps',
-        description: '',
+        description:
+          'With iconOnly enabled, provide aria-label and use the child as the icon.\nOnly icon buttons accept shape. Text buttons accept leadingIcon and trailingIcon.',
         source: '@virgo-design/ui',
         reExported: false,
         properties: [
@@ -1029,7 +1031,8 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: 'Decorative content rendered before the label.',
+            description:
+              'Decorative content rendered before the label.\nUnavailable when the child is the only icon.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.button.api.button-props.properties.leading-icon.description',
@@ -1039,7 +1042,8 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: 'Decorative content rendered after the label.',
+            description:
+              'Decorative content rendered after the label.\nUnavailable when the child is the only icon.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.button.api.button-props.properties.trailing-icon.description',
@@ -1179,7 +1183,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Displayed month in YYYY-MM format.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.calendar.api.calendar-header-render-props.properties.month.description',
@@ -1189,7 +1193,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'CalendarMode',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Whether the panel shows days or a year of months.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.calendar.api.calendar-header-render-props.properties.mode.description',
@@ -1199,7 +1203,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Prevents interaction when true.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.calendar.api.calendar-header-render-props.properties.disabled.description',
@@ -1209,7 +1213,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Earliest month available to the header.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.calendar.api.calendar-header-render-props.properties.min-month.description',
@@ -1219,7 +1223,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Latest month available to the header.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.calendar.api.calendar-header-render-props.properties.max-month.description',
@@ -1229,7 +1233,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(month: string) => void',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Requests navigation to a YYYY-MM month without selecting a date.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.calendar.api.calendar-header-render-props.properties.on-month-change.description',
@@ -1239,7 +1243,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(mode: CalendarMode) => void',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Requests a switch between the day and month grids.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.calendar.api.calendar-header-render-props.properties.on-mode-change.description',
@@ -1768,7 +1772,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'number',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Current zero-based slide index.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.carousel.api.carousel-state.properties.index.description',
@@ -1778,7 +1782,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'number',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Number of slides in this carousel.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.carousel.api.carousel-state.properties.count.description',
@@ -1788,7 +1792,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: "'paged' | 'stacked'",
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Resolved paged or stacked presentation.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.carousel.api.carousel-state.properties.layout.description',
@@ -1798,7 +1802,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Whether backward navigation is available.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.carousel.api.carousel-state.properties.can-previous.description',
@@ -1808,7 +1812,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Whether forward navigation is available.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.carousel.api.carousel-state.properties.can-next.description',
@@ -1818,7 +1822,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Whether automatic advancement was requested.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.carousel.api.carousel-state.properties.auto-play.description',
@@ -1828,7 +1832,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Whether the carousel is currently advancing automatically.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.carousel.api.carousel-state.properties.playing.description',
@@ -1838,7 +1842,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Whether automatic playback has been paused.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.carousel.api.carousel-state.properties.paused.description',
@@ -1848,7 +1852,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(paused: boolean) => void',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Pauses or resumes automatic playback.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.carousel.api.carousel-state.properties.set-paused.description',
@@ -1858,7 +1862,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(index: number) => void',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Navigates to a zero-based slide index.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.carousel.api.carousel-state.properties.go-to.description',
@@ -1868,7 +1872,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '() => void',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Requests the previous slide.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.carousel.api.carousel-state.properties.previous.description',
@@ -1878,7 +1882,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '() => void',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Requests the next slide.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.carousel.api.carousel-state.properties.next.description',
@@ -2212,7 +2216,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: "Checkboxes sharing the group's selected values.",
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.checkbox.api.checkbox-group-props.properties.children.description',
@@ -3177,7 +3181,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled search text, separate from the highlighted command.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-props.properties.search.description',
@@ -3187,7 +3191,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial search text in uncontrolled mode.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-props.properties.default-search.description',
@@ -3197,7 +3201,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(search: string) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the user edits the query.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-props.properties.on-search-change.description',
@@ -3207,7 +3211,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled value of the highlighted command.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-props.properties.value.description',
@@ -3217,7 +3221,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initially highlighted command value.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-props.properties.default-value.description',
@@ -3227,7 +3231,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(value: string) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Reports highlight changes. Use Item.onSelect to execute an action.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-props.properties.on-value-change.description',
@@ -3248,7 +3252,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'CommandFilter',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Returns whether a command matches the search text and keywords.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-props.properties.filter.description',
@@ -3269,7 +3273,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled search text, separate from the highlighted command.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-root-props.properties.search.description',
@@ -3279,7 +3283,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial search text in uncontrolled mode.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-root-props.properties.default-search.description',
@@ -3289,7 +3293,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(search: string) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the user edits the query.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-root-props.properties.on-search-change.description',
@@ -3299,7 +3303,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled value of the highlighted command.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-root-props.properties.value.description',
@@ -3309,7 +3313,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initially highlighted command value.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-root-props.properties.default-value.description',
@@ -3319,7 +3323,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(value: string) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Reports highlight changes. Use Item.onSelect to execute an action.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-root-props.properties.on-value-change.description',
@@ -3340,7 +3344,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'CommandFilter',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Returns whether a command matches the search text and keywords.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-root-props.properties.filter.description',
@@ -3391,7 +3395,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Visible heading identifying this command group.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-group-props.properties.heading.description',
@@ -3442,7 +3446,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Unique key used to highlight and execute this command.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-item-props.properties.value.description',
@@ -3452,7 +3456,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'readonly string[]',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Additional search terms for this command.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-item-props.properties.keywords.description',
@@ -3462,7 +3466,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevents interaction when true.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-item-props.properties.disabled.description',
@@ -3472,7 +3476,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Plain search label for commands with rich content.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-item-props.properties.text-value.description',
@@ -3482,7 +3486,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(value: string) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Runs when the user activates this command by keyboard or pointer.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-item-props.properties.on-select.description',
@@ -3504,7 +3508,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Class applied to the command root inside the dialog.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.command.api.command-dialog-props.properties.class-name.description',
@@ -3514,7 +3518,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Class applied to the dialog panel.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.command.api.command-dialog-props.properties.content-class-name.description',
@@ -3524,7 +3528,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Class applied to the modal backdrop.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.command.api.command-dialog-props.properties.overlay-class-name.description',
@@ -3534,7 +3538,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Accessible name of the command dialog.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.command.api.command-dialog-props.properties.aria-label.description',
@@ -3544,7 +3548,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled visibility.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-dialog-props.properties.open.description',
@@ -3554,7 +3558,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial visibility when open is omitted.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-dialog-props.properties.default-open.description',
@@ -3564,7 +3568,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(open: boolean) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the component requests a visibility change.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-dialog-props.properties.on-open-change.description',
@@ -3584,7 +3588,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initially highlighted command value.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-dialog-props.properties.default-value.description',
@@ -3594,7 +3598,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled value of the highlighted command.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-dialog-props.properties.value.description',
@@ -3604,7 +3608,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled search text, separate from the highlighted command.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-dialog-props.properties.search.description',
@@ -3614,7 +3618,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial search text in uncontrolled mode.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-dialog-props.properties.default-search.description',
@@ -3624,7 +3628,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(search: string) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the user edits the query.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-dialog-props.properties.on-search-change.description',
@@ -3634,7 +3638,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(value: string) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Reports highlight changes. Use Item.onSelect to execute an action.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-dialog-props.properties.on-value-change.description',
@@ -3655,7 +3659,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'CommandFilter',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Returns whether a command matches the search text and keywords.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.command.api.command-dialog-props.properties.filter.description',
@@ -3811,7 +3815,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'OverlayPlacement',
             required: false,
             defaultValue: "'bottomLeft'",
-            description: '',
+            description: 'Preferred side and alignment relative to the pointer.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.cursor.api.cursor-follower-props.properties.placement.description',
@@ -3885,7 +3889,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(listener: () => void) => () => void',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Subscribes to pointer snapshots and returns an unsubscribe function.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.cursor.api.cursor-pointer.properties.subscribe.description',
@@ -3906,7 +3910,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'CursorFollowOptions',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Controls which overlays follow the pointer.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.cursor.api.cursor-pointer.properties.follow.description',
@@ -3916,7 +3920,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'RefObject<HTMLDivElement | null>',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Reference to the element enclosing this pointer scope.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.cursor.api.cursor-pointer.properties.scope-ref.description',
@@ -3937,7 +3941,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'number',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Horizontal pointer coordinate in CSS pixels.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.cursor.api.cursor-snapshot.properties.x.description',
@@ -3947,7 +3951,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'number',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Vertical pointer coordinate in CSS pixels.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.cursor.api.cursor-snapshot.properties.y.description',
@@ -3957,7 +3961,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Whether this scope currently owns pointer feedback.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.cursor.api.cursor-snapshot.properties.active.description',
@@ -3967,7 +3971,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Whether the cursor visual is currently visible.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.cursor.api.cursor-snapshot.properties.visible.description',
@@ -3977,7 +3981,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Pointer device type from the pointer event.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.cursor.api.cursor-snapshot.properties.pointer-type.description',
@@ -3987,7 +3991,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'number',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Bit mask of pressed pointer buttons.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.cursor.api.cursor-snapshot.properties.buttons.description',
@@ -4029,7 +4033,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Custom visual rendered at the pointer position.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.cursor.api.cursor-provider-props.properties.cursor.description',
@@ -4039,7 +4043,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'CursorFollowOptions',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controls which overlays follow the pointer.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.cursor.api.cursor-provider-props.properties.follow.description',
@@ -4049,7 +4053,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevents interaction when true.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.cursor.api.cursor-provider-props.properties.disabled.description',
@@ -4947,7 +4951,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled visibility.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dialog.api.dialog-props.properties.open.description',
@@ -4957,7 +4961,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial visibility when open is omitted.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dialog.api.dialog-props.properties.default-open.description',
@@ -4967,7 +4971,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(open: boolean) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the component requests a visibility change.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dialog.api.dialog-props.properties.on-open-change.description',
@@ -4998,7 +5002,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled visibility.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dialog.api.dialog-root-props.properties.open.description',
@@ -5008,7 +5012,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial visibility when open is omitted.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dialog.api.dialog-root-props.properties.default-open.description',
@@ -5018,7 +5022,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(open: boolean) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the component requests a visibility change.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dialog.api.dialog-root-props.properties.on-open-change.description',
@@ -5090,7 +5094,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Overlay and content mounted in the portal container.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dialog.api.dialog-portal-props.properties.children.description',
@@ -5131,7 +5135,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(event: Event) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevent the default event to choose the initial focus target.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dialog.api.dialog-content-props.properties.on-open-auto-focus.description',
@@ -5141,7 +5145,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(event: Event) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevent the default event to manage focus restoration yourself.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dialog.api.dialog-content-props.properties.on-close-auto-focus.description',
@@ -5151,7 +5155,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(event: KeyboardEvent) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevent the default event to keep the dialog open on Escape.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dialog.api.dialog-content-props.properties.on-escape-key-down.description',
@@ -5161,7 +5165,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(event: PointerEvent) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevent the default event to ignore an outside press.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dialog.api.dialog-content-props.properties.on-pointer-down-outside.description',
@@ -5320,7 +5324,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode | ((state: DockState) => ReactNode)',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Content or a render function receiving the dock state and actions.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dock.api.dock-root-props.properties.children.description',
@@ -5392,7 +5396,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '((locked: boolean) => void)',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Reports changes to the movement lock.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dock.api.dock-root-props.properties.on-locked-change.description',
@@ -5423,7 +5427,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '((pinned: boolean) => void)',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Reports changes to viewport pinning.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dock.api.dock-root-props.properties.on-pinned-change.description',
@@ -5609,7 +5613,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'DockPlacement',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Current edge and position along that edge.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dock.api.dock-state.properties.placement.description',
@@ -5619,7 +5623,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'DockOrientation',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Direction of the dock along the selected edge.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dock.api.dock-state.properties.orientation.description',
@@ -5629,7 +5633,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Whether a drag is in progress.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dock.api.dock-state.properties.dragging.description',
@@ -5639,7 +5643,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Whether moving the dock is locked.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dock.api.dock-state.properties.locked.description',
@@ -5649,7 +5653,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Whether the dock is pinned to the viewport.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dock.api.dock-state.properties.pinned.description',
@@ -5659,7 +5663,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(locked: boolean) => void',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Requests a change to the movement lock.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dock.api.dock-state.properties.set-locked.description',
@@ -5669,7 +5673,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(pinned: boolean) => void',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Requests pinning or unpinning the dock.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dock.api.dock-state.properties.set-pinned.description',
@@ -5679,7 +5683,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(placement: DockPlacement) => void',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Requests a new edge and position.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dock.api.dock-state.properties.set-placement.description',
@@ -5725,7 +5729,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled visibility.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.drawer.api.drawer-props.properties.open.description',
@@ -5735,7 +5739,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial visibility when open is omitted.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.drawer.api.drawer-props.properties.default-open.description',
@@ -5745,7 +5749,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(open: boolean) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the component requests a visibility change.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.drawer.api.drawer-props.properties.on-open-change.description',
@@ -5776,7 +5780,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled visibility.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.drawer.api.drawer-root-props.properties.open.description',
@@ -5786,7 +5790,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial visibility when open is omitted.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.drawer.api.drawer-root-props.properties.default-open.description',
@@ -5796,7 +5800,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(open: boolean) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the component requests a visibility change.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.drawer.api.drawer-root-props.properties.on-open-change.description',
@@ -5868,7 +5872,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Overlay and content mounted in the portal container.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.drawer.api.drawer-portal-props.properties.children.description',
@@ -5919,7 +5923,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(event: Event) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevent the default event to choose the initial focus target.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.drawer.api.drawer-content-props.properties.on-open-auto-focus.description',
@@ -5929,7 +5933,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(event: Event) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevent the default event to manage focus restoration yourself.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.drawer.api.drawer-content-props.properties.on-close-auto-focus.description',
@@ -5939,7 +5943,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(event: KeyboardEvent) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevent the default event to keep the dialog open on Escape.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.drawer.api.drawer-content-props.properties.on-escape-key-down.description',
@@ -5949,7 +5953,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(event: PointerEvent) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevent the default event to ignore an outside press.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.drawer.api.drawer-content-props.properties.on-pointer-down-outside.description',
@@ -6076,7 +6080,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ButtonSize',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Control density for the built-in presentation.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-props.properties.size.description',
@@ -6096,7 +6100,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled visibility.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-props.properties.open.description',
@@ -6106,7 +6110,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial visibility when open is omitted.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-props.properties.default-open.description',
@@ -6116,7 +6120,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(open: boolean) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the component requests a visibility change.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-props.properties.on-open-change.description',
@@ -6126,7 +6130,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevents interaction when true.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-props.properties.disabled.description',
@@ -6147,7 +6151,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'false',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Keep the text layout for a trigger with a visible label.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-text-trigger-props.properties.icon-only.description',
@@ -6157,7 +6161,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ButtonVariant',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Visual style of the built-in button.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-text-trigger-props.properties.variant.description',
@@ -6167,7 +6171,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Marks a destructive action.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-text-trigger-props.properties.danger.description',
@@ -6229,7 +6233,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ButtonVariant',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Visual style of the built-in button.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-icon-trigger-props.properties.variant.description',
@@ -6239,7 +6243,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Marks a destructive action.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-icon-trigger-props.properties.danger.description',
@@ -6272,7 +6276,8 @@ export const componentApiReference: ApiReferenceRegistry = {
         name: 'DropdownTriggerProps',
         kind: 'type',
         signature: 'DropdownTextTriggerProps | DropdownIconTriggerProps',
-        description: '',
+        description:
+          'With iconOnly enabled, provide aria-label instead of relying on visible text.',
         source: '@virgo-design/ui',
         reExported: false,
         properties: [
@@ -6281,7 +6286,8 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: 'Use a square icon-only button with an accessible name.',
+            description:
+              'Keep the text layout for a trigger with a visible label.\nUse a square icon-only button with an accessible name.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-trigger-props.properties.icon-only.description',
@@ -6291,7 +6297,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ButtonVariant',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Visual style of the built-in button.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-trigger-props.properties.variant.description',
@@ -6301,7 +6307,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Marks a destructive action.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-trigger-props.properties.danger.description',
@@ -6352,7 +6358,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Shows a decorative arrow pointing to the trigger.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-content-props.properties.arrow.description',
@@ -6372,7 +6378,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'number',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Gap between the trigger and popup in pixels.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-content-props.properties.offset.description',
@@ -6393,7 +6399,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Decorative icon before the label.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-item-props.properties.icon.description',
@@ -6403,7 +6409,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Marks a destructive action.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-item-props.properties.danger.description',
@@ -6454,7 +6460,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Icon on the separate menu trigger of a split button.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-button-props.properties.menu-icon.description',
@@ -6464,7 +6470,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ButtonVariant',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Visual style of the built-in button.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-button-props.properties.variant.description',
@@ -6474,7 +6480,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Marks a destructive action.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.dropdown.api.dropdown-button-props.properties.danger.description',
@@ -6668,7 +6674,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Control identifier associated with the label.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.field.api.field-control-attributes.properties.id.description',
@@ -6678,7 +6684,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevents interaction when true.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.field.api.field-control-attributes.properties.disabled.description',
@@ -6688,7 +6694,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Whether the field prevents edits while allowing focus.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.field.api.field-control-attributes.properties.read-only.description',
@@ -6698,7 +6704,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Whether a value is required for submission.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.field.api.field-control-attributes.properties.required.description',
@@ -6708,7 +6714,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Space-separated IDs of descriptions and feedback.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.field.api.field-control-attributes.properties.aria-describedby.description',
@@ -6718,7 +6724,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: "boolean | 'true' | 'false' | 'grammar' | 'spelling' | undefined",
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Exposes the validation state to assistive technology.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.field.api.field-control-attributes.properties.aria-invalid.description',
@@ -6728,7 +6734,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: "boolean | 'true' | 'false' | undefined",
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Announces that the control requires a value.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.field.api.field-control-attributes.properties.aria-required.description',
@@ -6835,7 +6841,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'never',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Unavailable when the child is the only icon.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.floating-action.api.floating-action-props.properties.leading-icon.description',
@@ -6845,7 +6851,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'never',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Unavailable when the child is the only icon.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.floating-action.api.floating-action-props.properties.trailing-icon.description',
@@ -6877,7 +6883,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled visibility.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.floating-action.api.floating-action-group-props.properties.open.description',
@@ -6887,7 +6893,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial visibility when open is omitted.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.floating-action.api.floating-action-group-props.properties.default-open.description',
@@ -6897,7 +6903,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(open: boolean) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the component requests a visibility change.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.floating-action.api.floating-action-group-props.properties.on-open-change.description',
@@ -6917,7 +6923,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevents interaction when true.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.floating-action.api.floating-action-group-props.properties.disabled.description',
@@ -6980,7 +6986,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ButtonVariant',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Visual style of the built-in button.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.floating-action.api.floating-action-trigger-props.properties.variant.description',
@@ -6990,7 +6996,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ButtonSize',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Control density for the built-in presentation.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.floating-action.api.floating-action-trigger-props.properties.size.description',
@@ -7483,7 +7489,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Whether the sidebar is in its collapsed state.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.layout.api.layout-sidebar-state.properties.collapsed.description',
@@ -7514,7 +7520,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(\n    props: ButtonHTMLAttributes<HTMLButtonElement> & { ref: Ref<HTMLButtonElement> },\n  ) => ReactElement',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Renders a custom trigger forwarding the provided props and ref.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.layout.api.layout-sidebar-trigger-props.properties.render.description',
@@ -7721,7 +7727,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: "CSSProperties['minHeight']",
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Minimum height of the layout container.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-props.properties.min-height.description',
@@ -7731,7 +7737,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'LayoutSurface',
             required: false,
             defaultValue: '',
-            description: '',
+            description: "Surface properties for this region's background and border.",
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-props.properties.surface.description',
@@ -7782,7 +7788,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'LayoutLength',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Header height as a CSS length or pixel number.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-header-props.properties.height.description',
@@ -7792,7 +7798,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: "'static' | 'sticky' | 'fixed'",
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Header positioning relative to the document or viewport.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-header-props.properties.position.description',
@@ -7802,7 +7808,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'LayoutLength',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Top offset for a positioned header.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-header-props.properties.top.description',
@@ -7843,7 +7849,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Brand content at the start of the header.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-header-props.properties.logo.description',
@@ -7853,7 +7859,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Actions at the end of the header.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-header-props.properties.actions.description',
@@ -7863,7 +7869,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'LayoutSurface',
             required: false,
             defaultValue: '',
-            description: '',
+            description: "Surface properties for this region's background and border.",
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-header-props.properties.surface.description',
@@ -7954,7 +7960,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'LayoutSurface',
             required: false,
             defaultValue: '',
-            description: '',
+            description: "Surface properties for this region's background and border.",
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-lane-props.properties.surface.description',
@@ -8016,7 +8022,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Enables the built-in sidebar collapse control.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-sidebar-props.properties.collapsible.description',
@@ -8026,7 +8032,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'LayoutSidebarSlot',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Content above the sidebar body, optionally derived from its state.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-sidebar-props.properties.header.description',
@@ -8036,7 +8042,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'LayoutSidebarSlot',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Content below the sidebar body, optionally derived from its state.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-sidebar-props.properties.footer.description',
@@ -8139,7 +8145,8 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: "'inline' | 'overlay' | 'floating'",
             required: false,
             defaultValue: '',
-            description: '',
+            description:
+              'Place the sidebar inline, over the content or floating within its container.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-sidebar-props.properties.mode.description',
@@ -8159,7 +8166,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: "'start' | 'end'",
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Logical edge used to place the sidebar.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-sidebar-props.properties.side.description',
@@ -8169,7 +8176,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'LayoutSurface',
             required: false,
             defaultValue: '',
-            description: '',
+            description: "Surface properties for this region's background and border.",
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-sidebar-props.properties.surface.description',
@@ -8210,7 +8217,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode | ((state: LayoutSidebarState) => ReactNode)',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Sidebar content or a function of its current state.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.layout.api.layout-sidebar-props.properties.children.description',
@@ -8241,7 +8248,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '0 | 4 | 8 | 12 | 16 | 20 | 24 | 32 | 40 | 48 | 64',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Content inset from the spacing scale.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-content-props.properties.padding.description',
@@ -8251,7 +8258,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Lets the content region scroll independently.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-content-props.properties.scrollable.description',
@@ -8261,7 +8268,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'LayoutSurface',
             required: false,
             defaultValue: '',
-            description: '',
+            description: "Surface properties for this region's background and border.",
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-content-props.properties.surface.description',
@@ -8302,7 +8309,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'LayoutSurface',
             required: false,
             defaultValue: '',
-            description: '',
+            description: "Surface properties for this region's background and border.",
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.layout.api.layout-footer-props.properties.surface.description',
@@ -8390,7 +8397,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled value of the selected radio item.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.menu.api.menu-radio-group-props.properties.value.description',
@@ -8400,7 +8407,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial value of the selected radio item.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.menu.api.menu-radio-group-props.properties.default-value.description',
@@ -8410,7 +8417,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(value: string) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called with the newly selected radio item value.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.menu.api.menu-radio-group-props.properties.on-value-change.description',
@@ -8431,7 +8438,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ButtonSize',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Control density for the built-in presentation.',
             source: '@virgo-design/ui',
             descriptionTranslationKey: 'components.menu.api.menu-props.properties.size.description',
           },
@@ -8490,7 +8497,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ButtonVariant',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Visual style of the built-in button.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.menu.api.menu-trigger-props.properties.variant.description',
@@ -8500,7 +8507,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(\n    props: ButtonHTMLAttributes<HTMLButtonElement> & { ref: Ref<HTMLButtonElement> },\n  ) => ReactElement',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Custom trigger forwarding button attributes and ref.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.menu.api.menu-trigger-props.properties.render.description',
@@ -8521,7 +8528,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Decorative icon before the label.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.menu.api.menu-item-visual-props.properties.icon.description',
@@ -8541,7 +8548,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Marks a destructive action.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.menu.api.menu-item-visual-props.properties.danger.description',
@@ -8592,7 +8599,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Decorative icon before the label.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.menu.api.menu-item-props.properties.icon.description',
@@ -8612,7 +8619,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Marks a destructive action.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.menu.api.menu-item-props.properties.danger.description',
@@ -8633,7 +8640,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: "boolean | 'mixed'",
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled check state, including mixed selection.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.menu.api.menu-checkbox-item-props.properties.checked.description',
@@ -8643,7 +8650,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial check state in uncontrolled mode.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.menu.api.menu-checkbox-item-props.properties.default-checked.description',
@@ -8653,7 +8660,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(checked: boolean) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the user toggles this item.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.menu.api.menu-checkbox-item-props.properties.on-checked-change.description',
@@ -8693,7 +8700,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Decorative icon before the label.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.menu.api.menu-checkbox-item-props.properties.icon.description',
@@ -8713,7 +8720,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Marks a destructive action.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.menu.api.menu-checkbox-item-props.properties.danger.description',
@@ -8734,7 +8741,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Unique value within the radio group.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.menu.api.menu-radio-item-props.properties.value.description',
@@ -8774,7 +8781,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Decorative icon before the label.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.menu.api.menu-radio-item-props.properties.icon.description',
@@ -8794,7 +8801,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Marks a destructive action.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.menu.api.menu-radio-item-props.properties.danger.description',
@@ -8815,7 +8822,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Decorative icon before the label.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.menu.api.menu-submenu-trigger-props.properties.icon.description',
@@ -8825,7 +8832,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(\n    props: ButtonHTMLAttributes<HTMLButtonElement> & { ref: Ref<HTMLButtonElement> },\n  ) => ReactElement',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Custom trigger forwarding button attributes and ref.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.menu.api.menu-submenu-trigger-props.properties.render.description',
@@ -8846,7 +8853,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Visible group label.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.menu.api.menu-group-props.properties.label.description',
@@ -8923,7 +8930,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ButtonSize',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Control density for the built-in presentation.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.menubar.api.menubar-props.properties.size.description',
@@ -8943,7 +8950,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string | null',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial open top-level menu, or null for none.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.menubar.api.menubar-props.properties.default-value.description',
@@ -8953,7 +8960,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(value: string | null) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Reports the newly opened menu or null when all close.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.menubar.api.menubar-props.properties.on-value-change.description',
@@ -9005,7 +9012,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Identifies this top-level menu in the menubar.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.menubar.api.menubar-menu-props.properties.value.description',
@@ -9036,7 +9043,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(\n    props: ButtonHTMLAttributes<HTMLButtonElement> & { ref: Ref<HTMLButtonElement> },\n  ) => ReactElement',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Custom trigger forwarding button attributes and ref.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.menubar.api.menubar-trigger-props.properties.render.description',
@@ -9333,7 +9340,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Link label or custom link content.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.navigation-menu.api.navigation-menu-link-props.properties.children.description',
@@ -9365,7 +9372,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Visible label of the submenu trigger.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.navigation-menu.api.navigation-menu-trigger-props.properties.children.description',
@@ -9457,7 +9464,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Accessible name of the pagination region.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.pagination.api.pagination-labels.properties.navigation.description',
@@ -9467,7 +9474,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Current one-based page number.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.pagination.api.pagination-labels.properties.previous.description',
@@ -9477,7 +9484,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Current number of items per page.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.pagination.api.pagination-labels.properties.next.description',
@@ -9487,7 +9494,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(page: number) => string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Formats the accessible label of a numbered page button.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.pagination.api.pagination-labels.properties.page.description',
@@ -9497,7 +9504,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Label for skipping to earlier pages.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.pagination.api.pagination-labels.properties.jump-backward.description',
@@ -9507,7 +9514,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Label for skipping to later pages.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.pagination.api.pagination-labels.properties.jump-forward.description',
@@ -9517,7 +9524,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Label for the page size selector.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.pagination.api.pagination-labels.properties.page-size.description',
@@ -9527,7 +9534,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(pageSize: number) => string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Formats a page size option.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.pagination.api.pagination-labels.properties.items-per-page.description',
@@ -9537,7 +9544,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Label for the page number input.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.pagination.api.pagination-labels.properties.jump-to.description',
@@ -9547,7 +9554,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Unit displayed next to the page number.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.pagination.api.pagination-labels.properties.page-unit.description',
@@ -9567,7 +9574,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(total: number, range: readonly [number, number]) => ReactNode',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Formats the total and the inclusive range of visible rows.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.pagination.api.pagination-labels.properties.total.description',
@@ -9630,7 +9637,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean | ((total: number, range: readonly [number, number]) => ReactNode)',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Shows the count or renders a custom summary for the visible range.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.pagination.api.pagination-props.properties.show-total.description',
@@ -9640,7 +9647,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Shows the page size selector.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.pagination.api.pagination-props.properties.show-size-changer.description',
@@ -9650,7 +9657,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Shows the input for jumping to a specific page.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.pagination.api.pagination-props.properties.show-quick-jumper.description',
@@ -9670,7 +9677,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Visible content of the previous page button.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.pagination.api.pagination-props.properties.previous-label.description',
@@ -9680,7 +9687,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Visible content of the next page button.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.pagination.api.pagination-props.properties.next-label.description',
@@ -9700,7 +9707,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '((page: number, pageSize: number) => void) | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Reports the requested page and page size together.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.pagination.api.pagination-props.properties.on-change.description',
@@ -9710,7 +9717,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevents interaction when true.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.pagination.api.pagination-props.properties.disabled.description',
@@ -9720,7 +9727,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'number | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled one-based page number.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.pagination.api.pagination-props.properties.page.description',
@@ -9730,7 +9737,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'number',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Total number of items across all pages.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.pagination.api.pagination-props.properties.total.description',
@@ -9739,8 +9746,8 @@ export const componentApiReference: ApiReferenceRegistry = {
             name: 'defaultPage',
             type: 'number | undefined',
             required: false,
-            defaultValue: '',
-            description: '',
+            defaultValue: '1',
+            description: 'Initial one-based page number.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.pagination.api.pagination-props.properties.default-page.description',
@@ -9750,7 +9757,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'number | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled number of items per page.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.pagination.api.pagination-props.properties.page-size.description',
@@ -9759,8 +9766,8 @@ export const componentApiReference: ApiReferenceRegistry = {
             name: 'defaultPageSize',
             type: 'number | undefined',
             required: false,
-            defaultValue: '',
-            description: '',
+            defaultValue: '10',
+            description: 'Initial number of items per page.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.pagination.api.pagination-props.properties.default-page-size.description',
@@ -9796,7 +9803,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled visibility.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.popover.api.popover-props.properties.open.description',
@@ -9806,7 +9813,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial visibility when open is omitted.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.popover.api.popover-props.properties.default-open.description',
@@ -9816,7 +9823,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(open: boolean) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the component requests a visibility change.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.popover.api.popover-props.properties.on-open-change.description',
@@ -9836,7 +9843,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevents interaction when true.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.popover.api.popover-props.properties.disabled.description',
@@ -9929,7 +9936,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Shows a decorative arrow pointing to the trigger.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.popover.api.popover-content-props.properties.arrow.description',
@@ -10132,7 +10139,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: "Radio options sharing the group's selected value.",
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.radio.api.radio-group-props.properties.children.description',
@@ -10418,7 +10425,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: "Radio options sharing the group's selected value.",
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.segmented-control.api.segmented-control-props.properties.children.description',
@@ -10557,7 +10564,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Trigger and options belonging to this selection.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.select.api.select-props.properties.children.description',
@@ -10567,7 +10574,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'SelectSize | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled value matching an option.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.select.api.select-props.properties.size.description',
@@ -10577,7 +10584,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Marks the selection as invalid.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.select.api.select-props.properties.invalid.description',
@@ -10587,7 +10594,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Class applied to the root container.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.select.api.select-props.properties.class-name.description',
@@ -10597,7 +10604,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initially selected value in uncontrolled mode.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-props.properties.default-value.description',
@@ -10617,7 +10624,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled value matching an option.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-props.properties.value.description',
@@ -10627,7 +10634,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevents interaction when true.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-props.properties.disabled.description',
@@ -10637,7 +10644,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Form field name. Multiple selections submit repeated entries.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-props.properties.name.description',
@@ -10657,7 +10664,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled visibility.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-props.properties.open.description',
@@ -10667,7 +10674,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial visibility when open is omitted.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-props.properties.default-open.description',
@@ -10677,7 +10684,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '((open: boolean) => void) | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the component requests a visibility change.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-props.properties.on-open-change.description',
@@ -10687,7 +10694,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '((value: string) => void) | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called with the value of the newly selected option.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-props.properties.on-value-change.description',
@@ -10708,7 +10715,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Trigger and options belonging to this selection.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.select.api.select-multiple-props.properties.children.description',
@@ -10718,7 +10725,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'SelectSize | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Control density for the built-in presentation.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.select.api.select-multiple-props.properties.size.description',
@@ -10728,7 +10735,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Marks the selection as invalid.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.select.api.select-multiple-props.properties.invalid.description',
@@ -10738,7 +10745,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Class applied to the root container.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.select.api.select-multiple-props.properties.class-name.description',
@@ -10778,7 +10785,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevents interaction when true.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-multiple-props.properties.disabled.description',
@@ -10788,7 +10795,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Form field name. Multiple selections submit repeated entries.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-multiple-props.properties.name.description',
@@ -10808,7 +10815,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled visibility.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-multiple-props.properties.open.description',
@@ -10818,7 +10825,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial visibility when open is omitted.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-multiple-props.properties.default-open.description',
@@ -10828,7 +10835,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '((open: boolean) => void) | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the component requests a visibility change.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-multiple-props.properties.on-open-change.description',
@@ -10859,7 +10866,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Custom content in place of the selected label.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.select.api.select-trigger-props.properties.children.description',
@@ -10869,7 +10876,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Content displayed when no option is selected.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.select.api.select-trigger-props.properties.placeholder.description',
@@ -10922,7 +10929,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Option list displayed in the popup.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.select.api.select-content-props.properties.children.description',
@@ -10932,7 +10939,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'number',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Gap between the trigger and popup in pixels.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-content-props.properties.offset.description',
@@ -10963,7 +10970,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Label shown for this option.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.select.api.select-option-props.properties.children.description',
@@ -10984,7 +10991,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Unique identifier for this option.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-option-props.properties.value.description',
@@ -10994,7 +11001,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Excludes the option from selection and keyboard navigation.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-option-props.properties.disabled.description',
@@ -11662,7 +11669,8 @@ export const componentApiReference: ApiReferenceRegistry = {
         name: 'StepsTriggerProps',
         kind: 'type',
         signature: 'ButtonProps',
-        description: '',
+        description:
+          'Uses the text button by default. Icon-only triggers require an accessible name.',
         source: '@virgo-design/ui',
         reExported: false,
         properties: [
@@ -11704,7 +11712,8 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: 'Decorative content rendered before the label.',
+            description:
+              'Decorative content rendered before the label.\nUnavailable when the child is the only icon.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.steps.api.steps-trigger-props.properties.leading-icon.description',
@@ -11714,7 +11723,8 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: 'Decorative content rendered after the label.',
+            description:
+              'Decorative content rendered after the label.\nUnavailable when the child is the only icon.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.steps.api.steps-trigger-props.properties.trailing-icon.description',
@@ -11723,7 +11733,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             name: 'variant',
             type: 'ButtonVariant',
             required: false,
-            defaultValue: "'primary'",
+            defaultValue: "'text'",
             description: 'Visual treatment of the button.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
@@ -11842,7 +11852,7 @@ export const componentApiReference: ApiReferenceRegistry = {
         name: 'SurfaceBackground',
         kind: 'type',
         signature:
-          "| { type: 'color'; value: string } | { type: 'gradient'; value: string } | { type: 'image'; src: string; fit?: 'cover' | 'contain'; position?: CSSProperties['backgroundPosition']; }",
+          "| { type: 'color'; value: string; } | { type: 'gradient'; value: string; } | { type: 'image'; src: string; fit?: 'cover' | 'contain'; position?: CSSProperties['backgroundPosition']; }",
         description:
           'Decorative backgrounds only. Use an img element for meaningful image content.',
         source: '@virgo-design/ui',
@@ -11853,7 +11863,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '"color" | "gradient" | "image"',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Choose a CSS color, gradient or decorative image.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.surface.api.surface-background.properties.type.description',
@@ -12588,7 +12598,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'string',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Unique value of the filter option.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.table.api.table-filter-option.properties.value.description',
@@ -12598,7 +12608,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Displayed label for this filter option.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.table.api.table-filter-option.properties.label.description',
@@ -12608,7 +12618,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean | undefined',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevents interaction when true.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.table.api.table-filter-option.properties.disabled.description',
@@ -13052,7 +13062,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Tab controls and the panels they activate.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.tabs.api.tabs-props.properties.children.description',
@@ -13609,7 +13619,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Notifications and viewport sharing this provider.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.toast.api.toast-provider-props.properties.children.description',
@@ -13640,7 +13650,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ToastIntent',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Semantic status used for the icon and accent.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.toast.api.toast-props.properties.intent.description',
@@ -13670,7 +13680,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled visibility.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.toast.api.toast-props.properties.open.description',
@@ -13680,7 +13690,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial visibility when open is omitted.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.toast.api.toast-props.properties.default-open.description',
@@ -13690,7 +13700,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(open: boolean) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the component requests a visibility change.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.toast.api.toast-props.properties.on-open-change.description',
@@ -13731,7 +13741,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ToastIntent',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Semantic status used for the icon and accent.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.toast.api.toast-root-props.properties.intent.description',
@@ -13761,7 +13771,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled visibility.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.toast.api.toast-root-props.properties.open.description',
@@ -13771,7 +13781,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial visibility when open is omitted.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.toast.api.toast-root-props.properties.default-open.description',
@@ -13781,7 +13791,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(open: boolean) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the component requests a visibility change.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.toast.api.toast-root-props.properties.on-open-change.description',
@@ -13895,7 +13905,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ToastPlacement',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Location of the notification stack within the viewport.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.toast.api.toast-viewport-props.properties.placement.description',
@@ -14030,7 +14040,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Controlled visibility.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.tooltip.api.tooltip-props.properties.open.description',
@@ -14040,7 +14050,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Initial visibility when open is omitted.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.tooltip.api.tooltip-props.properties.default-open.description',
@@ -14050,7 +14060,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: '(open: boolean) => void',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Called when the component requests a visibility change.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.tooltip.api.tooltip-props.properties.on-open-change.description',
@@ -14060,7 +14070,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Prevents interaction when true.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.tooltip.api.tooltip-props.properties.disabled.description',
@@ -14133,7 +14143,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ReactNode',
             required: true,
             defaultValue: '',
-            description: '',
+            description: 'Tooltips sharing these presentation defaults.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.tooltip.api.tooltip-provider-props.properties.children.description',
@@ -14175,7 +14185,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ButtonVariant',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Visual style of the built-in button.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.tooltip.api.tooltip-trigger-props.properties.variant.description',
@@ -14185,7 +14195,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'ButtonSize',
             required: false,
             defaultValue: '',
-            description: '',
+            description: 'Control density for the built-in presentation.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.tooltip.api.tooltip-trigger-props.properties.size.description',
@@ -14226,7 +14236,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'boolean',
             required: false,
             defaultValue: 'true',
-            description: '',
+            description: 'Shows a decorative arrow pointing to the trigger.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.tooltip.api.tooltip-content-props.properties.arrow.description',
@@ -14257,7 +14267,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'TooltipPlacement',
             required: false,
             defaultValue: "'top'",
-            description: '',
+            description: 'Preferred side and alignment of the tooltip.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.tooltip.api.tooltip-content-props.properties.placement.description',
@@ -14267,7 +14277,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'number',
             required: false,
             defaultValue: '8',
-            description: '',
+            description: 'Gap between the trigger and popup in pixels.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.tooltip.api.tooltip-content-props.properties.offset.description',

@@ -100,8 +100,11 @@ export type {
 } from '@virgo-design/primitives';
 
 export interface TableFilterOption {
+  /** Unique value of the filter option. */
   value: string;
+  /** Displayed label for this filter option. */
   label: ReactNode;
+  /** Prevents interaction when true. */
   disabled?: boolean | undefined;
 }
 

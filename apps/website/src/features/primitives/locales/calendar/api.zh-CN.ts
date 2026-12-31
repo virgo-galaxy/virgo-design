@@ -1,6 +1,15 @@
 import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 export const calendarApiZhCN = {
   api: {
+    'calendar-header-render-props.properties.month.description': '当前显示的月份，格式为 YYYY-MM。',
+    'calendar-header-render-props.properties.mode.description': '面板显示日期或全年月份。',
+    'calendar-header-render-props.properties.disabled.description': '启用后禁止交互。',
+    'calendar-header-render-props.properties.min-month.description': '页头可以导航到的最早月份。',
+    'calendar-header-render-props.properties.max-month.description': '页头可以导航到的最晚月份。',
+    'calendar-header-render-props.properties.on-month-change.description':
+      '请求切换到指定月份，不改变选中日期。',
+    'calendar-header-render-props.properties.on-mode-change.description':
+      '请求在日期和月份网格间切换。',
     'calendar-props.properties.highlight-range.description':
       '高亮包含起止日期的区间，不改变单日选择值。',
     'calendar-props.properties.show-outside-days.description': '显示相邻月份的日期。',

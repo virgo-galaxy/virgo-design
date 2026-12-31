@@ -39,8 +39,12 @@ export interface CommandDialogProps
       | 'shouldFilter'
       | 'filter'
     > {
+  /** Class applied to the command root inside the dialog. */
   className?: string;
+  /** Class applied to the dialog panel. */
   contentClassName?: string;
+  /** Class applied to the modal backdrop. */
   overlayClassName?: string;
+  /** Accessible name of the command dialog. */
   'aria-label'?: string;
 }

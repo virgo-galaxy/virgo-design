@@ -2,6 +2,11 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const accordionApiZhCN = {
   api: {
+    'accordion-props.properties.type.description':
+      'single 只展开一项，multiple 使用展开项的值数组。',
+    'accordion-root-props.properties.type.description':
+      'single 只展开一项，multiple 使用展开项的值数组。',
+    'accordion-trigger-props.properties.children.description': '可见的标题和触发内容。',
     'accordion-props.properties.value.description':
       '受控的展开条目值。全部条目关闭时使用空字符串。\n受控的展开条目值。',
     'accordion-props.properties.default-value.description':

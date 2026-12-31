@@ -6,9 +6,13 @@ export type TooltipPlacement = OverlayPlacement;
 export interface TooltipProps extends HTMLAttributes<HTMLDivElement> {
   /** External anchor for controlled tooltips on existing elements; the consumer handles hover and focus. */
   anchorRef?: RefObject<HTMLElement | null> | undefined;
+  /** Controlled visibility. */
   open?: boolean;
+  /** Initial visibility when open is omitted. */
   defaultOpen?: boolean;
+  /** Called when the component requests a visibility change. */
   onOpenChange?: (open: boolean) => void;
+  /** Prevents interaction when true. */
   disabled?: boolean;
   /** Hover delay in milliseconds; keyboard focus opens immediately. @default 100 */
   openDelay?: number;
@@ -26,8 +30,8 @@ export interface TooltipTriggerProps extends ButtonHTMLAttributes<HTMLButtonElem
 export interface TooltipContentProps extends HTMLAttributes<HTMLDivElement> {
   /** Optional positioning anchor; hover, focus and accessible description remain on the trigger. */
   anchorRef?: RefObject<HTMLElement | null> | undefined;
-  /** @default 'top' */
+  /** Preferred side and alignment of the tooltip. @default 'top' */
   placement?: TooltipPlacement;
-  /** @default 8 */
+  /** Gap between the trigger and popup in pixels. @default 8 */
   offset?: number;
 }

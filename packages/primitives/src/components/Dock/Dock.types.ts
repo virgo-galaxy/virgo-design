@@ -23,17 +23,26 @@ export interface DockPlacement {
 }
 
 export interface DockState {
+  /** Current edge and position along that edge. */
   placement: DockPlacement;
+  /** Direction of the dock along the selected edge. */
   orientation: DockOrientation;
+  /** Whether a drag is in progress. */
   dragging: boolean;
+  /** Whether moving the dock is locked. */
   locked: boolean;
+  /** Whether the dock is pinned to the viewport. */
   pinned: boolean;
+  /** Requests a change to the movement lock. */
   setLocked: (locked: boolean) => void;
+  /** Requests pinning or unpinning the dock. */
   setPinned: (pinned: boolean) => void;
+  /** Requests a new edge and position. */
   setPlacement: (placement: DockPlacement) => void;
 }
 
 interface DockRootSharedProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+  /** Content or a render function receiving the dock state and actions. */
   children?: ReactNode | ((state: DockState) => ReactNode);
 
   /** Called whenever pointer or keyboard interaction changes placement. */
@@ -52,12 +61,14 @@ interface DockRootSharedProps extends Omit<HTMLAttributes<HTMLDivElement>, 'chil
   locked?: boolean | undefined;
   /** Initial uncontrolled movement lock. @default false */
   defaultLocked?: boolean | undefined;
+  /** Reports changes to the movement lock. */
   onLockedChange?: ((locked: boolean) => void) | undefined;
 
   /** Fixes the current docking frame in the viewport without jumping; movement remains enabled unless locked or disabled. */
   pinned?: boolean | undefined;
   /** Initial uncontrolled fixed positioning. @default false */
   defaultPinned?: boolean | undefined;
+  /** Reports changes to viewport pinning. */
   onPinnedChange?: ((pinned: boolean) => void) | undefined;
 }
 

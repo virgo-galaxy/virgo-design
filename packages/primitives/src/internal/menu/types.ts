@@ -13,6 +13,7 @@ export interface MenuRootProps extends HTMLAttributes<HTMLDivElement> {
   disabled?: boolean;
 }
 export interface MenuTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Custom trigger forwarding button attributes and ref. */
   render?: (
     props: ButtonHTMLAttributes<HTMLButtonElement> & { ref: Ref<HTMLButtonElement> },
   ) => ReactElement;
@@ -32,19 +33,26 @@ export interface MenuItemProps extends Omit<ButtonHTMLAttributes<HTMLButtonEleme
   textValue?: string;
 }
 export interface MenuCheckboxItemProps extends MenuItemProps {
+  /** Controlled check state, including mixed selection. */
   checked?: boolean | 'mixed';
+  /** Initial check state in uncontrolled mode. */
   defaultChecked?: boolean;
+  /** Called when the user toggles this item. */
   onCheckedChange?: (checked: boolean) => void;
 }
 export interface MenuRadioGroupProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'defaultValue' | 'onChange'
 > {
+  /** Controlled value of the selected radio item. */
   value?: string;
+  /** Initial value of the selected radio item. */
   defaultValue?: string;
+  /** Called with the newly selected radio item value. */
   onValueChange?: (value: string) => void;
 }
 export interface MenuRadioItemProps extends MenuItemProps {
+  /** Unique value within the radio group. */
   value: string;
 }
 export type MenuGroupProps = HTMLAttributes<HTMLDivElement>;
@@ -61,12 +69,15 @@ export interface MenubarRootProps extends Omit<
 > {
   /** Value of the open top-level menu; null closes all menus. */
   value?: string | null;
+  /** Initial open top-level menu, or null for none. */
   defaultValue?: string | null;
+  /** Reports the newly opened menu or null when all close. */
   onValueChange?: (value: string | null) => void;
 }
 export interface MenubarMenuProps extends Omit<
   MenuRootProps,
   'open' | 'defaultOpen' | 'onOpenChange'
 > {
+  /** Identifies this top-level menu in the menubar. */
   value?: string;
 }

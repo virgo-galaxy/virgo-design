@@ -5,6 +5,8 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 export const componentsApiEnUS: ApiDescriptionResources = {
   accordion: {
     api: {
+      'accordion-props.properties.type.description':
+        'Use single for one open item or multiple for an array of open values.',
       'accordion-props.properties.value.description':
         'Controlled open item value. Use an empty string when every item is closed.\nControlled open item values.',
       'accordion-props.properties.default-value.description':
@@ -15,6 +17,8 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Heading level exposed by every item header.',
       'accordion-props.properties.size.description': 'Visual density shared by every item.',
       'accordion-props.properties.variant.description': 'Theme Contract surface treatment.',
+      'accordion-root-props.properties.type.description':
+        'Use single for one open item or multiple for an array of open values.',
       'accordion-root-props.properties.value.description':
         'Controlled open item value. Use an empty string when every item is closed.\nControlled open item values.',
       'accordion-root-props.properties.default-value.description':
@@ -29,6 +33,8 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Stable value used to coordinate this item with the root.',
       'accordion-item-props.properties.disabled.description':
         'Prevents this item from being toggled or reached by arrow-key navigation.',
+      'accordion-trigger-props.properties.children.description':
+        'Visible heading and trigger content.',
       'accordion-trigger-props.properties.icon.description':
         'Shows the default Virgo chevron indicator.',
       'accordion-trigger-props.properties.render.description':
@@ -89,8 +95,9 @@ export const componentsApiEnUS: ApiDescriptionResources = {
       'breadcrumb-item-props.properties.class-name.description':
         'Consumer class applied to the link or current-page element.',
       'breadcrumb-item-props.properties.render.description':
-        'Router adapter; forward all attributes, children and ref to a native link.',
-      'breadcrumb-item-props.properties.href.description': 'Native link destination.',
+        'Router adapter; forward all attributes, children and ref to a native link.\nThe current page uses a noninteractive label.',
+      'breadcrumb-item-props.properties.href.description':
+        'Native link destination.\nOmit the link destination for the current page.',
     },
   },
   button: {
@@ -112,8 +119,14 @@ export const componentsApiEnUS: ApiDescriptionResources = {
       'icon-only-button-props.properties.children.description':
         "Icon rendered as the button's only visible content.",
       'icon-only-button-props.properties.shape.description': 'Geometry of an icon-only button.',
+      'icon-only-button-props.properties.leading-icon.description':
+        'Unavailable when the child is the only icon.',
+      'icon-only-button-props.properties.trailing-icon.description':
+        'Unavailable when the child is the only icon.',
       'icon-only-button-props.properties.variant.description': 'Visual treatment of the button.',
       'icon-only-button-props.properties.size.description': 'Visual size of the button.',
+      'button-props.description':
+        'With iconOnly enabled, provide aria-label and use the child as the icon.\nOnly icon buttons accept shape. Text buttons accept leadingIcon and trailingIcon.',
       'button-props.properties.children.description':
         "Visible text label for the action.\nIcon rendered as the button's only visible content.",
       'button-props.properties.icon-only.description':
@@ -121,9 +134,9 @@ export const componentsApiEnUS: ApiDescriptionResources = {
       'button-props.properties.shape.description':
         'Icon-only geometry is not available for text buttons.\nGeometry of an icon-only button.',
       'button-props.properties.leading-icon.description':
-        'Decorative content rendered before the label.',
+        'Decorative content rendered before the label.\nUnavailable when the child is the only icon.',
       'button-props.properties.trailing-icon.description':
-        'Decorative content rendered after the label.',
+        'Decorative content rendered after the label.\nUnavailable when the child is the only icon.',
       'button-props.properties.variant.description': 'Visual treatment of the button.',
       'button-props.properties.size.description': 'Visual size of the button.',
       'button-props.properties.aria-label.description':
@@ -145,6 +158,20 @@ export const componentsApiEnUS: ApiDescriptionResources = {
   },
   calendar: {
     api: {
+      'calendar-header-render-props.properties.month.description':
+        'Displayed month in YYYY-MM format.',
+      'calendar-header-render-props.properties.mode.description':
+        'Whether the panel shows days or a year of months.',
+      'calendar-header-render-props.properties.disabled.description':
+        'Prevents interaction when true.',
+      'calendar-header-render-props.properties.min-month.description':
+        'Earliest month available to the header.',
+      'calendar-header-render-props.properties.max-month.description':
+        'Latest month available to the header.',
+      'calendar-header-render-props.properties.on-month-change.description':
+        'Requests navigation to a YYYY-MM month without selecting a date.',
+      'calendar-header-render-props.properties.on-mode-change.description':
+        'Requests a switch between the day and month grids.',
       'calendar-props.properties.size.description': 'Visual density.',
       'calendar-props.properties.fullscreen.description':
         'Fill the container with spacious date cells and year/month controls.',
@@ -214,6 +241,21 @@ export const componentsApiEnUS: ApiDescriptionResources = {
   carousel: {
     api: {
       'carousel-item-props.properties.index.description': 'Zero-based position of this slide.',
+      'carousel-state.properties.index.description': 'Current zero-based slide index.',
+      'carousel-state.properties.count.description': 'Number of slides in this carousel.',
+      'carousel-state.properties.layout.description': 'Resolved paged or stacked presentation.',
+      'carousel-state.properties.can-previous.description':
+        'Whether backward navigation is available.',
+      'carousel-state.properties.can-next.description': 'Whether forward navigation is available.',
+      'carousel-state.properties.auto-play.description':
+        'Whether automatic advancement was requested.',
+      'carousel-state.properties.playing.description':
+        'Whether the carousel is currently advancing automatically.',
+      'carousel-state.properties.paused.description': 'Whether automatic playback has been paused.',
+      'carousel-state.properties.set-paused.description': 'Pauses or resumes automatic playback.',
+      'carousel-state.properties.go-to.description': 'Navigates to a zero-based slide index.',
+      'carousel-state.properties.previous.description': 'Requests the previous slide.',
+      'carousel-state.properties.next.description': 'Requests the next slide.',
       'carousel-props.properties.size.description':
         'Size of navigation, indicator and playback controls.',
       'carousel-props.properties.motion.description':
@@ -263,6 +305,8 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Shared native name forwarded to grouped checkboxes.',
       'checkbox-group-props.properties.disabled.description':
         'Disables every checkbox in the group.',
+      'checkbox-group-props.properties.children.description':
+        "Checkboxes sharing the group's selected values.",
     },
   },
   collapsible: {
@@ -387,17 +431,81 @@ export const componentsApiEnUS: ApiDescriptionResources = {
   },
   command: {
     api: {
+      'command-props.properties.search.description':
+        'Controlled search text, separate from the highlighted command.',
+      'command-props.properties.default-search.description':
+        'Initial search text in uncontrolled mode.',
+      'command-props.properties.on-search-change.description':
+        'Called when the user edits the query.',
+      'command-props.properties.value.description': 'Controlled value of the highlighted command.',
+      'command-props.properties.default-value.description': 'Initially highlighted command value.',
+      'command-props.properties.on-value-change.description':
+        'Reports highlight changes. Use Item.onSelect to execute an action.',
       'command-props.properties.should-filter.description':
         'Disable built-in filtering while retaining the collection and keyboard protocol.',
+      'command-props.properties.filter.description':
+        'Returns whether a command matches the search text and keywords.',
+      'command-root-props.properties.search.description':
+        'Controlled search text, separate from the highlighted command.',
+      'command-root-props.properties.default-search.description':
+        'Initial search text in uncontrolled mode.',
+      'command-root-props.properties.on-search-change.description':
+        'Called when the user edits the query.',
+      'command-root-props.properties.value.description':
+        'Controlled value of the highlighted command.',
+      'command-root-props.properties.default-value.description':
+        'Initially highlighted command value.',
+      'command-root-props.properties.on-value-change.description':
+        'Reports highlight changes. Use Item.onSelect to execute an action.',
       'command-root-props.properties.should-filter.description':
         'Disable built-in filtering while retaining the collection and keyboard protocol.',
+      'command-root-props.properties.filter.description':
+        'Returns whether a command matches the search text and keywords.',
+      'command-group-props.properties.heading.description':
+        'Visible heading identifying this command group.',
       'command-item-props.properties.icon.description': 'Decorative leading icon.',
       'command-item-props.properties.shortcut.description':
         'Display-only key hint. It does not register a shortcut.',
+      'command-item-props.properties.value.description':
+        'Unique key used to highlight and execute this command.',
+      'command-item-props.properties.keywords.description':
+        'Additional search terms for this command.',
+      'command-item-props.properties.disabled.description': 'Prevents interaction when true.',
+      'command-item-props.properties.text-value.description':
+        'Plain search label for commands with rich content.',
+      'command-item-props.properties.on-select.description':
+        'Runs when the user activates this command by keyboard or pointer.',
+      'command-dialog-props.properties.class-name.description':
+        'Class applied to the command root inside the dialog.',
+      'command-dialog-props.properties.content-class-name.description':
+        'Class applied to the dialog panel.',
+      'command-dialog-props.properties.overlay-class-name.description':
+        'Class applied to the modal backdrop.',
+      'command-dialog-props.properties.aria-label.description':
+        'Accessible name of the command dialog.',
+      'command-dialog-props.properties.open.description': 'Controlled visibility.',
+      'command-dialog-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'command-dialog-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
       'command-dialog-props.properties.modal.description':
         'Prevent interaction with content outside the dialog while open.',
+      'command-dialog-props.properties.default-value.description':
+        'Initially highlighted command value.',
+      'command-dialog-props.properties.value.description':
+        'Controlled value of the highlighted command.',
+      'command-dialog-props.properties.search.description':
+        'Controlled search text, separate from the highlighted command.',
+      'command-dialog-props.properties.default-search.description':
+        'Initial search text in uncontrolled mode.',
+      'command-dialog-props.properties.on-search-change.description':
+        'Called when the user edits the query.',
+      'command-dialog-props.properties.on-value-change.description':
+        'Reports highlight changes. Use Item.onSelect to execute an action.',
       'command-dialog-props.properties.should-filter.description':
         'Disable built-in filtering while retaining the collection and keyboard protocol.',
+      'command-dialog-props.properties.filter.description':
+        'Returns whether a command matches the search text and keywords.',
     },
   },
   'context-menu': {
@@ -425,6 +533,8 @@ export const componentsApiEnUS: ApiDescriptionResources = {
   },
   cursor: {
     api: {
+      'cursor-follower-props.properties.placement.description':
+        'Preferred side and alignment relative to the pointer.',
       'cursor-follower-props.properties.offset.description': 'Gap from the pointer, in pixels.',
       'cursor-follower-props.properties.offset-x.description':
         'Horizontal anchor adjustment, in pixels.',
@@ -432,10 +542,29 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Let descendant Tooltips follow mouse hover. Keyboard focus stays element anchored.',
       'cursor-pointer.properties.get-snapshot.description':
         'Stable external store. Subscribe in an effect for frame-coalesced updates without React renders.',
+      'cursor-pointer.properties.subscribe.description':
+        'Subscribes to pointer snapshots and returns an unsubscribe function.',
       'cursor-pointer.properties.reset.description':
         'Hide/reset all pointer feedback, for example before a client-side navigation.',
+      'cursor-pointer.properties.follow.description': 'Controls which overlays follow the pointer.',
+      'cursor-pointer.properties.scope-ref.description':
+        'Reference to the element enclosing this pointer scope.',
+      'cursor-snapshot.properties.x.description': 'Horizontal pointer coordinate in CSS pixels.',
+      'cursor-snapshot.properties.y.description': 'Vertical pointer coordinate in CSS pixels.',
+      'cursor-snapshot.properties.active.description':
+        'Whether this scope currently owns pointer feedback.',
+      'cursor-snapshot.properties.visible.description':
+        'Whether the cursor visual is currently visible.',
+      'cursor-snapshot.properties.pointer-type.description':
+        'Pointer device type from the pointer event.',
+      'cursor-snapshot.properties.buttons.description': 'Bit mask of pressed pointer buttons.',
       'cursor-provider-props.properties.size.description':
         'Default Virgo visual: sm=16px, md=20px, lg=24px. Custom visuals own their dimensions.',
+      'cursor-provider-props.properties.cursor.description':
+        'Custom visual rendered at the pointer position.',
+      'cursor-provider-props.properties.follow.description':
+        'Controls which overlays follow the pointer.',
+      'cursor-provider-props.properties.disabled.description': 'Prevents interaction when true.',
       'cursor-provider-props.properties.reset-key.description':
         "Changing this value resets feedback; pass your router's location key for SPA navigation.",
       'cursor-provider-props.properties.hotspot.description':
@@ -575,8 +704,18 @@ export const componentsApiEnUS: ApiDescriptionResources = {
   },
   dialog: {
     api: {
+      'dialog-props.properties.open.description': 'Controlled visibility.',
+      'dialog-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'dialog-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
       'dialog-props.properties.modal.description':
         'Prevent interaction with content outside the dialog while open.',
+      'dialog-root-props.properties.open.description': 'Controlled visibility.',
+      'dialog-root-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'dialog-root-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
       'dialog-root-props.properties.modal.description':
         'Prevent interaction with content outside the dialog while open.',
       'dialog-trigger-props.properties.variant.description':
@@ -585,8 +724,18 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Virgo Button size when no custom render is supplied.',
       'dialog-trigger-props.properties.render.description':
         'Render a custom button that forwards all supplied props and its ref.',
+      'dialog-portal-props.properties.children.description':
+        'Overlay and content mounted in the portal container.',
       'dialog-content-props.properties.size.description':
         'Width and internal spacing of the dialog panel.',
+      'dialog-content-props.properties.on-open-auto-focus.description':
+        'Prevent the default event to choose the initial focus target.',
+      'dialog-content-props.properties.on-close-auto-focus.description':
+        'Prevent the default event to manage focus restoration yourself.',
+      'dialog-content-props.properties.on-escape-key-down.description':
+        'Prevent the default event to keep the dialog open on Escape.',
+      'dialog-content-props.properties.on-pointer-down-outside.description':
+        'Prevent the default event to ignore an outside press.',
       'dialog-close-props.properties.variant.description':
         'Virgo Button treatment when no custom render is supplied.',
       'dialog-close-props.properties.size.description':
@@ -602,6 +751,8 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Controlled placement owns initialization.\nInitial placement when no persisted value exists.',
       'dock-root-props.properties.persist.description':
         'Persistence belongs to the external state owner in controlled mode.\nPersist uncontrolled placement across reloads using browser storage.',
+      'dock-root-props.properties.children.description':
+        'Content or a render function receiving the dock state and actions.',
       'dock-root-props.properties.on-placement-change.description':
         'Called whenever pointer or keyboard interaction changes placement.',
       'dock-root-props.properties.allowed-edges.description':
@@ -614,10 +765,14 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Prevents pointer and keyboard movement without changing positioning mode.',
       'dock-root-props.properties.default-locked.description':
         'Initial uncontrolled movement lock.',
+      'dock-root-props.properties.on-locked-change.description':
+        'Reports changes to the movement lock.',
       'dock-root-props.properties.pinned.description':
         'Fixes the current docking frame in the viewport without jumping; movement remains enabled unless locked or disabled.',
       'dock-root-props.properties.default-pinned.description':
         'Initial uncontrolled fixed positioning.',
+      'dock-root-props.properties.on-pinned-change.description':
+        'Reports changes to viewport pinning.',
       'dock-root-props.properties.chrome-visibility.description':
         'When the shell, movement handle, and built-in lock/pin controls are revealed.',
       'dock-handle-props.properties.position.description':
@@ -629,12 +784,31 @@ export const componentsApiEnUS: ApiDescriptionResources = {
       'dock-placement.properties.edge.description': 'Edge of the containing Dock.Boundary.',
       'dock-placement.properties.position.description':
         'Normalized position along the active edge, from 0 to 1.',
+      'dock-state.properties.placement.description': 'Current edge and position along that edge.',
+      'dock-state.properties.orientation.description':
+        'Direction of the dock along the selected edge.',
+      'dock-state.properties.dragging.description': 'Whether a drag is in progress.',
+      'dock-state.properties.locked.description': 'Whether moving the dock is locked.',
+      'dock-state.properties.pinned.description': 'Whether the dock is pinned to the viewport.',
+      'dock-state.properties.set-locked.description': 'Requests a change to the movement lock.',
+      'dock-state.properties.set-pinned.description': 'Requests pinning or unpinning the dock.',
+      'dock-state.properties.set-placement.description': 'Requests a new edge and position.',
     },
   },
   drawer: {
     api: {
+      'drawer-props.properties.open.description': 'Controlled visibility.',
+      'drawer-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'drawer-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
       'drawer-props.properties.modal.description':
         'Prevent interaction with content outside the dialog while open.',
+      'drawer-root-props.properties.open.description': 'Controlled visibility.',
+      'drawer-root-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'drawer-root-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
       'drawer-root-props.properties.modal.description':
         'Prevent interaction with content outside the dialog while open.',
       'drawer-trigger-props.properties.variant.description':
@@ -643,10 +817,20 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Virgo Button size when no custom render is supplied.',
       'drawer-trigger-props.properties.render.description':
         'Render a custom button that forwards all supplied props and its ref.',
+      'drawer-portal-props.properties.children.description':
+        'Overlay and content mounted in the portal container.',
       'drawer-content-props.properties.placement.description':
         'Screen edge from which the panel enters.',
       'drawer-content-props.properties.size.description':
         'Width for left/right drawers or height for top/bottom drawers.',
+      'drawer-content-props.properties.on-open-auto-focus.description':
+        'Prevent the default event to choose the initial focus target.',
+      'drawer-content-props.properties.on-close-auto-focus.description':
+        'Prevent the default event to manage focus restoration yourself.',
+      'drawer-content-props.properties.on-escape-key-down.description':
+        'Prevent the default event to keep the dialog open on Escape.',
+      'drawer-content-props.properties.on-pointer-down-outside.description':
+        'Prevent the default event to ignore an outside press.',
       'drawer-close-props.properties.variant.description':
         'Virgo Button treatment when visible text is supplied.',
       'drawer-close-props.properties.size.description': 'Virgo Button size.',
@@ -656,8 +840,21 @@ export const componentsApiEnUS: ApiDescriptionResources = {
   },
   dropdown: {
     api: {
+      'dropdown-props.properties.size.description':
+        'Control density for the built-in presentation.',
       'dropdown-props.properties.trigger.description':
         'Pointer activation; keyboard and touch activation work in both modes.',
+      'dropdown-props.properties.open.description': 'Controlled visibility.',
+      'dropdown-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'dropdown-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
+      'dropdown-props.properties.disabled.description': 'Prevents interaction when true.',
+      'dropdown-text-trigger-props.properties.icon-only.description':
+        'Keep the text layout for a trigger with a visible label.',
+      'dropdown-text-trigger-props.properties.variant.description':
+        'Visual style of the built-in button.',
+      'dropdown-text-trigger-props.properties.danger.description': 'Marks a destructive action.',
       'dropdown-text-trigger-props.properties.indicator.description':
         'Decorative trailing icon; false hides it. Defaults to ChevronDownIcon.',
       'dropdown-text-trigger-props.properties.render.description':
@@ -666,26 +863,45 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Use a square icon-only button with an accessible name.',
       'dropdown-icon-trigger-props.properties.aria-label.description':
         'Defines a string value that labels the current element.',
+      'dropdown-icon-trigger-props.properties.variant.description':
+        'Visual style of the built-in button.',
+      'dropdown-icon-trigger-props.properties.danger.description': 'Marks a destructive action.',
       'dropdown-icon-trigger-props.properties.indicator.description':
         'Decorative trailing icon; false hides it. Defaults to ChevronDownIcon.',
       'dropdown-icon-trigger-props.properties.render.description':
         'Render a custom button that forwards all supplied props and its ref.',
+      'dropdown-trigger-props.description':
+        'With iconOnly enabled, provide aria-label instead of relying on visible text.',
       'dropdown-trigger-props.properties.icon-only.description':
-        'Use a square icon-only button with an accessible name.',
+        'Keep the text layout for a trigger with a visible label.\nUse a square icon-only button with an accessible name.',
+      'dropdown-trigger-props.properties.variant.description':
+        'Visual style of the built-in button.',
+      'dropdown-trigger-props.properties.danger.description': 'Marks a destructive action.',
       'dropdown-trigger-props.properties.indicator.description':
         'Decorative trailing icon; false hides it. Defaults to ChevronDownIcon.',
       'dropdown-trigger-props.properties.render.description':
         'Render a custom button that forwards all supplied props and its ref.',
       'dropdown-trigger-props.properties.aria-label.description':
         'Defines a string value that labels the current element.',
+      'dropdown-content-props.properties.arrow.description':
+        'Shows a decorative arrow pointing to the trigger.',
       'dropdown-content-props.properties.placement.description':
         'Preferred physical placement; flips and shifts at viewport edges.',
+      'dropdown-content-props.properties.offset.description':
+        'Gap between the trigger and popup in pixels.',
+      'dropdown-item-props.properties.icon.description': 'Decorative icon before the label.',
+      'dropdown-item-props.properties.danger.description': 'Marks a destructive action.',
       'dropdown-item-props.properties.checked.description':
         'Supplying checked turns the item into a menuitemradio.',
       'dropdown-item-props.properties.on-select.description':
         "Prevent the event's default to keep the menu open.",
       'dropdown-button-props.properties.menu-label.description':
         'Accessible label for the separate menu button.',
+      'dropdown-button-props.properties.menu-icon.description':
+        'Icon on the separate menu trigger of a split button.',
+      'dropdown-button-props.properties.variant.description':
+        'Visual style of the built-in button.',
+      'dropdown-button-props.properties.danger.description': 'Marks a destructive action.',
     },
   },
   empty: {
@@ -707,6 +923,19 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Marks the control required and shows the label indicator.',
       'field-props.properties.invalid.description':
         'Consumer-owned validation state; Field never validates data.',
+      'field-control-attributes.properties.id.description':
+        'Control identifier associated with the label.',
+      'field-control-attributes.properties.disabled.description': 'Prevents interaction when true.',
+      'field-control-attributes.properties.read-only.description':
+        'Whether the field prevents edits while allowing focus.',
+      'field-control-attributes.properties.required.description':
+        'Whether a value is required for submission.',
+      'field-control-attributes.properties.aria-describedby.description':
+        'Space-separated IDs of descriptions and feedback.',
+      'field-control-attributes.properties.aria-invalid.description':
+        'Exposes the validation state to assistive technology.',
+      'field-control-attributes.properties.aria-required.description':
+        'Announces that the control requires a value.',
       'field-control-props.properties.render.description':
         "Render a custom control with the field's semantic attributes.",
     },
@@ -718,9 +947,20 @@ export const componentsApiEnUS: ApiDescriptionResources = {
       'floating-action-props.properties.children.description':
         "Icon rendered as the button's only visible content.",
       'floating-action-props.properties.size.description': 'Visual size of the button.',
+      'floating-action-props.properties.leading-icon.description':
+        'Unavailable when the child is the only icon.',
+      'floating-action-props.properties.trailing-icon.description':
+        'Unavailable when the child is the only icon.',
       'floating-action-props.properties.variant.description': 'Visual treatment of the button.',
+      'floating-action-group-props.properties.open.description': 'Controlled visibility.',
+      'floating-action-group-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'floating-action-group-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
       'floating-action-group-props.properties.trigger.description':
         'Pointer activation. Both modes support keyboard and touch clicks.',
+      'floating-action-group-props.properties.disabled.description':
+        'Prevents interaction when true.',
       'floating-action-group-props.properties.anchor.description':
         'Position against the trigger button or the complete root control.',
       'floating-action-group-props.properties.auto-focus.description':
@@ -729,6 +969,10 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Return focus to the trigger after programmatic close. Escape always returns focus.',
       'floating-action-trigger-props.properties.aria-label.description':
         'Required accessible name for the icon-only control.',
+      'floating-action-trigger-props.properties.variant.description':
+        'Visual style of the built-in button.',
+      'floating-action-trigger-props.properties.size.description':
+        'Control density for the built-in presentation.',
       'floating-action-trigger-props.properties.render.description':
         'Supply a button which forwards the provided native props and ref.',
       'floating-action-content-props.properties.placement.description':
@@ -805,8 +1049,12 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Sidebar and any internal or external triggers within this scope.',
       'layout-sidebar-state.properties.state.description': 'Current resolved display state.',
       'layout-sidebar-state.properties.set-state.description': 'Requests a display-state change.',
+      'layout-sidebar-state.properties.collapsed.description':
+        'Whether the sidebar is in its collapsed state.',
       'layout-sidebar-trigger-props.properties.action.description':
         'Action shared with its Sidebar or enclosing SidebarProvider.',
+      'layout-sidebar-trigger-props.properties.render.description':
+        'Renders a custom trigger forwarding the provided props and ref.',
       'layout-sidebar-resize-snap.description':
         'Optional magnetic rail and hidden thresholds for resizing.',
       'layout-sidebar-resize-snap.properties.collapse-at.description':
@@ -834,18 +1082,31 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Semantic border. Defaults to subtle for glass, otherwise none.',
       'layout-props.properties.class-name.description':
         'Consumer class applied to the layout container.',
+      'layout-props.properties.min-height.description': 'Minimum height of the layout container.',
+      'layout-props.properties.surface.description':
+        "Surface properties for this region's background and border.",
       'layout-props.properties.children.description':
         'Structural regions rendered in document order.',
       'layout-props.properties.direction.description':
         'Direction in which the direct child regions are arranged.',
       'layout-header-props.properties.class-name.description':
         'Consumer class applied to the header region.',
+      'layout-header-props.properties.height.description':
+        'Header height as a CSS length or pixel number.',
+      'layout-header-props.properties.position.description':
+        'Header positioning relative to the document or viewport.',
+      'layout-header-props.properties.top.description': 'Top offset for a positioned header.',
       'layout-header-props.properties.gap.description':
         'Space between composed logo, content, and actions.',
       'layout-header-props.properties.padding-inline.description':
         'Logical inline padding for the composed header.',
       'layout-header-props.properties.content-align.description':
         'Horizontal alignment of the optional content slot within its available space.',
+      'layout-header-props.properties.logo.description':
+        'Brand content at the start of the header.',
+      'layout-header-props.properties.actions.description': 'Actions at the end of the header.',
+      'layout-header-props.properties.surface.description':
+        "Surface properties for this region's background and border.",
       'layout-lane-props.properties.class-name.description':
         'Consumer class applied to the lane boundary.',
       'layout-lane-props.properties.width.description':
@@ -860,6 +1121,8 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Logical inline inset. Overrides inset on the inline axis.',
       'layout-lane-props.properties.inset-block.description':
         'Logical block inset. Overrides inset on the block axis.',
+      'layout-lane-props.properties.surface.description':
+        "Surface properties for this region's background and border.",
       'layout-lane-props.properties.children.description':
         'Structural children that live within this spatial lane.',
       'layout-lane-props.properties.direction.description':
@@ -868,6 +1131,12 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Expanded width. Defaults to three sizing-80 tokens (240px).',
       'layout-sidebar-props.properties.collapsed-width.description':
         'Rail width. Use numeric 0 with an edge or external trigger to hide the region.',
+      'layout-sidebar-props.properties.collapsible.description':
+        'Enables the built-in sidebar collapse control.',
+      'layout-sidebar-props.properties.header.description':
+        'Content above the sidebar body, optionally derived from its state.',
+      'layout-sidebar-props.properties.footer.description':
+        'Content below the sidebar body, optionally derived from its state.',
       'layout-sidebar-props.properties.trigger.description':
         'Omit for the default button; null hides it. Custom triggers use SidebarTrigger.',
       'layout-sidebar-props.properties.trigger-placement.description':
@@ -885,19 +1154,34 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Opt-in rail/hidden snap thresholds. Expanded min/max bounds still apply only to expanded widths.',
       'layout-sidebar-props.properties.on-resize-end.description':
         'Called on pointer release/cancel or a keyboard resize step.',
+      'layout-sidebar-props.properties.mode.description':
+        'Place the sidebar inline, over the content or floating within its container.',
       'layout-sidebar-props.properties.offset.description':
         "Distance from the containing region's edges in floating mode.",
+      'layout-sidebar-props.properties.side.description': 'Logical edge used to place the sidebar.',
+      'layout-sidebar-props.properties.surface.description':
+        "Surface properties for this region's background and border.",
       'layout-sidebar-props.properties.state.description': 'Controlled display state.',
       'layout-sidebar-props.properties.default-state.description':
         'Initial uncontrolled display state.',
       'layout-sidebar-props.properties.on-state-change.description':
         'Called when the standalone Sidebar requests a state change. Place state control on SidebarProvider when using a shared scope.',
+      'layout-sidebar-props.properties.children.description':
+        'Sidebar content or a function of its current state.',
       'layout-content-props.properties.class-name.description':
         'Consumer class applied to the main content region.',
+      'layout-content-props.properties.padding.description':
+        'Content inset from the spacing scale.',
+      'layout-content-props.properties.scrollable.description':
+        'Lets the content region scroll independently.',
+      'layout-content-props.properties.surface.description':
+        "Surface properties for this region's background and border.",
       'layout-content-props.properties.as.description':
         'Semantic element for a page main region or an embedded content area.',
       'layout-footer-props.properties.class-name.description':
         'Consumer class applied to the footer region.',
+      'layout-footer-props.properties.surface.description':
+        "Surface properties for this region's background and border.",
       'layout-floating-props.properties.placement.description':
         'Logical corner within the nearest Content or Layout.',
       'layout-floating-props.properties.offset.description':
@@ -910,36 +1194,65 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Preferred popup placement; flips and shifts to stay within the viewport.',
       'menu-content-props.properties.offset.description':
         'Distance in pixels between the anchor and popup.',
+      'menu-radio-group-props.properties.value.description':
+        'Controlled value of the selected radio item.',
+      'menu-radio-group-props.properties.default-value.description':
+        'Initial value of the selected radio item.',
+      'menu-radio-group-props.properties.on-value-change.description':
+        'Called with the newly selected radio item value.',
+      'menu-props.properties.size.description': 'Control density for the built-in presentation.',
       'menu-props.properties.open.description': 'Controlled menu visibility.',
       'menu-props.properties.default-open.description': 'Initial visibility in uncontrolled mode.',
       'menu-props.properties.on-open-change.description': 'Called when menu visibility changes.',
       'menu-props.properties.disabled.description': 'Disables opening the menu.',
+      'menu-trigger-props.properties.variant.description': 'Visual style of the built-in button.',
+      'menu-trigger-props.properties.render.description':
+        'Custom trigger forwarding button attributes and ref.',
+      'menu-item-visual-props.properties.icon.description': 'Decorative icon before the label.',
       'menu-item-visual-props.properties.shortcut.description':
         'Display only. No shortcut binding is installed.',
+      'menu-item-visual-props.properties.danger.description': 'Marks a destructive action.',
       'menu-item-props.properties.on-select.description':
         'Cancel selection with event.preventDefault().',
       'menu-item-props.properties.close-on-select.description':
         'Defaults to true for actions and false for checkbox/radio items.',
       'menu-item-props.properties.text-value.description':
         'Search label for rich content. Shortcut display is excluded by UI.',
+      'menu-item-props.properties.icon.description': 'Decorative icon before the label.',
       'menu-item-props.properties.shortcut.description':
         'Display only. No shortcut binding is installed.',
+      'menu-item-props.properties.danger.description': 'Marks a destructive action.',
+      'menu-checkbox-item-props.properties.checked.description':
+        'Controlled check state, including mixed selection.',
+      'menu-checkbox-item-props.properties.default-checked.description':
+        'Initial check state in uncontrolled mode.',
+      'menu-checkbox-item-props.properties.on-checked-change.description':
+        'Called when the user toggles this item.',
       'menu-checkbox-item-props.properties.on-select.description':
         'Cancel selection with event.preventDefault().',
       'menu-checkbox-item-props.properties.close-on-select.description':
         'Defaults to true for actions and false for checkbox/radio items.',
       'menu-checkbox-item-props.properties.text-value.description':
         'Search label for rich content. Shortcut display is excluded by UI.',
+      'menu-checkbox-item-props.properties.icon.description': 'Decorative icon before the label.',
       'menu-checkbox-item-props.properties.shortcut.description':
         'Display only. No shortcut binding is installed.',
+      'menu-checkbox-item-props.properties.danger.description': 'Marks a destructive action.',
+      'menu-radio-item-props.properties.value.description': 'Unique value within the radio group.',
       'menu-radio-item-props.properties.on-select.description':
         'Cancel selection with event.preventDefault().',
       'menu-radio-item-props.properties.close-on-select.description':
         'Defaults to true for actions and false for checkbox/radio items.',
       'menu-radio-item-props.properties.text-value.description':
         'Search label for rich content. Shortcut display is excluded by UI.',
+      'menu-radio-item-props.properties.icon.description': 'Decorative icon before the label.',
       'menu-radio-item-props.properties.shortcut.description':
         'Display only. No shortcut binding is installed.',
+      'menu-radio-item-props.properties.danger.description': 'Marks a destructive action.',
+      'menu-submenu-trigger-props.properties.icon.description': 'Decorative icon before the label.',
+      'menu-submenu-trigger-props.properties.render.description':
+        'Custom trigger forwarding button attributes and ref.',
+      'menu-group-props.properties.label.description': 'Visible group label.',
       'menu-submenu-props.properties.open.description': 'Controlled menu visibility.',
       'menu-submenu-props.properties.default-open.description':
         'Initial visibility in uncontrolled mode.',
@@ -950,13 +1263,22 @@ export const componentsApiEnUS: ApiDescriptionResources = {
   },
   menubar: {
     api: {
+      'menubar-props.properties.size.description': 'Control density for the built-in presentation.',
       'menubar-props.properties.value.description':
         'Value of the open top-level menu; null closes all menus.',
+      'menubar-props.properties.default-value.description':
+        'Initial open top-level menu, or null for none.',
+      'menubar-props.properties.on-value-change.description':
+        'Reports the newly opened menu or null when all close.',
       'menubar-content-props.properties.placement.description':
         'Preferred popup placement; flips and shifts to stay within the viewport.',
       'menubar-content-props.properties.offset.description':
         'Distance in pixels between the anchor and popup.',
+      'menubar-menu-props.properties.value.description':
+        'Identifies this top-level menu in the menubar.',
       'menubar-menu-props.properties.disabled.description': 'Disables opening the menu.',
+      'menubar-trigger-props.properties.render.description':
+        'Custom trigger forwarding button attributes and ref.',
     },
   },
   'navigation-menu': {
@@ -995,8 +1317,12 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Initial expanded state for uncontrolled usage.',
       'navigation-menu-item-props.properties.on-expanded-change.description':
         'Called when nested content expands or collapses.',
+      'navigation-menu-link-props.properties.children.description':
+        'Link label or custom link content.',
       'navigation-menu-link-props.properties.render.description':
         'Render a custom link that forwards all supplied props and its ref.',
+      'navigation-menu-trigger-props.properties.children.description':
+        'Visible label of the submenu trigger.',
       'navigation-menu-trigger-props.properties.indicator.description':
         'Whether to render the disclosure indicator.',
       'navigation-menu-trigger-props.properties.render.description':
@@ -1007,8 +1333,24 @@ export const componentsApiEnUS: ApiDescriptionResources = {
   },
   pagination: {
     api: {
+      'pagination-labels.properties.navigation.description':
+        'Accessible name of the pagination region.',
+      'pagination-labels.properties.previous.description': 'Current one-based page number.',
+      'pagination-labels.properties.next.description': 'Current number of items per page.',
+      'pagination-labels.properties.page.description':
+        'Formats the accessible label of a numbered page button.',
+      'pagination-labels.properties.jump-backward.description':
+        'Label for skipping to earlier pages.',
+      'pagination-labels.properties.jump-forward.description': 'Label for skipping to later pages.',
+      'pagination-labels.properties.page-size.description': 'Label for the page size selector.',
+      'pagination-labels.properties.items-per-page.description': 'Formats a page size option.',
+      'pagination-labels.properties.jump-to.description': 'Label for the page number input.',
+      'pagination-labels.properties.page-unit.description':
+        'Unit displayed next to the page number.',
       'pagination-labels.properties.selected.description':
         'Selection suffix appended to the total when selectedCount is positive.',
+      'pagination-labels.properties.total.description':
+        'Formats the total and the inclusive range of visible rows.',
       'pagination-props.properties.size.description':
         'Density of page items, page-size selection and quick jump.',
       'pagination-props.properties.align.description': 'Alignment within the available width.',
@@ -1016,16 +1358,40 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Enables total, page size and quick jump together. Individual flags take precedence.',
       'pagination-props.properties.selected-count.description':
         'Selected items across pages; appended to the visible total. Omitted or zero hides the suffix.',
+      'pagination-props.properties.show-total.description':
+        'Shows the count or renders a custom summary for the visible range.',
+      'pagination-props.properties.show-size-changer.description': 'Shows the page size selector.',
+      'pagination-props.properties.show-quick-jumper.description':
+        'Shows the input for jumping to a specific page.',
       'pagination-props.properties.page-size-options.description':
         'Positive integer choices; the current page size is always included.',
+      'pagination-props.properties.previous-label.description':
+        'Visible content of the previous page button.',
+      'pagination-props.properties.next-label.description':
+        'Visible content of the next page button.',
       'pagination-props.properties.labels.description':
         'Overrides visible copy and accessible names from LocaleProvider.',
+      'pagination-props.properties.on-change.description':
+        'Reports the requested page and page size together.',
+      'pagination-props.properties.disabled.description': 'Prevents interaction when true.',
+      'pagination-props.properties.page.description': 'Controlled one-based page number.',
+      'pagination-props.properties.total.description': 'Total number of items across all pages.',
+      'pagination-props.properties.default-page.description': 'Initial one-based page number.',
+      'pagination-props.properties.page-size.description': 'Controlled number of items per page.',
+      'pagination-props.properties.default-page-size.description':
+        'Initial number of items per page.',
     },
   },
   popover: {
     api: {
+      'popover-props.properties.open.description': 'Controlled visibility.',
+      'popover-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'popover-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
       'popover-props.properties.trigger.description':
         'Pointer activation. Both modes support keyboard and touch clicks.',
+      'popover-props.properties.disabled.description': 'Prevents interaction when true.',
       'popover-props.properties.anchor.description':
         'Position against the trigger button or the complete root control.',
       'popover-props.properties.auto-focus.description':
@@ -1038,6 +1404,8 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Virgo Button size when no custom render is supplied.',
       'popover-trigger-props.properties.render.description':
         'Supply a button which forwards the provided native props and ref.',
+      'popover-content-props.properties.arrow.description':
+        'Shows a decorative arrow pointing to the trigger.',
       'popover-content-props.properties.placement.description':
         "Logical Start/End alignments follow the trigger's direction.",
       'popover-content-props.properties.offset.description':
@@ -1066,6 +1434,8 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Consumer class applied to the RadioGroup root.',
       'radio-group-props.properties.default-value.description':
         'Initial selected value for uncontrolled usage.',
+      'radio-group-props.properties.children.description':
+        "Radio options sharing the group's selected value.",
       'radio-group-props.properties.value.description': 'Controlled selected value.',
       'radio-group-props.properties.disabled.description': 'Disables every radio in the group.',
       'radio-group-props.properties.name.description':
@@ -1105,6 +1475,8 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Consumer class applied to the segmented-control root.',
       'segmented-control-props.properties.default-value.description':
         'Initial selected value for uncontrolled usage.',
+      'segmented-control-props.properties.children.description':
+        "Radio options sharing the group's selected value.",
       'segmented-control-props.properties.value.description': 'Controlled selected value.',
       'segmented-control-props.properties.disabled.description':
         'Disables every radio in the group.',
@@ -1126,28 +1498,72 @@ export const componentsApiEnUS: ApiDescriptionResources = {
   },
   select: {
     api: {
+      'select-props.properties.children.description':
+        'Trigger and options belonging to this selection.',
+      'select-props.properties.size.description': 'Controlled value matching an option.',
+      'select-props.properties.invalid.description': 'Marks the selection as invalid.',
+      'select-props.properties.class-name.description': 'Class applied to the root container.',
+      'select-props.properties.default-value.description':
+        'Initially selected value in uncontrolled mode.',
       'select-props.properties.id.description': 'Identifier applied to the interactive trigger.',
+      'select-props.properties.value.description': 'Controlled value matching an option.',
+      'select-props.properties.disabled.description': 'Prevents interaction when true.',
+      'select-props.properties.name.description':
+        'Form field name. Multiple selections submit repeated entries.',
       'select-props.properties.read-only.description':
         'Prevents opening or changing selection while remaining focusable.',
+      'select-props.properties.open.description': 'Controlled visibility.',
+      'select-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'select-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
+      'select-props.properties.on-value-change.description':
+        'Called with the value of the newly selected option.',
+      'select-multiple-props.properties.children.description':
+        'Trigger and options belonging to this selection.',
+      'select-multiple-props.properties.size.description':
+        'Control density for the built-in presentation.',
+      'select-multiple-props.properties.invalid.description': 'Marks the selection as invalid.',
+      'select-multiple-props.properties.class-name.description':
+        'Class applied to the root container.',
       'select-multiple-props.properties.default-value.description': 'Initially selected values.',
       'select-multiple-props.properties.id.description':
         'Identifier applied to the interactive trigger.',
       'select-multiple-props.properties.value.description':
         'Controlled selected values; an empty array means no selection.',
+      'select-multiple-props.properties.disabled.description': 'Prevents interaction when true.',
+      'select-multiple-props.properties.name.description':
+        'Form field name. Multiple selections submit repeated entries.',
       'select-multiple-props.properties.read-only.description':
         'Prevents opening or changing selection while remaining focusable.',
+      'select-multiple-props.properties.open.description': 'Controlled visibility.',
+      'select-multiple-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'select-multiple-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
       'select-multiple-props.properties.on-value-change.description':
         'Called when an option is toggled or a selected value is removed.',
+      'select-trigger-props.properties.children.description':
+        'Custom content in place of the selected label.',
+      'select-trigger-props.properties.placeholder.description':
+        'Content displayed when no option is selected.',
       'select-trigger-props.properties.render-value.description':
         'Render the selected value without changing option labels or keyboard behavior.',
       'select-trigger-props.properties.indicator.description':
         'Custom decorative indicator; null hides it.',
       'select-trigger-props.properties.aria-invalid.description':
         'Indicates the entered value does not conform to the format expected by the application.',
+      'select-content-props.properties.children.description': 'Option list displayed in the popup.',
+      'select-content-props.properties.offset.description':
+        'Gap between the trigger and popup in pixels.',
       'select-content-props.properties.placement.description':
         'Preferred placement; flips and shifts at viewport boundaries.',
+      'select-option-props.properties.children.description': 'Label shown for this option.',
       'select-option-props.properties.intent.description':
         'Semantic color for the selected value and removable selected tag; dropdown rows stay neutral.',
+      'select-option-props.properties.value.description': 'Unique identifier for this option.',
+      'select-option-props.properties.disabled.description':
+        'Excludes the option from selection and keyboard navigation.',
     },
   },
   separator: {
@@ -1247,6 +1663,8 @@ export const componentsApiEnUS: ApiDescriptionResources = {
     api: {
       'steps-props.properties.orientation.description': 'Direction of the ordered steps.',
       'steps-item-props.properties.status.description': 'Consumer-owned progress state.',
+      'steps-trigger-props.description':
+        'Uses the text button by default. Icon-only triggers require an accessible name.',
       'steps-trigger-props.properties.children.description':
         "Visible text label for the action.\nIcon rendered as the button's only visible content.",
       'steps-trigger-props.properties.icon-only.description':
@@ -1254,9 +1672,9 @@ export const componentsApiEnUS: ApiDescriptionResources = {
       'steps-trigger-props.properties.shape.description':
         'Icon-only geometry is not available for text buttons.\nGeometry of an icon-only button.',
       'steps-trigger-props.properties.leading-icon.description':
-        'Decorative content rendered before the label.',
+        'Decorative content rendered before the label.\nUnavailable when the child is the only icon.',
       'steps-trigger-props.properties.trailing-icon.description':
-        'Decorative content rendered after the label.',
+        'Decorative content rendered after the label.\nUnavailable when the child is the only icon.',
       'steps-trigger-props.properties.variant.description': 'Visual treatment of the button.',
       'steps-trigger-props.properties.size.description': 'Visual size of the button.',
       'steps-trigger-props.properties.aria-label.description':
@@ -1269,6 +1687,8 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Existing Radius Foundation keys; kept lightweight for UI consumers.',
       'surface-background.description':
         'Decorative backgrounds only. Use an img element for meaningful image content.',
+      'surface-background.properties.type.description':
+        'Choose a CSS color, gradient or decorative image.',
       'surface-props.properties.tone.description': 'Semantic surface color.',
       'surface-props.properties.material.description':
         'Surface treatment, independent of tone and background.',
@@ -1368,6 +1788,9 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Cumulative widths of preceding pinned columns at the same edge, in pixels.',
       'table-row-props.properties.selected.description':
         'Consumer-owned selected appearance; does not add grid selection semantics.',
+      'table-filter-option.properties.value.description': 'Unique value of the filter option.',
+      'table-filter-option.properties.label.description': 'Displayed label for this filter option.',
+      'table-filter-option.properties.disabled.description': 'Prevents interaction when true.',
       'table-filter-props.properties.tooltip.description':
         'Tooltip content. Defaults to the generic localized Filter label; false hides the hint.',
       'table-filter-props.properties.size.description':
@@ -1426,6 +1849,7 @@ export const componentsApiEnUS: ApiDescriptionResources = {
       'tabs-props.properties.class-name.description': 'Consumer class applied to the Tabs root.',
       'tabs-props.properties.default-value.description':
         'Initial active tab value for uncontrolled usage.',
+      'tabs-props.properties.children.description': 'Tab controls and the panels they activate.',
       'tabs-props.properties.value.description': 'Controlled active tab value.',
       'tabs-props.properties.on-value-change.description':
         'Called whenever the active tab changes.',
@@ -1497,18 +1921,32 @@ export const componentsApiEnUS: ApiDescriptionResources = {
   },
   toast: {
     api: {
+      'toast-provider-props.properties.children.description':
+        'Notifications and viewport sharing this provider.',
       'toast-provider-props.properties.hotkey.description':
         'Keyboard shortcut that moves focus into the toast viewport.',
+      'toast-props.properties.intent.description': 'Semantic status used for the icon and accent.',
       'toast-props.properties.appearance.description':
         'Panel notification or compact, content-sized feedback.',
       'toast-props.properties.icon.description': 'Overrides the status icon. Use false to hide it.',
+      'toast-props.properties.open.description': 'Controlled visibility.',
+      'toast-props.properties.default-open.description': 'Initial visibility when open is omitted.',
+      'toast-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
       'toast-props.properties.duration.description':
         'Auto-dismiss delay in milliseconds. Use 0 to keep the toast open.',
       'toast-props.properties.priority.description': 'Announcement priority.',
+      'toast-root-props.properties.intent.description':
+        'Semantic status used for the icon and accent.',
       'toast-root-props.properties.appearance.description':
         'Panel notification or compact, content-sized feedback.',
       'toast-root-props.properties.icon.description':
         'Overrides the status icon. Use false to hide it.',
+      'toast-root-props.properties.open.description': 'Controlled visibility.',
+      'toast-root-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'toast-root-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
       'toast-root-props.properties.duration.description':
         'Auto-dismiss delay in milliseconds. Use 0 to keep the toast open.',
       'toast-root-props.properties.priority.description': 'Announcement priority.',
@@ -1518,6 +1956,8 @@ export const componentsApiEnUS: ApiDescriptionResources = {
         'Render a custom button while forwarding the supplied props and ref.',
       'toast-viewport-props.properties.portal.description':
         'Places notifications outside clipping and isolated page layouts, preserving theme and direction. Set false for an inline viewport.',
+      'toast-viewport-props.properties.placement.description':
+        'Location of the notification stack within the viewport.',
     },
   },
   toolbar: {
@@ -1541,23 +1981,41 @@ export const componentsApiEnUS: ApiDescriptionResources = {
     api: {
       'tooltip-props.properties.anchor-ref.description':
         'External anchor for controlled tooltips on existing elements; the consumer handles hover and focus.',
+      'tooltip-props.properties.open.description': 'Controlled visibility.',
+      'tooltip-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'tooltip-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
+      'tooltip-props.properties.disabled.description': 'Prevents interaction when true.',
       'tooltip-props.properties.open-delay.description':
         'Hover delay in milliseconds; keyboard focus opens immediately.',
       'tooltip-props.properties.close-on-click.description':
         'Dismiss on activation. Set false to keep dynamic feedback open while hover or keyboard focus remains.',
       'tooltip-props.properties.smooth-transition.description':
         'Smooth handoff between opted-in tooltips; ordinary tooltips keep their own delay and fade.',
+      'tooltip-provider-props.properties.children.description':
+        'Tooltips sharing these presentation defaults.',
       'tooltip-provider-props.properties.size.description':
         'Default content density for descendant tooltips, including built-in control hints.',
       'tooltip-provider-props.properties.arrow.description':
         'Default arrow visibility for descendant tooltips.',
+      'tooltip-trigger-props.properties.variant.description':
+        'Visual style of the built-in button.',
+      'tooltip-trigger-props.properties.size.description':
+        'Control density for the built-in presentation.',
       'tooltip-trigger-props.properties.render.description':
         'Forward all supplied props and ref to a native button.',
       'tooltip-content-props.properties.size.description':
         "Content density, independent of Tooltip.Trigger's button size.",
+      'tooltip-content-props.properties.arrow.description':
+        'Shows a decorative arrow pointing to the trigger.',
       'tooltip-content-props.properties.tone.description': 'Theme-aware semantic color.',
       'tooltip-content-props.properties.anchor-ref.description':
         'Optional positioning anchor; hover, focus and accessible description remain on the trigger.',
+      'tooltip-content-props.properties.placement.description':
+        'Preferred side and alignment of the tooltip.',
+      'tooltip-content-props.properties.offset.description':
+        'Gap between the trigger and popup in pixels.',
     },
   },
   tree: {
@@ -1796,6 +2254,20 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
   },
   calendar: {
     api: {
+      'calendar-header-render-props.properties.month.description':
+        'Displayed month in YYYY-MM format.',
+      'calendar-header-render-props.properties.mode.description':
+        'Whether the panel shows days or a year of months.',
+      'calendar-header-render-props.properties.disabled.description':
+        'Prevents interaction when true.',
+      'calendar-header-render-props.properties.min-month.description':
+        'Earliest month available to the header.',
+      'calendar-header-render-props.properties.max-month.description':
+        'Latest month available to the header.',
+      'calendar-header-render-props.properties.on-month-change.description':
+        'Requests navigation to a YYYY-MM month without selecting a date.',
+      'calendar-header-render-props.properties.on-mode-change.description':
+        'Requests a switch between the day and month grids.',
       'calendar-props.properties.value.description':
         'Selected civil date in YYYY-MM-DD form; empty means no selection.',
       'calendar-props.properties.default-value.description': 'Initial selected civil date.',
@@ -1871,6 +2343,19 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
         'Consumer-owned validation state; Field never validates data.',
       'field-control-props.properties.render.description':
         "Render a custom control with the field's semantic attributes.",
+      'field-control-attributes.properties.id.description':
+        'Control identifier associated with the label.',
+      'field-control-attributes.properties.disabled.description': 'Prevents interaction when true.',
+      'field-control-attributes.properties.read-only.description':
+        'Whether the field prevents edits while allowing focus.',
+      'field-control-attributes.properties.required.description':
+        'Whether a value is required for submission.',
+      'field-control-attributes.properties.aria-describedby.description':
+        'Space-separated IDs of descriptions and feedback.',
+      'field-control-attributes.properties.aria-invalid.description':
+        'Exposes the validation state to assistive technology.',
+      'field-control-attributes.properties.aria-required.description':
+        'Announces that the control requires a value.',
     },
   },
   table: {
@@ -1956,6 +2441,8 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
   },
   accordion: {
     api: {
+      'accordion-single-props.properties.type.description':
+        'Use single for one open item or multiple for an array of open values.',
       'accordion-single-props.properties.value.description':
         'Controlled open item value. Use an empty string when every item is closed.',
       'accordion-single-props.properties.default-value.description':
@@ -1964,6 +2451,8 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
         'Called when the open item changes.',
       'accordion-single-props.properties.heading-level.description':
         'Heading level exposed by every item header.',
+      'accordion-multiple-props.properties.type.description':
+        'Use single for one open item or multiple for an array of open values.',
       'accordion-multiple-props.properties.value.description': 'Controlled open item values.',
       'accordion-multiple-props.properties.default-value.description':
         'Initially open item values for uncontrolled usage.',
@@ -1971,6 +2460,8 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
         'Called when the open items change.',
       'accordion-multiple-props.properties.heading-level.description':
         'Heading level exposed by every item header.',
+      'accordion-props.properties.type.description':
+        'Use single for one open item or multiple for an array of open values.',
       'accordion-props.properties.value.description':
         'Controlled open item value. Use an empty string when every item is closed.\nControlled open item values.',
       'accordion-props.properties.default-value.description':
@@ -1979,6 +2470,8 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
         'Called when the open item changes.\nCalled when the open items change.',
       'accordion-props.properties.heading-level.description':
         'Heading level exposed by every item header.',
+      'accordion-root-props.properties.type.description':
+        'Use single for one open item or multiple for an array of open values.',
       'accordion-root-props.properties.value.description':
         'Controlled open item value. Use an empty string when every item is closed.\nControlled open item values.',
       'accordion-root-props.properties.default-value.description':
@@ -2005,11 +2498,16 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
         'Router adapter; forward all attributes, children and ref to a native link.',
       'breadcrumb-link-item-props.properties.href.description': 'Native link destination.',
       'breadcrumb-link-item-props.properties.children.description': 'Visible item content.',
+      'breadcrumb-current-item-props.properties.href.description':
+        'Omit the link destination for the current page.',
+      'breadcrumb-current-item-props.properties.render.description':
+        'The current page uses a noninteractive label.',
       'breadcrumb-current-item-props.properties.children.description':
         'Visible current-page content.',
       'breadcrumb-item-props.properties.render.description':
-        'Router adapter; forward all attributes, children and ref to a native link.',
-      'breadcrumb-item-props.properties.href.description': 'Native link destination.',
+        'Router adapter; forward all attributes, children and ref to a native link.\nThe current page uses a noninteractive label.',
+      'breadcrumb-item-props.properties.href.description':
+        'Native link destination.\nOmit the link destination for the current page.',
       'breadcrumb-item-props.properties.children.description':
         'Visible item content.\nVisible current-page content.',
     },
@@ -2033,6 +2531,8 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
         'Shared native name forwarded to grouped checkboxes.',
       'checkbox-group-props.properties.disabled.description':
         'Disables every checkbox in the group.',
+      'checkbox-group-props.properties.children.description':
+        "Checkboxes sharing the group's selected values.",
     },
   },
   carousel: {
@@ -2054,6 +2554,21 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
       'carousel-props.properties.layout.description':
         'Paged navigation or fully accessible stacked content.',
       'carousel-item-props.properties.index.description': 'Zero-based position of this slide.',
+      'carousel-state.properties.index.description': 'Current zero-based slide index.',
+      'carousel-state.properties.count.description': 'Number of slides in this carousel.',
+      'carousel-state.properties.layout.description': 'Resolved paged or stacked presentation.',
+      'carousel-state.properties.can-previous.description':
+        'Whether backward navigation is available.',
+      'carousel-state.properties.can-next.description': 'Whether forward navigation is available.',
+      'carousel-state.properties.auto-play.description':
+        'Whether automatic advancement was requested.',
+      'carousel-state.properties.playing.description':
+        'Whether the carousel is currently advancing automatically.',
+      'carousel-state.properties.paused.description': 'Whether automatic playback has been paused.',
+      'carousel-state.properties.set-paused.description': 'Pauses or resumes automatic playback.',
+      'carousel-state.properties.go-to.description': 'Navigates to a zero-based slide index.',
+      'carousel-state.properties.previous.description': 'Requests the previous slide.',
+      'carousel-state.properties.next.description': 'Requests the next slide.',
     },
   },
   collapsible: {
@@ -2076,10 +2591,47 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
   },
   command: {
     api: {
+      'command-props.properties.search.description':
+        'Controlled search text, separate from the highlighted command.',
+      'command-props.properties.default-search.description':
+        'Initial search text in uncontrolled mode.',
+      'command-props.properties.on-search-change.description':
+        'Called when the user edits the query.',
+      'command-props.properties.value.description': 'Controlled value of the highlighted command.',
+      'command-props.properties.default-value.description': 'Initially highlighted command value.',
+      'command-props.properties.on-value-change.description':
+        'Reports highlight changes. Use Item.onSelect to execute an action.',
       'command-props.properties.should-filter.description':
         'Disable built-in filtering while retaining the collection and keyboard protocol.',
+      'command-props.properties.filter.description':
+        'Returns whether a command matches the search text and keywords.',
+      'command-root-props.properties.search.description':
+        'Controlled search text, separate from the highlighted command.',
+      'command-root-props.properties.default-search.description':
+        'Initial search text in uncontrolled mode.',
+      'command-root-props.properties.on-search-change.description':
+        'Called when the user edits the query.',
+      'command-root-props.properties.value.description':
+        'Controlled value of the highlighted command.',
+      'command-root-props.properties.default-value.description':
+        'Initially highlighted command value.',
+      'command-root-props.properties.on-value-change.description':
+        'Reports highlight changes. Use Item.onSelect to execute an action.',
       'command-root-props.properties.should-filter.description':
         'Disable built-in filtering while retaining the collection and keyboard protocol.',
+      'command-root-props.properties.filter.description':
+        'Returns whether a command matches the search text and keywords.',
+      'command-group-props.properties.heading.description':
+        'Visible heading identifying this command group.',
+      'command-item-props.properties.value.description':
+        'Unique key used to highlight and execute this command.',
+      'command-item-props.properties.keywords.description':
+        'Additional search terms for this command.',
+      'command-item-props.properties.disabled.description': 'Prevents interaction when true.',
+      'command-item-props.properties.text-value.description':
+        'Plain search label for commands with rich content.',
+      'command-item-props.properties.on-select.description':
+        'Runs when the user activates this command by keyboard or pointer.',
     },
   },
   'context-menu': {
@@ -2104,18 +2656,39 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
   },
   cursor: {
     api: {
+      'cursor-snapshot.properties.x.description': 'Horizontal pointer coordinate in CSS pixels.',
+      'cursor-snapshot.properties.y.description': 'Vertical pointer coordinate in CSS pixels.',
+      'cursor-snapshot.properties.active.description':
+        'Whether this scope currently owns pointer feedback.',
+      'cursor-snapshot.properties.visible.description':
+        'Whether the cursor visual is currently visible.',
+      'cursor-snapshot.properties.pointer-type.description':
+        'Pointer device type from the pointer event.',
+      'cursor-snapshot.properties.buttons.description': 'Bit mask of pressed pointer buttons.',
       'cursor-follow-options.properties.tooltip.description':
         'Let descendant Tooltips follow mouse hover. Keyboard focus stays element anchored.',
       'cursor-pointer.properties.get-snapshot.description':
         'Stable external store. Subscribe in an effect for frame-coalesced updates without React renders.',
+      'cursor-pointer.properties.subscribe.description':
+        'Subscribes to pointer snapshots and returns an unsubscribe function.',
       'cursor-pointer.properties.reset.description':
         'Hide/reset all pointer feedback, for example before a client-side navigation.',
+      'cursor-pointer.properties.follow.description': 'Controls which overlays follow the pointer.',
+      'cursor-pointer.properties.scope-ref.description':
+        'Reference to the element enclosing this pointer scope.',
+      'cursor-provider-props.properties.cursor.description':
+        'Custom visual rendered at the pointer position.',
+      'cursor-provider-props.properties.follow.description':
+        'Controls which overlays follow the pointer.',
+      'cursor-provider-props.properties.disabled.description': 'Prevents interaction when true.',
       'cursor-provider-props.properties.reset-key.description':
         "Changing this value resets feedback; pass your router's location key for SPA navigation.",
       'cursor-provider-props.properties.hotspot.description':
         'Pixel coordinate within the custom visual that coincides with the pointer.',
       'cursor-provider-props.properties.visual-class-name.description':
         'Class for the portalled, non-interactive visual layer.',
+      'cursor-follower-props.properties.placement.description':
+        'Preferred side and alignment relative to the pointer.',
       'cursor-follower-props.properties.offset.description': 'Gap from the pointer, in pixels.',
       'cursor-follower-props.properties.offset-x.description':
         'Horizontal anchor adjustment, in pixels.',
@@ -2123,12 +2696,32 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
   },
   dialog: {
     api: {
+      'dialog-props.properties.open.description': 'Controlled visibility.',
+      'dialog-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'dialog-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
       'dialog-props.properties.modal.description':
         'Prevent interaction with content outside the dialog while open.',
+      'dialog-root-props.properties.open.description': 'Controlled visibility.',
+      'dialog-root-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'dialog-root-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
       'dialog-root-props.properties.modal.description':
         'Prevent interaction with content outside the dialog while open.',
       'dialog-trigger-props.properties.render.description':
         'Render a custom button that forwards all supplied props and its ref.',
+      'dialog-portal-props.properties.children.description':
+        'Overlay and content mounted in the portal container.',
+      'dialog-content-props.properties.on-open-auto-focus.description':
+        'Prevent the default event to choose the initial focus target.',
+      'dialog-content-props.properties.on-close-auto-focus.description':
+        'Prevent the default event to manage focus restoration yourself.',
+      'dialog-content-props.properties.on-escape-key-down.description':
+        'Prevent the default event to keep the dialog open on Escape.',
+      'dialog-content-props.properties.on-pointer-down-outside.description':
+        'Prevent the default event to ignore an outside press.',
       'dialog-close-props.properties.render.description':
         'Render a custom button that forwards all supplied props and its ref.',
     },
@@ -2142,11 +2735,22 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
       'dock-placement.properties.edge.description': 'Edge of the containing Dock.Boundary.',
       'dock-placement.properties.position.description':
         'Normalized position along the active edge, from 0 to 1.',
+      'dock-state.properties.placement.description': 'Current edge and position along that edge.',
+      'dock-state.properties.orientation.description':
+        'Direction of the dock along the selected edge.',
+      'dock-state.properties.dragging.description': 'Whether a drag is in progress.',
+      'dock-state.properties.locked.description': 'Whether moving the dock is locked.',
+      'dock-state.properties.pinned.description': 'Whether the dock is pinned to the viewport.',
+      'dock-state.properties.set-locked.description': 'Requests a change to the movement lock.',
+      'dock-state.properties.set-pinned.description': 'Requests pinning or unpinning the dock.',
+      'dock-state.properties.set-placement.description': 'Requests a new edge and position.',
       'dock-root-props.properties.placement.description': 'Controlled edge placement.',
       'dock-root-props.properties.default-placement.description':
         'Controlled placement owns initialization.\nInitial placement when no persisted value exists.',
       'dock-root-props.properties.persist.description':
         'Persistence belongs to the external state owner in controlled mode.\nPersist uncontrolled placement across reloads using browser storage.',
+      'dock-root-props.properties.children.description':
+        'Content or a render function receiving the dock state and actions.',
       'dock-root-props.properties.on-placement-change.description':
         'Called whenever pointer or keyboard interaction changes placement.',
       'dock-root-props.properties.allowed-edges.description':
@@ -2159,10 +2763,14 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
         'Prevents pointer and keyboard movement without changing positioning mode.',
       'dock-root-props.properties.default-locked.description':
         'Initial uncontrolled movement lock.',
+      'dock-root-props.properties.on-locked-change.description':
+        'Reports changes to the movement lock.',
       'dock-root-props.properties.pinned.description':
         'Fixes the current docking frame in the viewport without jumping; movement remains enabled unless locked or disabled.',
       'dock-root-props.properties.default-pinned.description':
         'Initial uncontrolled fixed positioning.',
+      'dock-root-props.properties.on-pinned-change.description':
+        'Reports changes to viewport pinning.',
       'dock-handle-props.properties.position.description':
         'Logical position of the movement handle within Dock.Root.',
     },
@@ -2171,10 +2779,18 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
     api: {
       'dropdown-props.properties.trigger.description':
         'Pointer activation; keyboard and touch activation work in both modes.',
+      'dropdown-props.properties.open.description': 'Controlled visibility.',
+      'dropdown-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'dropdown-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
+      'dropdown-props.properties.disabled.description': 'Prevents interaction when true.',
       'dropdown-trigger-props.properties.render.description':
         'Render a custom button that forwards all supplied props and its ref.',
       'dropdown-content-props.properties.placement.description':
         'Preferred physical placement; flips and shifts at viewport edges.',
+      'dropdown-content-props.properties.offset.description':
+        'Gap between the trigger and popup in pixels.',
       'dropdown-item-props.properties.checked.description':
         'Supplying checked turns the item into a menuitemradio.',
       'dropdown-item-props.properties.on-select.description':
@@ -2206,6 +2822,8 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
         'Distinct expanded, icon-rail and fully hidden Sidebar states.',
       'layout-sidebar-state.properties.state.description': 'Current resolved display state.',
       'layout-sidebar-state.properties.set-state.description': 'Requests a display-state change.',
+      'layout-sidebar-state.properties.collapsed.description':
+        'Whether the sidebar is in its collapsed state.',
       'layout-sidebar-provider-props.description':
         'Shared state and external trigger scope for one Sidebar. Provider state takes precedence over nested Sidebar state props.',
       'layout-sidebar-provider-props.properties.id.description':
@@ -2223,14 +2841,24 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
         'Initial uncontrolled display state.',
       'layout-sidebar-props.properties.on-state-change.description':
         'Called when the standalone Sidebar requests a state change. Place state control on SidebarProvider when using a shared scope.',
+      'layout-sidebar-props.properties.children.description':
+        'Sidebar content or a function of its current state.',
       'layout-sidebar-trigger-props.properties.action.description':
         'Action shared with its Sidebar or enclosing SidebarProvider.',
+      'layout-sidebar-trigger-props.properties.render.description':
+        'Renders a custom trigger forwarding the provided props and ref.',
       'layout-content-props.properties.as.description':
         'Semantic element for a page main region or an embedded content area.',
     },
   },
   menu: {
     api: {
+      'menu-checkbox-item-props.properties.checked.description':
+        'Controlled check state, including mixed selection.',
+      'menu-checkbox-item-props.properties.default-checked.description':
+        'Initial check state in uncontrolled mode.',
+      'menu-checkbox-item-props.properties.on-checked-change.description':
+        'Called when the user toggles this item.',
       'menu-checkbox-item-props.properties.on-select.description':
         'Cancel selection with event.preventDefault().',
       'menu-checkbox-item-props.properties.close-on-select.description':
@@ -2251,6 +2879,13 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
       'menu-props.properties.default-open.description': 'Initial visibility in uncontrolled mode.',
       'menu-props.properties.on-open-change.description': 'Called when menu visibility changes.',
       'menu-props.properties.disabled.description': 'Disables opening the menu.',
+      'menu-radio-group-props.properties.value.description':
+        'Controlled value of the selected radio item.',
+      'menu-radio-group-props.properties.default-value.description':
+        'Initial value of the selected radio item.',
+      'menu-radio-group-props.properties.on-value-change.description':
+        'Called with the newly selected radio item value.',
+      'menu-radio-item-props.properties.value.description': 'Unique value within the radio group.',
       'menu-radio-item-props.properties.on-select.description':
         'Cancel selection with event.preventDefault().',
       'menu-radio-item-props.properties.close-on-select.description':
@@ -2263,6 +2898,8 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
       'menu-submenu-props.properties.on-open-change.description':
         'Called when menu visibility changes.',
       'menu-submenu-props.properties.disabled.description': 'Disables opening the menu.',
+      'menu-trigger-props.properties.render.description':
+        'Custom trigger forwarding button attributes and ref.',
     },
   },
   menubar: {
@@ -2271,9 +2908,17 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
         'Preferred popup placement; flips and shifts to stay within the viewport.',
       'menubar-content-props.properties.offset.description':
         'Distance in pixels between the anchor and popup.',
+      'menubar-menu-props.properties.value.description':
+        'Identifies this top-level menu in the menubar.',
       'menubar-menu-props.properties.disabled.description': 'Disables opening the menu.',
       'menubar-props.properties.value.description':
         'Value of the open top-level menu; null closes all menus.',
+      'menubar-props.properties.default-value.description':
+        'Initial open top-level menu, or null for none.',
+      'menubar-props.properties.on-value-change.description':
+        'Reports the newly opened menu or null when all close.',
+      'menubar-trigger-props.properties.render.description':
+        'Custom trigger forwarding button attributes and ref.',
     },
   },
   'navigation-menu': {
@@ -2314,16 +2959,45 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
   },
   pagination: {
     api: {
+      'pagination-state.properties.page.description': 'Current one-based page number.',
+      'pagination-state.properties.page-size.description': 'Current number of items per page.',
+      'pagination-state.properties.page-count.description': 'Number of available pages.',
+      'pagination-state.properties.total.description': 'Total number of items across all pages.',
+      'pagination-state.properties.range.description':
+        'Inclusive first and last row numbers, or [0, 0] when empty.',
+      'pagination-state.properties.items.description':
+        'Visible page numbers and ellipsis markers in display order.',
+      'pagination-state.properties.disabled.description': 'Prevents interaction when true.',
+      'pagination-state.properties.set-page.description': 'Requests a one-based page number.',
       'pagination-state.properties.set-page-size.description':
         'Changes the page size and returns to page one in one change notification.',
+      'pagination-props.properties.total.description': 'Total number of items across all pages.',
+      'pagination-props.properties.page.description': 'Controlled one-based page number.',
+      'pagination-props.properties.default-page.description': 'Initial one-based page number.',
+      'pagination-props.properties.page-size.description': 'Controlled number of items per page.',
+      'pagination-props.properties.default-page-size.description':
+        'Initial number of items per page.',
+      'pagination-props.properties.on-change.description':
+        'Reports the requested page and page size together.',
+      'pagination-props.properties.disabled.description': 'Prevents interaction when true.',
+      'pagination-props.properties.children.description':
+        'Pagination controls or a render function receiving the current state.',
+      'pagination-item-props.properties.page.description':
+        'Destination page number for this action.',
       'pagination-item-props.properties.current.description':
         'Only numbered items represent the current page, not previous/next or jump actions.',
     },
   },
   popover: {
     api: {
+      'popover-props.properties.open.description': 'Controlled visibility.',
+      'popover-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'popover-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
       'popover-props.properties.trigger.description':
         'Pointer activation. Both modes support keyboard and touch clicks.',
+      'popover-props.properties.disabled.description': 'Prevents interaction when true.',
       'popover-props.properties.anchor.description':
         'Position against the trigger button or the complete root control.',
       'popover-props.properties.auto-focus.description':
@@ -2349,13 +3023,34 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
         'Shared native name forwarded to grouped radio inputs.',
       'radio-group-props.properties.disabled.description': 'Disables every radio in the group.',
       'radio-group-props.properties.orientation.description': 'Layout orientation for the group.',
+      'radio-group-props.properties.children.description':
+        "Radio options sharing the group's selected value.",
     },
   },
   select: {
     api: {
+      'select-state.properties.multiple.description':
+        'Distinguishes single selection from an array of selected values.',
+      'select-state.properties.value.description':
+        'Current selection. A single selection can be empty.',
+      'select-props.properties.children.description':
+        'Trigger and options belonging to this selection.',
       'select-props.properties.id.description': 'Identifier applied to the interactive trigger.',
+      'select-props.properties.value.description': 'Controlled value matching an option.',
+      'select-props.properties.default-value.description':
+        'Initially selected value in uncontrolled mode.',
+      'select-props.properties.on-value-change.description':
+        'Called with the value of the newly selected option.',
+      'select-props.properties.open.description': 'Controlled visibility.',
+      'select-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'select-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
+      'select-props.properties.disabled.description': 'Prevents interaction when true.',
       'select-props.properties.read-only.description':
         'Prevents opening or changing selection while remaining focusable.',
+      'select-props.properties.name.description':
+        'Form field name. Multiple selections submit repeated entries.',
       'select-multiple-props.properties.value.description':
         'Controlled selected values; an empty array means no selection.',
       'select-multiple-props.properties.default-value.description': 'Initially selected values.',
@@ -2363,12 +3058,27 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
         'Called when an option is toggled or a selected value is removed.',
       'select-multiple-props.properties.id.description':
         'Identifier applied to the interactive trigger.',
+      'select-multiple-props.properties.children.description':
+        'Trigger and options belonging to this selection.',
+      'select-multiple-props.properties.disabled.description': 'Prevents interaction when true.',
+      'select-multiple-props.properties.name.description':
+        'Form field name. Multiple selections submit repeated entries.',
       'select-multiple-props.properties.read-only.description':
         'Prevents opening or changing selection while remaining focusable.',
+      'select-multiple-props.properties.open.description': 'Controlled visibility.',
+      'select-multiple-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'select-multiple-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
       'select-remove-props.properties.value.description':
         'Selected value to remove; returns focus to the trigger.',
       'select-content-props.properties.placement.description':
         'Preferred placement; flips and shifts at viewport boundaries.',
+      'select-content-props.properties.offset.description':
+        'Gap between the trigger and popup in pixels.',
+      'select-option-props.properties.value.description': 'Unique identifier for this option.',
+      'select-option-props.properties.disabled.description':
+        'Excludes the option from selection and keyboard navigation.',
     },
   },
   switch: {
@@ -2379,6 +3089,7 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
   },
   tabs: {
     api: {
+      'tabs-props.properties.children.description': 'Tab controls and the panels they activate.',
       'tabs-props.properties.value.description': 'Controlled active tab value.',
       'tabs-props.properties.default-value.description':
         'Initial active tab value for uncontrolled usage.',
@@ -2390,11 +3101,22 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
   },
   toast: {
     api: {
+      'toast-provider-props.properties.children.description':
+        'Notifications and viewport sharing this provider.',
       'toast-provider-props.properties.hotkey.description':
         'Keyboard shortcut that moves focus into the toast viewport.',
+      'toast-props.properties.open.description': 'Controlled visibility.',
+      'toast-props.properties.default-open.description': 'Initial visibility when open is omitted.',
+      'toast-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
       'toast-props.properties.duration.description':
         'Auto-dismiss delay in milliseconds. Use 0 to keep the toast open.',
       'toast-props.properties.priority.description': 'Announcement priority.',
+      'toast-root-props.properties.open.description': 'Controlled visibility.',
+      'toast-root-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'toast-root-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
       'toast-root-props.properties.duration.description':
         'Auto-dismiss delay in milliseconds. Use 0 to keep the toast open.',
       'toast-root-props.properties.priority.description': 'Announcement priority.',
@@ -2410,6 +3132,12 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
     api: {
       'tooltip-props.properties.anchor-ref.description':
         'External anchor for controlled tooltips on existing elements; the consumer handles hover and focus.',
+      'tooltip-props.properties.open.description': 'Controlled visibility.',
+      'tooltip-props.properties.default-open.description':
+        'Initial visibility when open is omitted.',
+      'tooltip-props.properties.on-open-change.description':
+        'Called when the component requests a visibility change.',
+      'tooltip-props.properties.disabled.description': 'Prevents interaction when true.',
       'tooltip-props.properties.open-delay.description':
         'Hover delay in milliseconds; keyboard focus opens immediately.',
       'tooltip-props.properties.close-on-click.description':
@@ -2420,6 +3148,10 @@ export const primitivesApiEnUS: ApiDescriptionResources = {
         'Forward all supplied props and ref to a native button.',
       'tooltip-content-props.properties.anchor-ref.description':
         'Optional positioning anchor; hover, focus and accessible description remain on the trigger.',
+      'tooltip-content-props.properties.placement.description':
+        'Preferred side and alignment of the tooltip.',
+      'tooltip-content-props.properties.offset.description':
+        'Gap between the trigger and popup in pixels.',
     },
   },
 };

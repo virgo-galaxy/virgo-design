@@ -29,16 +29,28 @@ export interface CarouselItemProps extends HTMLAttributes<HTMLDivElement> {
   index: number;
 }
 export interface CarouselState {
+  /** Current zero-based slide index. */
   index: number;
+  /** Number of slides in this carousel. */
   count: number;
+  /** Resolved paged or stacked presentation. */
   layout: 'paged' | 'stacked';
+  /** Whether backward navigation is available. */
   canPrevious: boolean;
+  /** Whether forward navigation is available. */
   canNext: boolean;
+  /** Whether automatic advancement was requested. */
   autoPlay: boolean;
+  /** Whether the carousel is currently advancing automatically. */
   playing: boolean;
+  /** Whether automatic playback has been paused. */
   paused: boolean;
+  /** Pauses or resumes automatic playback. */
   setPaused: (paused: boolean) => void;
+  /** Navigates to a zero-based slide index. */
   goTo: (index: number) => void;
+  /** Requests the previous slide. */
   previous: () => void;
+  /** Requests the next slide. */
   next: () => void;
 }

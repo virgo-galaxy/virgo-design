@@ -27,7 +27,9 @@ export interface BreadcrumbCurrentItemProps extends Omit<
   HTMLAttributes<HTMLSpanElement>,
   'children'
 > {
+  /** Omit the link destination for the current page. */
   href?: undefined;
+  /** The current page uses a noninteractive label. */
   render?: never;
 
   /** Visible current-page content. */

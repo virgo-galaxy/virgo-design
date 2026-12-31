@@ -2,6 +2,10 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const layoutApiZhCN = {
   api: {
+    'layout-sidebar-state.properties.collapsed.description': '侧栏当前是否处于折叠状态。',
+    'layout-sidebar-props.properties.children.description': '侧栏内容或接收当前状态的渲染函数。',
+    'layout-sidebar-trigger-props.properties.render.description':
+      '自定义触发器，需转发提供的属性和引用。',
     'layout-sidebar-display-state.description': '侧栏的展开、图标栏与完全隐藏三种独立状态。',
     'layout-sidebar-state.properties.state.description': '当前解析后的显示状态。',
     'layout-sidebar-state.properties.set-state.description': '请求改变显示状态。',

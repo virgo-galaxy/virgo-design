@@ -28,6 +28,7 @@ export interface LayoutSidebarState {
   state: LayoutSidebarDisplayState;
   /** Requests a display-state change. */
   setState: (state: LayoutSidebarDisplayState) => void;
+  /** Whether the sidebar is in its collapsed state. */
   collapsed: boolean;
 }
 
@@ -52,12 +53,14 @@ export interface LayoutSidebarProps extends Omit<HTMLAttributes<HTMLElement>, 'c
   defaultState?: LayoutSidebarDisplayState;
   /** Called when the standalone Sidebar requests a state change. Place state control on SidebarProvider when using a shared scope. */
   onStateChange?: (state: LayoutSidebarDisplayState) => void;
+  /** Sidebar content or a function of its current state. */
   children?: ReactNode | ((state: LayoutSidebarState) => ReactNode);
 }
 
 export interface LayoutSidebarTriggerProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Action shared with its Sidebar or enclosing SidebarProvider. @default 'toggle' */
   action?: 'toggle' | 'expand' | 'collapse' | 'hide';
+  /** Renders a custom trigger forwarding the provided props and ref. */
   render?: (
     props: ButtonHTMLAttributes<HTMLButtonElement> & { ref: Ref<HTMLButtonElement> },
   ) => ReactElement;

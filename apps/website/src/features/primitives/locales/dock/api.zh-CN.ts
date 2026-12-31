@@ -2,6 +2,17 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const dockApiZhCN = {
   api: {
+    'dock-state.properties.placement.description': '当前停靠边及沿边位置。',
+    'dock-state.properties.orientation.description': '停靠栏沿所选边的排列方向。',
+    'dock-state.properties.dragging.description': '是否正在拖动。',
+    'dock-state.properties.locked.description': '是否锁定停靠栏的位置。',
+    'dock-state.properties.pinned.description': '是否固定到视口。',
+    'dock-state.properties.set-locked.description': '请求更改移动锁定状态。',
+    'dock-state.properties.set-pinned.description': '请求固定或取消固定停靠栏。',
+    'dock-state.properties.set-placement.description': '请求更改停靠边与位置。',
+    'dock-root-props.properties.children.description': '内容或接收停靠状态和操作的渲染函数。',
+    'dock-root-props.properties.on-locked-change.description': '移动锁定状态变化时调用。',
+    'dock-root-props.properties.on-pinned-change.description': '视口固定状态变化时调用。',
     'dock-persist-options.properties.key.description':
       'Virgo Design 存储命名空间内由使用方提供的稳定标识。',
     'dock-persist-options.properties.storage.description':

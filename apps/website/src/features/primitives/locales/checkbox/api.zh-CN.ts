@@ -2,6 +2,7 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const checkboxApiZhCN = {
   api: {
+    'checkbox-group-props.properties.children.description': '共享组选中值的复选框。',
     'checkbox-props.properties.indeterminate.description': '将原生复选框显示为部分选中状态。',
     'checkbox-group-props.properties.value.description': '受控的选中值。',
     'checkbox-group-props.properties.default-value.description': '非受控模式下的初始选中值。',

@@ -13,17 +13,21 @@ import type { ButtonSize, ButtonVariant } from '../Button';
 export type { MenuContentProps, MenuRadioGroupProps } from '@virgo-design/primitives';
 
 export interface MenuProps extends PrimitiveMenuProps {
+  /** Control density for the built-in presentation. */
   size?: ButtonSize;
 }
 
 export interface MenuTriggerProps extends PrimitiveTriggerProps {
+  /** Visual style of the built-in button. */
   variant?: ButtonVariant;
 }
 
 export interface MenuItemVisualProps {
+  /** Decorative icon before the label. */
   icon?: ReactNode;
   /** Display only. No shortcut binding is installed. */
   shortcut?: ReactNode;
+  /** Marks a destructive action. */
   danger?: boolean;
 }
 
@@ -34,10 +38,12 @@ export interface MenuCheckboxItemProps extends PrimitiveCheckboxProps, MenuItemV
 export interface MenuRadioItemProps extends PrimitiveRadioProps, MenuItemVisualProps {}
 
 export interface MenuSubmenuTriggerProps extends PrimitiveTriggerProps {
+  /** Decorative icon before the label. */
   icon?: ReactNode;
 }
 
 export interface MenuGroupProps extends PrimitiveGroupProps {
+  /** Visible group label. */
   label?: ReactNode;
 }
 

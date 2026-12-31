@@ -2,6 +2,11 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const menubarApiZhCN = {
   api: {
+    'menubar-menu-props.properties.value.description': '在菜单栏中标识该顶层菜单。',
+    'menubar-props.properties.default-value.description': '初始展开的顶层菜单，null 表示全部关闭。',
+    'menubar-props.properties.on-value-change.description':
+      '报告新展开的菜单，全部关闭时传回 null。',
+    'menubar-trigger-props.properties.render.description': '自定义触发器，需转发按钮属性和引用。',
     'menubar-content-props.properties.placement.description':
       '首选弹层位置；会自动翻转和偏移以保持在视口内。',
     'menubar-content-props.properties.offset.description': '锚点与弹层之间的距离，单位为像素。',

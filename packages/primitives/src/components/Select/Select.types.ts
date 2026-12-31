@@ -3,25 +3,44 @@ import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from 'react';
 import type { OverlayPlacement } from '../../internal/overlay/positioning';
 
 export type SelectState =
-  | { readonly multiple: false; readonly value: string | undefined }
-  | { readonly multiple: true; readonly value: readonly string[] };
+  | {
+      /** Distinguishes single selection from an array of selected values. */
+      readonly multiple: false;
+      /** Current selection. A single selection can be empty. */
+      readonly value: string | undefined;
+    }
+  | {
+      /** Distinguishes single selection from an array of selected values. */
+      readonly multiple: true;
+      /** Current selection. A single selection can be empty. */
+      readonly value: readonly string[];
+    };
 
 export interface SelectProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'defaultValue' | 'id' | 'onChange'
 > {
+  /** Trigger and options belonging to this selection. */
   children: ReactNode;
   /** Identifier applied to the interactive trigger. */
   id?: string | undefined;
+  /** Controlled value matching an option. */
   value?: string | undefined;
+  /** Initially selected value in uncontrolled mode. */
   defaultValue?: string | undefined;
+  /** Called with the value of the newly selected option. */
   onValueChange?: ((value: string) => void) | undefined;
+  /** Controlled visibility. */
   open?: boolean | undefined;
+  /** Initial visibility when open is omitted. */
   defaultOpen?: boolean | undefined;
+  /** Called when the component requests a visibility change. */
   onOpenChange?: ((open: boolean) => void) | undefined;
+  /** Prevents interaction when true. */
   disabled?: boolean | undefined;
   /** Prevents opening or changing selection while remaining focusable. */
   readOnly?: boolean | undefined;
+  /** Form field name. Multiple selections submit repeated entries. */
   name?: string | undefined;
 }
 
@@ -47,10 +66,13 @@ export interface SelectRemoveProps extends ButtonHTMLAttributes<HTMLButtonElemen
 export interface SelectContentProps extends HTMLAttributes<HTMLDivElement> {
   /** Preferred placement; flips and shifts at viewport boundaries. */
   placement?: OverlayPlacement;
+  /** Gap between the trigger and popup in pixels. */
   offset?: number;
 }
 
 export interface SelectOptionProps extends HTMLAttributes<HTMLDivElement> {
+  /** Unique identifier for this option. */
   value: string;
+  /** Excludes the option from selection and keyboard navigation. */
   disabled?: boolean | undefined;
 }

@@ -1,14 +1,18 @@
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactElement, ReactNode, Ref } from 'react';
 
 export interface ToastProviderProps {
+  /** Notifications and viewport sharing this provider. */
   children?: ReactNode;
   /** Keyboard shortcut that moves focus into the toast viewport. @default ['F8'] */
   hotkey?: readonly string[];
 }
 
 export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'> {
+  /** Controlled visibility. */
   open?: boolean;
+  /** Initial visibility when open is omitted. */
   defaultOpen?: boolean;
+  /** Called when the component requests a visibility change. */
   onOpenChange?: (open: boolean) => void;
   /** Auto-dismiss delay in milliseconds. Use 0 to keep the toast open. @default 5000 */
   duration?: number;

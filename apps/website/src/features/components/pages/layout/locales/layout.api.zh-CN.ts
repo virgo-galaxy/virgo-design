@@ -2,6 +2,30 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const layoutApiZhCN = {
   api: {
+    'layout-sidebar-state.properties.collapsed.description': '侧栏当前是否处于折叠状态。',
+    'layout-sidebar-trigger-props.properties.render.description':
+      '自定义触发器，需转发提供的属性和引用。',
+    'layout-props.properties.min-height.description': '布局容器的最小高度。',
+    'layout-props.properties.surface.description': '设置该区域的背景和边框等表面属性。',
+    'layout-header-props.properties.height.description': '页头高度，可传 CSS 长度或像素数。',
+    'layout-header-props.properties.position.description': '页头相对于文档或视口的定位方式。',
+    'layout-header-props.properties.top.description': '定位页头的顶部偏移。',
+    'layout-header-props.properties.logo.description': '页头起始位置的品牌内容。',
+    'layout-header-props.properties.actions.description': '页头末端的操作区。',
+    'layout-header-props.properties.surface.description': '设置该区域的背景和边框等表面属性。',
+    'layout-lane-props.properties.surface.description': '设置该区域的背景和边框等表面属性。',
+    'layout-sidebar-props.properties.collapsible.description': '启用内置侧栏折叠控件。',
+    'layout-sidebar-props.properties.header.description': '侧栏主体上方的内容，可按状态渲染。',
+    'layout-sidebar-props.properties.footer.description': '侧栏主体下方的内容，可按状态渲染。',
+    'layout-sidebar-props.properties.mode.description':
+      '选择行内、覆盖内容或容器内悬浮的侧栏布局。',
+    'layout-sidebar-props.properties.side.description': '侧栏停靠的逻辑边。',
+    'layout-sidebar-props.properties.surface.description': '设置该区域的背景和边框等表面属性。',
+    'layout-sidebar-props.properties.children.description': '侧栏内容或接收当前状态的渲染函数。',
+    'layout-content-props.properties.padding.description': '从间距尺度中选择的内容内边距。',
+    'layout-content-props.properties.scrollable.description': '允许内容区域独立滚动。',
+    'layout-content-props.properties.surface.description': '设置该区域的背景和边框等表面属性。',
+    'layout-footer-props.properties.surface.description': '设置该区域的背景和边框等表面属性。',
     'layout-sidebar-display-state.description': '侧栏的展开、图标栏与完全隐藏三种独立状态。',
     'layout-sidebar-state.properties.state.description': '当前解析后的显示状态。',
     'layout-sidebar-state.properties.set-state.description': '请求改变显示状态。',

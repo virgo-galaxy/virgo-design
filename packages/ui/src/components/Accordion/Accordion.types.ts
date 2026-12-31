@@ -21,6 +21,7 @@ export type AccordionRootProps = AccordionProps;
 export type AccordionItemProps = PrimitiveAccordionItemProps;
 
 export interface AccordionTriggerProps extends Omit<PrimitiveAccordionTriggerProps, 'children'> {
+  /** Visible heading and trigger content. */
   children?: ReactNode;
 
   /** Shows the default Virgo chevron indicator. @default false */

@@ -15,6 +15,7 @@ export type ToastPlacement =
 
 export type ToastProviderProps = PrimitiveProviderProps;
 export interface ToastProps extends PrimitiveProps {
+  /** Semantic status used for the icon and accent. */
   intent?: ToastIntent;
   /** Panel notification or compact, content-sized feedback. @default 'panel' */
   appearance?: 'panel' | 'compact';
@@ -30,5 +31,6 @@ export type ToastCloseProps = PrimitiveCloseProps;
 export interface ToastViewportProps extends PrimitiveViewportProps {
   /** Places notifications outside clipping and isolated page layouts, preserving theme and direction. Set false for an inline viewport. @default true */
   portal?: boolean;
+  /** Location of the notification stack within the viewport. */
   placement?: ToastPlacement;
 }

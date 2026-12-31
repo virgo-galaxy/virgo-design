@@ -9,9 +9,18 @@ export type SurfaceElevation = 0 | 1 | 2 | 3 | 4 | 5;
 
 /** Decorative backgrounds only. Use an img element for meaningful image content. */
 export type SurfaceBackground =
-  | { type: 'color'; value: string }
-  | { type: 'gradient'; value: string }
   | {
+      /** Choose a CSS color, gradient or decorative image. */
+      type: 'color';
+      value: string;
+    }
+  | {
+      /** Choose a CSS color, gradient or decorative image. */
+      type: 'gradient';
+      value: string;
+    }
+  | {
+      /** Choose a CSS color, gradient or decorative image. */
       type: 'image';
       /** Local or remote URL. */
       src: string;

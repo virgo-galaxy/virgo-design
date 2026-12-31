@@ -24,6 +24,24 @@ describe('generated API reference registry', () => {
     });
   });
 
+  it('documents every property and respects wrapper defaults', () => {
+    for (const registry of [componentApiReference, primitiveApiReference]) {
+      for (const doc of Object.values(registry)) {
+        for (const entry of doc.declarations) {
+          for (const property of entry.properties) {
+            expect(property.description.trim(), property.descriptionTranslationKey).not.toBe('');
+          }
+        }
+      }
+    }
+    const variant = (slug: string, name: string) =>
+      componentApiReference[slug]?.declarations
+        .find((entry) => entry.name === name)
+        ?.properties.find((prop) => prop.name === 'variant')?.defaultValue;
+    expect(variant('steps', 'StepsTriggerProps')).toBe("'text'");
+    expect(variant('button', 'ButtonProps')).toBe("'primary'");
+  });
+
   it('keeps Textarea in the Input component family API', () => {
     expect(componentApiReference.input?.declarations.map((entry) => entry.name)).toContain(
       'TextareaProps',

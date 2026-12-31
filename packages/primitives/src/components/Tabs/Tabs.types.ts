@@ -4,6 +4,7 @@ export interface TabsProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   'defaultValue' | 'onChange'
 > {
+  /** Tab controls and the panels they activate. */
   children: ReactNode;
 
   /** Controlled active tab value. */

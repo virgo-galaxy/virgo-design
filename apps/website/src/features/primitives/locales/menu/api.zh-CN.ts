@@ -2,6 +2,16 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const menuApiZhCN = {
   api: {
+    'menu-checkbox-item-props.properties.checked.description': '受控勾选状态，支持部分选中。',
+    'menu-checkbox-item-props.properties.default-checked.description':
+      '非受控模式下的初始勾选状态。',
+    'menu-checkbox-item-props.properties.on-checked-change.description': '用户切换勾选状态时调用。',
+    'menu-radio-group-props.properties.value.description': '受控的菜单单选项值。',
+    'menu-radio-group-props.properties.default-value.description': '初始选中的菜单单选项值。',
+    'menu-radio-group-props.properties.on-value-change.description':
+      '选中新的菜单单选项时传回其值。',
+    'menu-radio-item-props.properties.value.description': '单选组内的唯一值。',
+    'menu-trigger-props.properties.render.description': '自定义触发器，需转发按钮属性和引用。',
     'menu-content-props.properties.placement.description':
       '首选弹层位置；会自动翻转和偏移以保持在视口内。',
     'menu-content-props.properties.offset.description': '锚点与弹层之间的距离，单位为像素。',

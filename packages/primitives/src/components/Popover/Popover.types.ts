@@ -4,11 +4,15 @@ import type { OverlayPlacement } from '../../internal/overlay/positioning';
 
 export type PopoverPlacement = OverlayPlacement;
 export interface PopoverProps extends HTMLAttributes<HTMLDivElement> {
+  /** Controlled visibility. */
   open?: boolean;
+  /** Initial visibility when open is omitted. */
   defaultOpen?: boolean;
+  /** Called when the component requests a visibility change. */
   onOpenChange?: (open: boolean) => void;
   /** Pointer activation. Both modes support keyboard and touch clicks. @default 'click' */
   trigger?: 'click' | 'hover';
+  /** Prevents interaction when true. */
   disabled?: boolean;
   /** Position against the trigger button or the complete root control. @default 'trigger' */
   anchor?: 'trigger' | 'root';

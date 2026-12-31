@@ -166,6 +166,19 @@ function declarationFromSymbol(symbol, displayName, reExported = false) {
     return null;
   }
   const type = checker.getDeclaredTypeOfSymbol(target);
+  const properties = collectProperties(type);
+  // A wrapper may reuse a prop type while supplying a different runtime default.
+  for (const tag of target.getJsDocTags().filter(({ name }) => name === 'defaultProp')) {
+    const text =
+      tag.text
+        ?.map((part) => part.text)
+        .join('')
+        .trim() ?? '';
+    const [, key, value] = /^(\S+)\s+(.+)$/.exec(text) ?? [];
+    const property = properties.find((entry) => entry.name === key);
+    if (!property || !value) throw new Error(`Invalid @defaultProp on ${displayName}: ${text}`);
+    property.defaultValue = value;
+  }
   return {
     name: displayName,
     kind: ts.isInterfaceDeclaration(declaration) ? 'interface' : 'type',
@@ -173,7 +186,7 @@ function declarationFromSymbol(symbol, displayName, reExported = false) {
     description: documentationFor(target),
     source: sourcePackage(declaration.getSourceFile().fileName),
     reExported,
-    properties: collectProperties(type),
+    properties,
   };
 }
 

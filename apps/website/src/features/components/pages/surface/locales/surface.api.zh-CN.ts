@@ -2,6 +2,7 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const surfaceApiZhCN = {
   api: {
+    'surface-background.properties.type.description': '选择 CSS 颜色、渐变或装饰图片。',
     'surface-radius.description': '现有 Radius Foundation 键，为 UI 使用方提供轻量接口。',
     'surface-background.description': '仅用于装饰背景。有意义的图像内容应使用 img 元素。',
     'surface-props.properties.tone.description': '语义表面颜色。',

@@ -59,10 +59,16 @@ export interface IconOnlyButtonProps extends ButtonSharedProps {
    */
   shape?: ButtonShape;
 
+  /** Unavailable when the child is the only icon. */
   leadingIcon?: never;
+  /** Unavailable when the child is the only icon. */
   trailingIcon?: never;
 }
 
+/**
+ * With iconOnly enabled, provide aria-label and use the child as the icon.
+ * Only icon buttons accept shape. Text buttons accept leadingIcon and trailingIcon.
+ */
 export type ButtonProps = TextButtonProps | IconOnlyButtonProps;
 
 /** Groups related independent actions without a shared selected value. */

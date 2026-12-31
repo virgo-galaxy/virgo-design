@@ -2,6 +2,16 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const toastApiZhCN = {
   api: {
+    'toast-provider-props.properties.children.description': '共享此提供器的通知和显示区域。',
+    'toast-props.properties.intent.description': '决定图标和强调色的语义状态。',
+    'toast-props.properties.open.description': '受控的显示状态。',
+    'toast-props.properties.default-open.description': '未传 open 时的初始显示状态。',
+    'toast-props.properties.on-open-change.description': '组件请求打开或关闭时调用。',
+    'toast-root-props.properties.intent.description': '决定图标和强调色的语义状态。',
+    'toast-root-props.properties.open.description': '受控的显示状态。',
+    'toast-root-props.properties.default-open.description': '未传 open 时的初始显示状态。',
+    'toast-root-props.properties.on-open-change.description': '组件请求打开或关闭时调用。',
+    'toast-viewport-props.properties.placement.description': '通知堆栈在视口中的位置。',
     'toast-viewport-props.properties.portal.description':
       '将消息挂载到页面布局外，并继承主题和方向。设为 false 可在原位置渲染。',
     'toast-props.properties.appearance.description': '消息卡片或按内容宽度呈现的紧凑反馈。',

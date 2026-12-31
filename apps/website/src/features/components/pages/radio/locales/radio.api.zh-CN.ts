@@ -2,6 +2,7 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const radioApiZhCN = {
   api: {
+    'radio-group-props.properties.children.description': '共享组选中值的单选项。',
     'radio-props.properties.children.description': '单选控件旁的可选可见标签。',
     'radio-props.properties.class-name.description': '应用到 Radio 根标签的自定义 class。',
     'radio-group-props.properties.class-name.description':

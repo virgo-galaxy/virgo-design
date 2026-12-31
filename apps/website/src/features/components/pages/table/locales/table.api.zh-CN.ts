@@ -1,6 +1,9 @@
 import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 export const tableApiZhCN = {
   api: {
+    'table-filter-option.properties.value.description': '筛选选项的唯一值。',
+    'table-filter-option.properties.label.description': '筛选选项的可见标签。',
+    'table-filter-option.properties.disabled.description': '启用后禁止交互。',
     'table-search-props.properties.action-size.description': '搜索弹出层按钮的尺寸。',
     'table-props.properties.max-column-width.description':
       '调整列宽时允许的最大像素宽度，默认不限制。',

@@ -54,15 +54,20 @@ export type LayoutSidebarSlot = ReactNode | ((state: LayoutSidebarState) => Reac
 export interface LayoutProps extends Omit<PrimitiveLayoutProps, 'className'> {
   /** Consumer class applied to the layout container. */
   className?: string;
+  /** Minimum height of the layout container. */
   minHeight?: CSSProperties['minHeight'];
+  /** Surface properties for this region's background and border. */
   surface?: LayoutSurface;
 }
 
 export interface LayoutHeaderProps extends Omit<PrimitiveLayoutHeaderProps, 'className'> {
   /** Consumer class applied to the header region. */
   className?: string;
+  /** Header height as a CSS length or pixel number. */
   height?: LayoutLength;
+  /** Header positioning relative to the document or viewport. */
   position?: 'static' | 'sticky' | 'fixed';
+  /** Top offset for a positioned header. */
   top?: LayoutLength;
   /** Space between composed logo, content, and actions. */
   gap?: LayoutLength;
@@ -70,8 +75,11 @@ export interface LayoutHeaderProps extends Omit<PrimitiveLayoutHeaderProps, 'cla
   paddingInline?: LayoutLength;
   /** Horizontal alignment of the optional content slot within its available space. @default 'start' */
   contentAlign?: 'start' | 'center' | 'end';
+  /** Brand content at the start of the header. */
   logo?: ReactNode;
+  /** Actions at the end of the header. */
   actions?: ReactNode;
+  /** Surface properties for this region's background and border. */
   surface?: LayoutSurface;
 }
 
@@ -90,6 +98,7 @@ export interface LayoutLaneProps extends Omit<PrimitiveLayoutLaneProps, 'classNa
   insetInline?: LayoutLength;
   /** Logical block inset. Overrides inset on the block axis. */
   insetBlock?: LayoutLength;
+  /** Surface properties for this region's background and border. */
   surface?: LayoutSurface;
 }
 
@@ -98,8 +107,11 @@ export interface LayoutSidebarProps extends PrimitiveLayoutSidebarProps {
   width?: LayoutLength;
   /** Rail width. Use numeric 0 with an edge or external trigger to hide the region. */
   collapsedWidth?: LayoutLength;
+  /** Enables the built-in sidebar collapse control. */
   collapsible?: boolean;
+  /** Content above the sidebar body, optionally derived from its state. */
   header?: LayoutSidebarSlot;
+  /** Content below the sidebar body, optionally derived from its state. */
   footer?: LayoutSidebarSlot;
   /** Omit for the default button; null hides it. Custom triggers use SidebarTrigger. */
   trigger?: ReactNode;
@@ -119,24 +131,31 @@ export interface LayoutSidebarProps extends PrimitiveLayoutSidebarProps {
   resizeSnap?: LayoutSidebarResizeSnap;
   /** Called on pointer release/cancel or a keyboard resize step. */
   onResizeEnd?: (result: LayoutSidebarResizeResult) => void;
+  /** Place the sidebar inline, over the content or floating within its container. */
   mode?: 'inline' | 'overlay' | 'floating';
   /** Distance from the containing region's edges in floating mode. */
   offset?: LayoutLength;
+  /** Logical edge used to place the sidebar. */
   side?: 'start' | 'end';
+  /** Surface properties for this region's background and border. */
   surface?: LayoutSurface;
 }
 
 export interface LayoutContentProps extends Omit<PrimitiveLayoutContentProps, 'className'> {
   /** Consumer class applied to the main content region. */
   className?: string;
+  /** Content inset from the spacing scale. */
   padding?: 0 | 4 | 8 | 12 | 16 | 20 | 24 | 32 | 40 | 48 | 64;
+  /** Lets the content region scroll independently. */
   scrollable?: boolean;
+  /** Surface properties for this region's background and border. */
   surface?: LayoutSurface;
 }
 
 export interface LayoutFooterProps extends Omit<PrimitiveLayoutFooterProps, 'className'> {
   /** Consumer class applied to the footer region. */
   className?: string;
+  /** Surface properties for this region's background and border. */
   surface?: LayoutSurface;
 }
 

@@ -2,6 +2,8 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const navigationMenuApiZhCN = {
   api: {
+    'navigation-menu-link-props.properties.children.description': '链接标签或自定义链接内容。',
+    'navigation-menu-trigger-props.properties.children.description': '子菜单触发器的可见标签。',
     'navigation-menu-props.properties.variant.description': 'Theme Contract 导航样式。',
     'navigation-menu-props.properties.submenu.description': '嵌套导航内容的呈现方式。',
     'navigation-menu-props.properties.orientation.description': '方向键导航使用的方向。',

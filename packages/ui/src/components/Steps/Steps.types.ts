@@ -12,6 +12,10 @@ export interface StepsItemProps extends HTMLAttributes<HTMLLIElement> {
   status?: 'upcoming' | 'current' | 'complete';
 }
 
+/**
+ * Uses the text button by default. Icon-only triggers require an accessible name.
+ * @defaultProp variant 'text'
+ */
 export type StepsTriggerProps = ButtonProps;
 export type StepsIndicatorProps = HTMLAttributes<HTMLSpanElement>;
 export type StepsTitleProps = HTMLAttributes<HTMLSpanElement>;

@@ -2,6 +2,10 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const buttonApiZhCN = {
   api: {
+    'icon-only-button-props.properties.leading-icon.description': '纯图标模式下不支持后置图标。',
+    'icon-only-button-props.properties.trailing-icon.description': '纯图标模式下不支持后置图标。',
+    'button-props.description':
+      '纯图标按钮必须提供 aria-label，可设置 shape。文字按钮可设置 leadingIcon 与 trailingIcon。',
     'button-group-props.description': '组合相关的独立操作，不管理共同的选中值。',
     'button-group-props.properties.size.description':
       '组内按钮的共同尺寸，按钮显式指定的尺寸优先。',

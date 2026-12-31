@@ -2,6 +2,7 @@ import type { ApiDescriptionResources } from '@/i18n/api-description-resources';
 
 export const radioApiZhCN = {
   api: {
+    'radio-group-props.properties.children.description': '共享组选中值的单选项。',
     'radio-group-props.properties.value.description': '受控的选中值。',
     'radio-group-props.properties.default-value.description': '非受控模式下的初始选中值。',
     'radio-group-props.properties.on-value-change.description': '选中值变化时调用。',
