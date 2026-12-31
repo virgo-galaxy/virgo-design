@@ -21,6 +21,13 @@ export default defineConfig({
       output: {
         codeSplitting: {
           groups: [
+            { name: 'zrender', test: /node_modules[\\/]zrender[\\/]/ },
+            {
+              name: 'advanced-series',
+              includeDependenciesRecursively: false,
+              test: /echarts[\\/]lib[\\/]chart[\\/](graph|tree|treemap|sankey|sunburst|radar|heatmap)[\\/]/,
+            },
+            { name: 'component-api', test: /component-api-reference\.generated\.ts$/ },
             { name: 'translations', test: /apps[\\/]website[\\/]src[\\/]i18n[\\/]registry\.ts$/ },
             {
               name: 'framework',

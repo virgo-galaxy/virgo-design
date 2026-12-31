@@ -1,9 +1,12 @@
-import { Chart } from '@virgo-design/charts';
 import { Avatar, Checkbox, SegmentedControl, Select, Surface, Switch } from '@virgo-design/ui';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useNearViewport } from '@/shared/hooks/use-near-viewport';
+
 import styles from '../home-demo.module.scss';
+
+const OverviewChart = lazy(() => import('./OverviewChart'));
 
 const series = { week: [20, 34, 51, 44, 41, 61, 73], month: [18, 28, 36, 52, 47, 68, 86] };
 const people = ['AL', 'CY', 'MK'];
@@ -20,6 +23,7 @@ export function OverviewDemo({
   height?: number;
 }) {
   const { t, i18n } = useTranslation();
+  const { ref, visible } = useNearViewport();
   const [period, setPeriod] = useState<'week' | 'month'>('week');
   const [statuses, setStatuses] = useState<Status[]>(['done', 'progress', 'todo']);
   const [showCompleted, setShowCompleted] = useState(true);
@@ -61,23 +65,13 @@ export function OverviewDemo({
           ))}
         </SegmentedControl>
       </div>
-      <Chart.Root
-        data={data}
-        title={t('home.demo.overview')}
-        locale={i18n.language}
-        height={height}
-        animated={false}
-      >
-        <Chart.Responsive height={height}>
-          <Chart.Cartesian>
-            <Chart.Grid />
-            <Chart.XAxis dataKey="label" />
-            <Chart.YAxis domain={[0, 100]} />
-            <Chart.Area dataKey="value" name={t('home.demo.activity')} curve="smooth" />
-            <Chart.Tooltip />
-          </Chart.Cartesian>
-        </Chart.Responsive>
-      </Chart.Root>
+      <div ref={ref} style={{ height }}>
+        {visible ? (
+          <Suspense fallback={null}>
+            <OverviewChart height={height} data={data} />
+          </Suspense>
+        ) : null}
+      </div>
       {detailed ? (
         <>
           <div className={styles.overviewTasks}>

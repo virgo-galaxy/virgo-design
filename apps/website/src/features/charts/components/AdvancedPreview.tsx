@@ -1,33 +1,15 @@
 import { Surface } from '@virgo-design/ui';
-import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense } from 'react';
 import { useTranslation } from 'react-i18next';
+
+import { useNearViewport } from '@/shared/hooks/use-near-viewport';
 
 import styles from '../ChartsPage.module.scss';
 
 const AdvancedExamples = lazy(() => import('../AdvancedExamples'));
 export function AdvancedPreview() {
   const { t } = useTranslation();
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') {
-      setVisible(true);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { rootMargin: '200px' },
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
+  const { ref, visible } = useNearViewport();
   const placeholder = (
     <div className={styles.grid}>
       {(['radar', 'heatmap'] as const).map((kind) => (
