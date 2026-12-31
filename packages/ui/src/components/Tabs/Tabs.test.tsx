@@ -112,6 +112,15 @@ describe('Tabs', () => {
         expect(parseFloat(list.style.getPropertyValue('--tabs-indicator-x'))).toBeCloseTo(144);
         expect(parseFloat(list.style.getPropertyValue('--tabs-indicator-width'))).toBeCloseTo(72);
       });
+
+      Object.defineProperty(list, 'scrollWidth', { value: 450 });
+      Object.defineProperty(list, 'clientWidth', { value: 300 });
+      vi.mocked(api.getBoundingClientRect).mockReturnValue(rect(20 + 350 * scale, 72 * scale));
+      window.dispatchEvent(new Event('resize'));
+      expect(list.scrollLeft).toBeCloseTo(122);
+      vi.mocked(api.getBoundingClientRect).mockReturnValue(rect(20 + 228 * scale, 72 * scale));
+      window.dispatchEvent(new Event('resize'));
+      expect(parseFloat(list.style.getPropertyValue('--tabs-indicator-x'))).toBeCloseTo(350);
     },
   );
 

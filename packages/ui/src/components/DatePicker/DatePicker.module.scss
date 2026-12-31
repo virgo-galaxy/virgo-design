@@ -59,6 +59,7 @@
 
 .range {
   @include native-control.control;
+  container-type: inline-size;
   display: flex;
   align-items: center;
   gap: var(--vd-spacing-6);
@@ -107,6 +108,13 @@
   }
   &::placeholder {
     color: var(--vd-text-tertiary);
+  }
+}
+
+@container (width < 17rem) {
+  .rangeInput {
+    padding-inline: var(--vd-spacing-2);
+    font-size: min(var(--native-control-font-size), var(--vd-font-size-12));
   }
 }
 

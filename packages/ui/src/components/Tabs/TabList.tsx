@@ -25,7 +25,7 @@ export const TabList = forwardRef<HTMLDivElement, TabListProps>(function TabList
     const list = listRef.current;
     const selectedTab = list?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
 
-    if (!list || !selectedTab || variant !== 'line') {
+    if (!list || !selectedTab) {
       list?.removeAttribute('data-indicator-ready');
       return;
     }
@@ -35,10 +35,18 @@ export const TabList = forwardRef<HTMLDivElement, TabListProps>(function TabList
     const localWidth = Number.parseFloat(getComputedStyle(list).width);
     const scaleX = localWidth > 0 && listRect.width > 0 ? listRect.width / localWidth : 1;
 
-    list.style.setProperty(
-      '--tabs-indicator-x',
-      `${(tabRect.left - listRect.left) / scaleX - list.clientLeft}px`,
-    );
+    const delta =
+      tabRect.left < listRect.left
+        ? tabRect.left - listRect.left
+        : Math.max(0, tabRect.right - listRect.right);
+    const left = (tabRect.left - listRect.left) / scaleX - list.clientLeft + list.scrollLeft;
+    if (delta && list.scrollWidth > list.clientWidth) list.scrollLeft += delta / scaleX;
+    if (variant !== 'line') {
+      list.removeAttribute('data-indicator-ready');
+      return;
+    }
+
+    list.style.setProperty('--tabs-indicator-x', `${left}px`);
     list.style.setProperty('--tabs-indicator-width', `${tabRect.width / scaleX}px`);
     list.dataset.indicatorReady = 'true';
   }, [variant]);
