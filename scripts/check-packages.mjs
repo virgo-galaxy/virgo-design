@@ -226,6 +226,11 @@ if (!packOnly) {
         assert(!resolved.startsWith(root), `${pkg.name}: resolved back into workspace`);
       }
       await writeExamples(directory, examples);
+      await cp(
+        path.join(root, 'skills/virgo-design/scripts/inspect-project.mjs'),
+        path.join(directory, 'inspect-project.mjs'),
+      );
+      await run(['exec', 'node', 'skill.mjs'], directory);
       await run(['exec', 'tsc', '-p', 'tsconfig.json'], directory);
       await run(['exec', 'tsc', '-p', 'tsconfig.node.json'], directory);
       await run(['exec', 'node', 'ssr.mjs'], directory);

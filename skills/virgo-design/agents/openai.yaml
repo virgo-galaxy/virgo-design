@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Virgo Design'
+  short_description: 'Build and review React interfaces with Virgo Design'
+  default_prompt: 'Use $virgo-design to design and implement an accessible React interface for this project.'
