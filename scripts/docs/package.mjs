@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { mkdir, readFile, readdir, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { languages, localFile, packageGuide, translations } from './guides.mjs';
 import { indexEntry, referencePage } from './reference.mjs';
 import { packageInfo, root, withSources } from './sources.mjs';
 
@@ -9,27 +10,45 @@ const { slug, guide, ...pkg } = await packageInfo(directory);
 const expected = slug === 'create' ? 'cli' : path.join('packages', slug);
 assert.equal(path.relative(root, directory), expected);
 const files = new Map();
-const index = { schemaVersion: 1, ...pkg, guide: 'README.md' };
-files.set(index.guide, `# ${pkg.name}@${pkg.version}\n\n${guide}\n`);
+const locales = Object.keys(languages);
+const localizedFiles = (name) => Object.fromEntries(locales.map((id) => [id, localFile(name, id)]));
+const index = { schemaVersion: 1, ...pkg, guide: 'README.md', guides: localizedFiles('README.md') };
 
 if (slug === 'ui' || slug === 'primitives') {
   await withSources(async (sources) => {
-    const locale = await sources.locale('en-US');
+    const { localeOptions } = await sources.load('i18n/locale.ts');
+    assert.deepEqual(
+      Object.keys(languages),
+      localeOptions.map((option) => option.value),
+    );
     const docs = await (slug === 'ui' ? sources.components() : sources.primitives());
+    const packs = await Promise.all(locales.map(sources.locale));
     index.pages = docs.map((doc) => {
-      const page = referencePage(doc, pkg, locale);
+      const page = referencePage(doc, pkg, packs[0]);
       const item = indexEntry(doc, page);
-      files.set(item.markdown, page.markdown);
+      item.translations = localizedFiles(item.markdown);
+      for (const pack of packs) {
+        const localized = pack.id === 'en-US' ? page : referencePage(doc, pkg, pack);
+        files.set(item.translations[pack.id], localized.markdown);
+      }
       return item;
     });
-    files.set(
-      index.guide,
-      files.get(index.guide) +
-        '\n## API reference\n\n' +
-        index.pages.map((item) => `- [${item.name}](./${item.markdown})`).join('\n') +
-        '\n',
-    );
   });
+}
+for (const id of locales) {
+  const menu = locales.map((lang) => `[${languages[lang]}](./${index.guides[lang]})`).join(' · ');
+  const sections = [
+    `# ${pkg.name}@${pkg.version}`,
+    menu,
+    packageGuide({ slug, guide, exports: pkg.exports }, id),
+  ];
+  if (index.pages) {
+    sections.push(
+      '## ' + (translations[id]?.heading ?? 'API reference'),
+      index.pages.map((item) => `- [${item.name}](./${item.translations[id]})`).join('\n'),
+    );
+  }
+  files.set(index.guides[id], sections.join('\n\n') + '\n');
 }
 // Export inventories come from the exact distribution being packed, never the live website.
 if (slug === 'tokens') {
@@ -75,7 +94,11 @@ if (existing.length) {
   const owned = new Set([
     'index.json',
     last.guide,
-    ...(last.pages ?? []).map((page) => page.markdown),
+    ...Object.values(last.guides ?? {}),
+    ...(last.pages ?? []).flatMap((page) => [
+      page.markdown,
+      ...Object.values(page.translations ?? {}),
+    ]),
   ]);
   for (const file of existing) assert(owned.has(file), 'Unmanaged documentation file: ' + file);
   for (const file of existing) if (!files.has(file)) await unlink(path.join(output, file));

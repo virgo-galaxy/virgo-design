@@ -39,16 +39,13 @@ canonical source without rewriting it; `pnpm all` includes this check.
 
 Generated declarations and properties carry stable `descriptionTranslationKey` values in
 `components.<slug>.api.*` or `primitives.<slug>.api.*`. English descriptions come from canonical
-JSDoc. Co-located Website Chinese resources override those keys without creating another API
-registry or adding Chinese JSDoc to package source.
-
-Changing only a Chinese description does not require regeneration. Changing public API facts or
-English JSDoc does. `ApiReference` resolves translated descriptions and falls back to generated
-English text. The locale tests compare translation keys against the generated registries and check both languages.
+JSDoc. The website provides the same keys in Simplified Chinese, Traditional Chinese, Japanese
+and Korean. Changes to public API facts or English JSDoc require regeneration. Translated copy
+can change independently. Locale tests check translation keys against the generated registries.
 
 ## Loading and presentation
 
-Each detail feature loads its own API registry and registers the matching Chinese overrides.
+Each detail feature loads its own API registry and registers the corresponding translations.
 English uses the descriptions already present in that registry. The initial translation bundle
 contains neither API registry.
 
@@ -69,9 +66,16 @@ Standalone examples have their own preview URLs and stay out of the sitemap.
 - `/docs/index.json` lists package versions and page URLs. Markdown starts at
   `/docs/getting-started.md`. A translated reference such as `/docs/ja-JP/components/button.md`
   corresponds to `/ja-JP/components/button`.
-- Each public package generates an English `docs/index.json` and `docs/README.md` during
-  `prepack`. Read them from the installed directory. UI and Primitives also include the
-  individual references, for example `docs/button.md`. No runtime entry point imports these files.
+- The website also emits `/docs/{locale}/index.json` for zh-CN, zh-TW, ja-JP and ko-KR. Each
+  links to the corresponding localized pages and the generator guide.
+- Each public package generates a versioned `docs/index.json` during `prepack`. Its `guides` map
+  links to five Markdown guides. UI and Primitives add a `translations` map per page. The
+  original English paths (`docs/README.md`, `docs/button.md`) still work alongside files such as
+  `docs/button.ja-JP.md`. No runtime entry point imports these files.
+- Update [guide translations](../../scripts/docs/guides.mjs) with the package README. All five
+  languages share executable snippets and type signatures. UI accessibility notes reuse the
+  corresponding primitives where available. Add notes for UI-only components to
+  [accessibility.mjs](../../scripts/docs/accessibility.mjs).
 
 Treat the installed package version and its type declarations as authoritative when the website
 documents a different version. Run `pnpm check:packages` to inspect the actual archives and typecheck

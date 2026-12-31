@@ -8,6 +8,7 @@ import {
   routeUrl,
   structuredData,
 } from '../../apps/website/src/shared/routes/documentation.ts';
+import { packageGuide, translations } from './guides.mjs';
 import { collectSources, pages } from './pages.mjs';
 import { origin, publicPackages, root, website, withSources } from './sources.mjs';
 
@@ -79,27 +80,34 @@ ${parser.parse(markdown)}
     .replace('<div id="root"></div>', () => body);
 }
 
-async function writeIndex(all) {
+async function writeIndex(all, locale) {
   const cli = packages.create;
   const docs = [
     ...all,
     {
       title: 'Virgo Create',
-      description: cli.description,
+      description: translations[locale]?.create ?? cli.description,
       path: '/create',
-      markdown: `# Virgo Create\n\n${cli.name}@${cli.version}\n\n${cli.guide}\n`,
+      markdown: `# Virgo Create\n\n${cli.name}@${cli.version}\n\n${packageGuide(cli, locale)}\n`,
     },
   ];
-  await emit('/docs/create.md', docs.at(-1).markdown);
+  await emit(markdownPath('/create', locale), docs.at(-1).markdown);
   const index = docs.map(({ title, description, path: route, section }) => ({
     title,
     description,
     section,
-    markdown: origin + markdownPath(route),
+    markdown: origin + markdownPath(route, locale),
     url:
-      route === '/create' ? 'https://www.npmjs.com/package/@virgo-design/create' : origin + route,
+      route === '/create'
+        ? 'https://www.npmjs.com/package/@virgo-design/create'
+        : origin + routeUrl(route, locale),
   }));
-  await emit('/docs/index.json', json({ schemaVersion: 1, packages: info, pages: index }));
+  const prefix = locale === 'en-US' ? '' : '/' + locale;
+  await emit(
+    '/docs' + prefix + '/index.json',
+    json({ schemaVersion: 1, packages: info, pages: index }),
+  );
+  if (locale !== 'en-US') return;
   const intro = [
     '# Virgo Design',
     '> React design system with styled components, headless primitives, design tokens, themes, icons, fonts, charts, colors and a project generator.',
@@ -141,7 +149,7 @@ await withSources(async (sources) => {
   const locations = [];
   for (const { value: locale } of data.localeOptions) {
     const all = pages(data, packages, await sources.locale(locale));
-    if (locale === 'en-US') await writeIndex(all);
+    await writeIndex(all, locale);
     const manifest = {};
     for (const page of all) {
       const route = routeUrl(page.path, locale);

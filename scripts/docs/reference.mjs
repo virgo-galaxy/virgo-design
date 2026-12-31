@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { accessibility } from './accessibility.mjs';
+import { translations } from './guides.mjs';
 import { origin } from './sources.mjs';
 
 export const inline = (value) => '`' + String(value).replaceAll('`', '``') + '`';
@@ -48,6 +50,9 @@ function typeSection(entry, locale) {
 }
 
 function importsFor(doc) {
+  if (doc.group === 'components' && doc.slug === 'toast') {
+    return ["import { Toast, Toaster, createToastManager } from '@virgo-design/ui';"];
+  }
   return (
     doc.metadata?.map((m) => m.import) ?? [
       `import { ${doc.names.join(', ')} } from '${doc.api.packageName}';`,
@@ -75,10 +80,21 @@ export function referencePage(doc, pkg, locale) {
       [...doc.details.behaviors, ...doc.details.accessibility].map((key) => message(strings, key)),
     );
     blocks.push(Array.from(notes, (value) => '- ' + text(value)).join('\n'));
-  } else if (locale.id === 'en-US') {
-    const guidance = doc.metadata.flatMap((m) => m.accessibility);
-    if (guidance.length)
-      blocks.push('## Accessibility', guidance.map((item) => '- ' + text(item)).join('\n'));
+  } else {
+    const guidance =
+      locale.id === 'en-US'
+        ? doc.metadata.flatMap((m) => m.accessibility)
+        : doc.accessibility.length
+          ? doc.accessibility.map((key) => message(strings, key))
+          : [accessibility[locale.id][slug]];
+    assert(
+      guidance.length && guidance.every(Boolean),
+      'Missing accessibility notes for ' + locale.id + '/' + slug,
+    );
+    blocks.push(
+      '## ' + (translations[locale.id]?.accessibility ?? 'Accessibility'),
+      guidance.map((item) => '- ' + text(item)).join('\n'),
+    );
   }
   blocks.push(
     '## API',
@@ -103,7 +119,10 @@ export function referencePage(doc, pkg, locale) {
 export function indexEntry(doc, page) {
   return {
     name: page.title,
-    exports: doc.names,
+    exports:
+      doc.group === 'components' && doc.slug === 'toast'
+        ? [...doc.names, 'Toaster', 'createToastManager', 'ToastManager']
+        : doc.names,
     description: page.description,
     markdown: doc.slug + '.md',
     url: origin + doc.path,

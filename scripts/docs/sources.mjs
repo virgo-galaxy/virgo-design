@@ -73,6 +73,7 @@ export async function withSources(callback) {
     }
 
     async function components() {
+      const { getPrimitiveDoc } = await load('features/primitives/primitiveDocs.ts');
       const { componentRoutes } = await load('features/components/app/componentRoutes.tsx');
       const { componentApiReference: api } = await load(
         'generated/component-api-reference.generated.ts',
@@ -110,6 +111,9 @@ export async function withSources(callback) {
           slug,
           names,
           metadata,
+          accessibility: [slug, ...(slug === 'input' ? ['textarea'] : [])].flatMap(
+            (name) => getPrimitiveDoc(name)?.accessibility ?? [],
+          ),
           api: api[slug],
           examples,
         });

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { skillCommand, skillRepository } from '../../apps/website/src/pages/home/model.ts';
 import { routeUrl } from '../../apps/website/src/shared/routes/documentation.ts';
 import { ROUTE_PATHS } from '../../apps/website/src/shared/routes/route-config.ts';
+import { packageGuide } from './guides.mjs';
 import { code, inline, message, referencePage } from './reference.mjs';
 import { origin } from './sources.mjs';
 
@@ -95,9 +96,7 @@ export function pages(data, packages, locale) {
   })) {
     const pkg = packages[slug === 'components' ? 'ui' : slug];
     const sections = [inline(pkg.name + '@' + pkg.version)];
-    const guide = pkg.guide;
-    if (id === 'en-US') sections.push(guide);
-    else sections.push(...(guide.match(/```[^\n]*\n[\s\S]*?```/g) ?? []));
+    sections.push(packageGuide(pkg, id));
     if (slug === 'components' || slug === 'primitives') {
       const entries = data.docs
         .filter((doc) => doc.group === slug)
