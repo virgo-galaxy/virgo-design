@@ -10,8 +10,6 @@ export const selectEnUS = {
   },
   specimen: {
     referenceSpecimen: 'Reference specimen',
-    '36pxTrigger': '36px trigger',
-    radius8: 'Radius 8',
   },
   sizes: {
     title: 'Sizes',

@@ -48,6 +48,7 @@ export function SkeletonPage() {
             <ReferenceSpecimen.Stage>
               <div
                 className="skeleton-card"
+                role="group"
                 aria-label={t('examples.skeleton.copy.loadingCardPreview')}
                 aria-busy="true"
               >

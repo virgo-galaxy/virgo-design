@@ -38,6 +38,7 @@
 
 .preview {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
   min-height: calc(var(--vd-sizing-80) * 2);
   place-items: center;

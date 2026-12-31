@@ -55,9 +55,7 @@ export function InputPage() {
               </div>
             </ReferenceSpecimen.Stage>
             <ReferenceSpecimen.Caption>
-              <span>{t('components.input.specimen.36pxHeight')}</span>
-              <span>{t('examples.input.copy.bodyMedium')}</span>
-              <span>{t('components.input.specimen.radius8')}</span>
+              <ReferenceSpecimen.Metrics control="input" />
               <ComponentExampleRuntimeControl />
             </ReferenceSpecimen.Caption>
           </ReferenceSpecimen>

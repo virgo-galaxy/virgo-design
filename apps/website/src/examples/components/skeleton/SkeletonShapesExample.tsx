@@ -10,6 +10,7 @@ export default function App() {
     <div
       className={styles.root!}
       aria-busy="true"
+      role="group"
       aria-label={t('examples.skeleton.copy.loadingContent')}
     >
       <Skeleton variant="text" className={styles.skeleton!} />

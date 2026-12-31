@@ -9,6 +9,7 @@ export default function App() {
   return (
     <div
       className={styles.root!}
+      role="group"
       aria-label={t('examples.skeleton.copy.loadingCard')}
       aria-busy="true"
     >

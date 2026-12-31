@@ -28,10 +28,6 @@
     padding: var(--vd-spacing-48);
   }
 
-  .tabs-hero-stage::before {
-    background: var(--vd-surface-default);
-  }
-
   .tabs-hero-stage > * {
     position: relative;
     z-index: 1;
@@ -193,29 +189,12 @@
     display: grid;
     flex: 1;
     place-items: center;
-    background-image:
-      linear-gradient(
-        var(--vd-border-subtle) var(--vd-stroke-width, var(--vd-border-width-1)),
-        transparent 1px
-      ),
-      linear-gradient(
-        90deg,
-        var(--vd-border-subtle) var(--vd-stroke-width, var(--vd-border-width-1)),
-        transparent 1px
-      );
-    background-size: var(--vd-spacing-24) var(--vd-spacing-24);
-  }
-
-  .hero-stage::before {
-    position: absolute;
-    inset: var(--vd-spacing-32);
-    border: var(--vd-stroke-width, var(--vd-border-width-1)) dashed var(--vd-border-default);
-    border-radius: var(--vd-shape-radius-12, var(--vd-radius-12));
-    content: '';
-    pointer-events: none;
+    grid-template-columns: minmax(0, 1fr);
+    background: var(--vd-surface-default);
   }
 
   .specimen-caption {
+    flex-wrap: wrap;
     justify-content: flex-start;
     gap: var(--vd-spacing-16);
     border-top: var(--vd-stroke-width, var(--vd-border-width-1)) solid var(--vd-border-subtle);

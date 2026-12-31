@@ -10,7 +10,10 @@ export default function App() {
     <Layout className={styles.root!}>
       <Layout.Header
         contentAlign="center"
-        surface={{ background: { type: 'color', value: 'var(--vd-brand-5)' }, border: 'none' }}
+        surface={{
+          background: { type: 'color', value: 'var(--vd-surface-secondary)' },
+          border: 'none',
+        }}
         className={styles.header!}
       >
         {t('examples.layout.copy.header')}
@@ -18,27 +21,39 @@ export default function App() {
       <Layout direction="horizontal">
         <Layout.Sidebar
           width={64}
-          surface={{ background: { type: 'color', value: 'var(--vd-brand-6)' }, border: 'none' }}
+          surface={{
+            background: { type: 'color', value: 'var(--vd-fill-selected)' },
+            border: 'none',
+          }}
           className={styles.sidebar!}
         >
           <span className={styles.label!}>{t('examples.layout.copy.rail')}</span>
         </Layout.Sidebar>
         <Layout.Sidebar
-          width={160}
-          surface={{ background: { type: 'color', value: 'var(--vd-brand-6)' }, border: 'none' }}
+          width="min(160px, 32%)"
+          surface={{
+            background: { type: 'color', value: 'var(--vd-fill-selected)' },
+            border: 'none',
+          }}
         >
           <span className={styles.label!}>{t('examples.layout.copy.sidebar')}</span>
         </Layout.Sidebar>
         <Layout.Content
           as="div"
-          surface={{ background: { type: 'color', value: 'var(--vd-brand-7)' }, border: 'none' }}
+          surface={{
+            background: { type: 'color', value: 'var(--vd-surface-default)' },
+            border: 'none',
+          }}
           className={styles.content!}
         >
           {t('examples.layout.copy.content')}
         </Layout.Content>
       </Layout>
       <Layout.Footer
-        surface={{ background: { type: 'color', value: 'var(--vd-brand-5)' }, border: 'none' }}
+        surface={{
+          background: { type: 'color', value: 'var(--vd-surface-secondary)' },
+          border: 'none',
+        }}
         className={styles.footer!}
       >
         {t('examples.layout.copy.footer')}

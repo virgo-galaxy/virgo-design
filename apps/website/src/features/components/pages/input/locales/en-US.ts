@@ -10,8 +10,6 @@ export const inputEnUS = {
   },
   specimen: {
     referenceSpecimen: 'Reference specimen',
-    '36pxHeight': '36px height',
-    radius8: 'Radius 8',
   },
   sizes: {
     title: 'Sizes',

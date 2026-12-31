@@ -20,9 +20,6 @@ export const buttonEnUS = {
   },
   specimen: {
     referenceSpecimen: 'Reference specimen',
-    '36pxHeight': '36px height',
-    '14pxLabel': '14px label',
-    radius8: 'Radius 8',
   },
   variants: {
     title: 'Variants',

@@ -50,9 +50,7 @@ export function ButtonPage() {
               <Button leadingIcon={<PlusIcon />}>{t('examples.button.copy.createProject')}</Button>
             </ReferenceSpecimen.Stage>
             <ReferenceSpecimen.Caption>
-              <span>{t('components.button.specimen.36pxHeight')}</span>
-              <span>{t('components.button.specimen.14pxLabel')}</span>
-              <span>{t('components.button.specimen.radius8')}</span>
+              <ReferenceSpecimen.Metrics control="button" />
               <ComponentExampleRuntimeControl />
             </ReferenceSpecimen.Caption>
           </ReferenceSpecimen>

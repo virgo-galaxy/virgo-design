@@ -1,5 +1,6 @@
 import {
   ReferenceSpecimenCaption,
+  ReferenceSpecimenMetrics,
   ReferenceSpecimenRoot,
   ReferenceSpecimenStage,
   ReferenceSpecimenToolbar,
@@ -10,4 +11,5 @@ export const ReferenceSpecimen = Object.assign(ReferenceSpecimenRoot, {
   Toolbar: ReferenceSpecimenToolbar,
   Stage: ReferenceSpecimenStage,
   Caption: ReferenceSpecimenCaption,
+  Metrics: ReferenceSpecimenMetrics,
 });

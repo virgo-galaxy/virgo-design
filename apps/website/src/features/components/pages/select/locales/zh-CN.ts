@@ -14,8 +14,6 @@ export const selectZhCN = {
   },
   specimen: {
     referenceSpecimen: '参考样例',
-    '36pxTrigger': '触发器高度 36px',
-    radius8: '圆角 8',
   },
   sizes: {
     title: '尺寸',

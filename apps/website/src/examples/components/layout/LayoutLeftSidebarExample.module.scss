@@ -6,7 +6,7 @@
 .header {
   display: grid;
   place-items: center;
-  color: color-mix(in srgb, var(--vd-neutral-1) 80%, transparent);
+  color: var(--vd-text-primary);
   font-size: 12px;
   font-weight: 400;
   min-height: 64px;
@@ -15,7 +15,7 @@
 .label {
   display: grid;
   place-items: center;
-  color: color-mix(in srgb, var(--vd-neutral-1) 80%, transparent);
+  color: var(--vd-text-primary);
   font-size: 12px;
   font-weight: 400;
   height: 100%;
@@ -24,7 +24,7 @@
 .content {
   display: grid;
   place-items: center;
-  color: color-mix(in srgb, var(--vd-neutral-1) 80%, transparent);
+  color: var(--vd-text-primary);
   font-size: 12px;
   font-weight: 400;
   min-height: 240px;
@@ -33,7 +33,7 @@
 .footer {
   display: grid;
   place-items: center;
-  color: color-mix(in srgb, var(--vd-neutral-1) 80%, transparent);
+  color: var(--vd-text-primary);
   font-size: 12px;
   font-weight: 400;
   min-height: 48px;

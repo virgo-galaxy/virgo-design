@@ -1,5 +1,8 @@
 export const componentExampleEnUS = {
   componentExample: {
+    height: 'Height {{value}}',
+    fontSize: 'Font {{value}}',
+    radius: 'Radius {{value}}',
     openInNewWindow: 'Open in new window',
     openNamedInNewWindow: 'Open {{title}} in new window',
     viewSource: 'View source',

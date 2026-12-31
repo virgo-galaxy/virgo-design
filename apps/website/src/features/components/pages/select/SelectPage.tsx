@@ -20,7 +20,7 @@ type DemoOption = {
 };
 const projectOptions = [
   { value: 'design', label: 'Item A' },
-  { value: 'docs', label: 'Item A' },
+  { value: 'docs', label: 'Item D' },
   { value: 'nsh', label: 'Item B' },
   { value: 'retro', label: 'Item C' },
 ] as const satisfies ReadonlyArray<DemoOption>;
@@ -87,9 +87,7 @@ export function SelectPage() {
               </div>
             </ReferenceSpecimen.Stage>
             <ReferenceSpecimen.Caption>
-              <span>{t('components.select.specimen.36pxTrigger')}</span>
-              <span>{t('examples.select.copy.bodyMedium')}</span>
-              <span>{t('components.select.specimen.radius8')}</span>
+              <ReferenceSpecimen.Metrics control="select" />
               <ComponentExampleRuntimeControl />
             </ReferenceSpecimen.Caption>
           </ReferenceSpecimen>

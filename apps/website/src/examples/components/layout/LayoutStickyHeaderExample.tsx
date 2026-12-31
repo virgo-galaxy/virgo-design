@@ -14,20 +14,29 @@ export default function App() {
           position="sticky"
           top={0}
           height={64}
-          surface={{ background: { type: 'color', value: 'var(--vd-brand-5)' }, border: 'none' }}
+          surface={{
+            background: { type: 'color', value: 'var(--vd-surface-secondary)' },
+            border: 'none',
+          }}
           className={styles.header!}
         >
           {t('examples.layout.copy.header')}
         </Layout.Header>
         <Layout.Content
           as="div"
-          surface={{ background: { type: 'color', value: 'var(--vd-brand-7)' }, border: 'none' }}
+          surface={{
+            background: { type: 'color', value: 'var(--vd-surface-default)' },
+            border: 'none',
+          }}
           className={styles.content!}
         >
           {t('examples.layout.copy.content')}
         </Layout.Content>
         <Layout.Footer
-          surface={{ background: { type: 'color', value: 'var(--vd-brand-5)' }, border: 'none' }}
+          surface={{
+            background: { type: 'color', value: 'var(--vd-surface-secondary)' },
+            border: 'none',
+          }}
           className={styles.footer!}
         >
           {t('examples.layout.copy.footer')}

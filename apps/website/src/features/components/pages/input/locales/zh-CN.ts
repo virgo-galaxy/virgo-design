@@ -14,8 +14,6 @@ export const inputZhCN = {
   },
   specimen: {
     referenceSpecimen: '参考样例',
-    '36pxHeight': '高度 36px',
-    radius8: '圆角 8',
   },
   sizes: {
     title: '尺寸',

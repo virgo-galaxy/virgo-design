@@ -6,7 +6,7 @@
 .header {
   display: grid;
   place-items: center;
-  color: color-mix(in srgb, var(--vd-neutral-1) 80%, transparent);
+  color: var(--vd-text-primary);
   font-size: 12px;
   font-weight: 400;
 }
@@ -15,13 +15,13 @@
   display: grid;
   height: 100%;
   place-items: center;
-  color: color-mix(in srgb, var(--vd-neutral-1) 80%, transparent);
+  color: var(--vd-text-primary);
   font-size: 12px;
   font-weight: 400;
 }
 
 .lane {
-  box-shadow: inset 0 0 0 1px var(--vd-brand-3);
+  box-shadow: inset 0 0 0 1px var(--vd-border-default);
 }
 
 .content {
@@ -32,9 +32,9 @@
   display: grid;
   height: 100%;
   place-items: center;
-  background: var(--vd-brand-7);
-  box-shadow: inset 0 0 0 1px var(--vd-brand-8);
-  color: color-mix(in srgb, var(--vd-neutral-1) 80%, transparent);
+  background: var(--vd-surface-default);
+  box-shadow: inset 0 0 0 1px var(--vd-border-default);
+  color: var(--vd-text-primary);
   font-size: 12px;
   font-weight: 400;
 }
@@ -43,7 +43,7 @@
   display: grid;
   min-height: 48px;
   place-items: center;
-  color: color-mix(in srgb, var(--vd-neutral-1) 80%, transparent);
+  color: var(--vd-text-primary);
   font-size: 12px;
   font-weight: 400;
 }

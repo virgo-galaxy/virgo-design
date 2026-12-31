@@ -30,13 +30,13 @@ body:has(.components-documentation) {
 
   .layout-demo-header {
     min-height: var(--vd-sizing-56);
-    color: var(--vd-neutral-1);
-    background: var(--vd-brand-5);
+    color: var(--vd-text-primary);
+    background: var(--vd-surface-secondary);
   }
 
   .layout-demo-sidebar {
-    color: var(--vd-neutral-1);
-    background: var(--vd-brand-6);
+    color: var(--vd-text-primary);
+    background: var(--vd-fill-selected);
   }
 
   .layout-demo-sidebar > [data-slot='sidebar-contents'] > [data-slot='sidebar-body'] {
@@ -46,14 +46,14 @@ body:has(.components-documentation) {
   }
 
   .layout-demo-content {
-    color: var(--vd-neutral-1);
-    background: var(--vd-brand-7);
+    color: var(--vd-text-primary);
+    background: var(--vd-surface-default);
   }
 
   .layout-demo-footer {
     min-height: var(--vd-sizing-56);
-    color: var(--vd-neutral-1);
-    background: var(--vd-brand-5);
+    color: var(--vd-text-primary);
+    background: var(--vd-surface-secondary);
   }
 
   .layout-hero-stage {

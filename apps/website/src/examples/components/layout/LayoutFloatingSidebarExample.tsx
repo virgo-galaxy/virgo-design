@@ -23,7 +23,7 @@ export default function App() {
           surface={{ tone: 'default', border: 'subtle' }}
           className={styles.header!}
         >
-          <span aria-label={t('examples.layout.copy.logo')} className={styles.label!} />
+          <span role="img" aria-label={t('examples.layout.copy.logo')} className={styles.label!} />
           <span className={styles.label2!}>{t('examples.layout.copy.header')}</span>
         </Layout.Header>
         <Layout.Content

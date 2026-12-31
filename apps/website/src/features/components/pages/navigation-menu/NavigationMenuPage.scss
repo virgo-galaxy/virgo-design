@@ -4,8 +4,12 @@ body:has(.components-documentation) {
   }
 
   @media (max-width: 760px) {
+    .navigation-menu-hero-stage > nav {
+      --navigation-menu-control-padding: var(--vd-spacing-8);
+    }
+
     .navigation-menu-hero-stage {
-      padding: var(--vd-spacing-16);
+      padding: var(--vd-spacing-16) var(--vd-spacing-8);
     }
   }
 }

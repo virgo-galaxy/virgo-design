@@ -1,6 +1,6 @@
 .root {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: clamp(var(--vd-spacing-8), 3vw, var(--vd-spacing-20));
   min-height: 40px;
 }

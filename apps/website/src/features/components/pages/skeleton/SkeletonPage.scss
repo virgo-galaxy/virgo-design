@@ -1,9 +1,9 @@
 body:has(.components-documentation) {
   .skeleton-card {
     display: grid;
-    width: calc(var(--vd-sizing-80) * 4);
+    width: min(calc(var(--vd-sizing-80) * 4), 90%);
     gap: var(--vd-spacing-20);
-    margin: var(--vd-spacing-32);
+    margin-block: var(--vd-spacing-32);
     padding: var(--vd-spacing-20);
     border: var(--vd-stroke-width, var(--vd-border-width-1)) var(--vd-border-style-solid)
       var(--vd-border-subtle);

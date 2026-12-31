@@ -11,7 +11,10 @@ export default function App() {
       <Layout.Header
         contentAlign="center"
         height={64}
-        surface={{ background: { type: 'color', value: 'var(--vd-brand-5)' }, border: 'none' }}
+        surface={{
+          background: { type: 'color', value: 'var(--vd-surface-secondary)' },
+          border: 'none',
+        }}
         className={styles.header!}
       >
         {t('examples.layout.copy.header')}
@@ -19,15 +22,21 @@ export default function App() {
 
       <Layout direction="horizontal">
         <Layout.Sidebar
-          width={224}
-          surface={{ background: { type: 'color', value: 'var(--vd-brand-6)' }, border: 'none' }}
+          width="min(224px, 32%)"
+          surface={{
+            background: { type: 'color', value: 'var(--vd-fill-selected)' },
+            border: 'none',
+          }}
         >
           <span className={styles.label!}>{t('examples.layout.copy.sidebar')}</span>
         </Layout.Sidebar>
 
         <Layout.Lane
           inset={24}
-          surface={{ background: { type: 'color', value: 'var(--vd-brand-4)' }, border: 'none' }}
+          surface={{
+            background: { type: 'color', value: 'var(--vd-surface-background)' },
+            border: 'none',
+          }}
           className={styles.lane!}
         >
           <Layout.Content as="div" className={styles.content!}>
@@ -37,7 +46,10 @@ export default function App() {
       </Layout>
 
       <Layout.Footer
-        surface={{ background: { type: 'color', value: 'var(--vd-brand-5)' }, border: 'none' }}
+        surface={{
+          background: { type: 'color', value: 'var(--vd-surface-secondary)' },
+          border: 'none',
+        }}
         className={styles.footer!}
       >
         {t('examples.layout.copy.footer')}

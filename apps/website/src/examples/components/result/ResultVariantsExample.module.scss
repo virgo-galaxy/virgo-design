@@ -1,7 +1,31 @@
 .root {
+  container-type: inline-size;
   display: grid;
-  gap: var(--vd-spacing-24);
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  row-gap: var(--vd-spacing-24);
   width: 100%;
   min-width: 0;
+}
+
+.root > * {
+  padding: var(--vd-spacing-16);
+  grid-column: span 12;
+}
+
+@container (min-width: 460px) {
+  .root > * {
+    grid-column: span 6;
+  }
+}
+
+@container (min-width: 690px) {
+  .root > :nth-child(n + 5) {
+    grid-column: span 4;
+  }
+}
+
+@container (min-width: 880px) {
+  .root > :nth-child(-n + 4) {
+    grid-column: span 3;
+  }
 }

@@ -8,7 +8,7 @@ import styles from './LayoutSidebarExample.module.scss';
 function SidebarBrand() {
   const { t } = useTranslation();
 
-  return <span aria-label={t('examples.layout.copy.logo')} className={styles.root!} />;
+  return <span role="img" aria-label={t('examples.layout.copy.logo')} className={styles.root!} />;
 }
 
 function Navigation({ compact = false }: { compact?: boolean }) {

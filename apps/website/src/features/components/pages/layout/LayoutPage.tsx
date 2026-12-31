@@ -29,7 +29,7 @@ function HeroLayout() {
             width="25%"
             surface={{
               border: 'none',
-              background: { type: 'color', value: 'var(--vd-brand-6)' },
+              background: { type: 'color', value: 'var(--vd-fill-selected)' },
             }}
           >
             {t('examples.layout.copy.sidebar')}

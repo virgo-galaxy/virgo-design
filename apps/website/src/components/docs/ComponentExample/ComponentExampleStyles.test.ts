@@ -16,6 +16,7 @@ describe('ComponentExample shared preview geometry', () => {
     expect(css).toContain(
       'padding-block-end: calc(var(--component-example-inset) + var(--vd-sizing-24) + var(--vd-spacing-12))',
     );
+    expect(css).toContain('grid-template-columns: minmax(0, 1fr)');
     expect(css).toContain('padding-inline: var(--vd-spacing-16)');
     expect(css).toContain('inset-inline-end: var(--component-example-inset)');
     expect(css).toContain('inset-block-end: var(--component-example-inset)');

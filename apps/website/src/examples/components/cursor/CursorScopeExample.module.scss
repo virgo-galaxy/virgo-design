@@ -27,3 +27,20 @@
   border: 1px dashed var(--vd-border-subtle);
   border-radius: var(--vd-shape-radius-8, var(--vd-radius-8));
 }
+
+.stage,
+.regions {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.native {
+  max-width: 100%;
+}
+
+.regions button {
+  max-width: 100%;
+  height: auto;
+  min-height: var(--vd-control-medium-height, var(--vd-sizing-36));
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

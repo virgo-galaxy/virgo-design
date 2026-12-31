@@ -4,6 +4,9 @@ import { componentExampleEnUS } from './en-US';
 
 export const componentExampleZhCN = {
   componentExample: {
+    height: '高度 {{value}}',
+    fontSize: '字号 {{value}}',
+    radius: '圆角 {{value}}',
     openInNewWindow: '在新窗口中打开',
     openNamedInNewWindow: '在新窗口中打开 {{title}}',
     viewSource: '查看源码',
