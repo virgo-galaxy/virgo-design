@@ -4,6 +4,7 @@
 
 - Use clean, geometric silhouettes. Small chamfers give suitable UI icons a subtle cyber-inspired
   style. Match the depth and angle of cuts on comparable corners and check them at 16 px.
+  Keep circular lenses and dials round. Prefer a legible silhouette when a cut would obscure it.
 - Preserve the defining contours of globe arcs and glyphs such as Japanese `の`. Use a chamfer
   only where it preserves the shape's identity and readability.
 - Keep the original contours and proportions of recognizable brand marks such as Apple, X and
@@ -37,7 +38,10 @@
 - Update `metadata.json` with family, variant, category, search terms and animation support.
   Use the existing category that best describes the icon's primary purpose, shared across its
   variants. Add a category when it represents a distinct, recurring use that the current
-  categories handle poorly. Update the catalogue's English and Chinese labels and search terms.
+  categories handle poorly. Keep English tags in the manifest. Add
+  family terms for Simplified Chinese, Traditional Chinese, Japanese and Korean in
+  [search-keywords.ts](../../apps/website/src/features/icons/search-keywords.ts). Check all five
+  languages in the catalogue, including categories, variants and links from detail pages.
 - Review `relatedGroups` in the [website catalogue](../../apps/website/src/features/icons/related.ts).
   Group family IDs by a strong relationship, such as shared purpose, neighboring states or
   equivalent actions. Category and visual similarity alone are weak signals. Use smaller groups

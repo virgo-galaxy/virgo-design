@@ -5,13 +5,17 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
+import { useAppLocale } from '@/i18n';
+
 import { getIconSvg, iconComponents, iconManifest } from './catalogue';
 import { IconCodePanel } from './IconCodePanel';
 import { IconsExplorer } from './IconsExplorer';
 import { getRelatedIcons } from './related';
+import { iconTags } from './search-keywords';
 
 export function IconDetail({ id }: { id: string }) {
   const { t } = useTranslation();
+  const locale = useAppLocale();
   const [previewAnimation, setPreviewAnimation] = useState<{
     id: string;
     value: IconAnimation | undefined;
@@ -98,7 +102,7 @@ export function IconDetail({ id }: { id: string }) {
         <div>
           <dt>{t('icons.tags')}</dt>
           <dd>
-            {icon.tags.map((tag) => (
+            {iconTags(icon, locale).map((tag) => (
               <Link
                 className="icon-platform-term"
                 key={tag}

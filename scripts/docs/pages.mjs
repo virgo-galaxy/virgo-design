@@ -42,6 +42,7 @@ export async function collectSources(sources) {
   const { tokenNavigationGroups } = await load('pages/tokens/token-navigation.ts');
   const { iconManifest } = await load('features/icons/catalogue.ts');
   const { iconAnimationIdeaKey } = await load('features/icons/search.ts');
+  const { iconTags } = await load('features/icons/search-keywords.ts');
   const { localeOptions } = await load('i18n/locale.ts');
   const { tokenCatalog } = await import('../../packages/tokens/dist/catalog.js');
   const { themePresets } = await load('@virgo-design/themes');
@@ -59,6 +60,7 @@ export async function collectSources(sources) {
     docs,
     examples,
     icons: iconManifest,
+    iconTags,
     iconAnimationIdeaKey,
     localeOptions,
     tokenCatalog,
@@ -136,7 +138,7 @@ export function pages(data, packages, locale) {
         const description =
           id === 'en-US'
             ? icon.description
-            : [name, category, variant, t.icons.codeExample].join(' · ');
+            : [data.iconTags(icon, id)[0], category, variant, t.icons.codeExample].join(' · ');
         return add('/icons/' + icon.id, name, description, [
           inline(pkg.name + '@' + pkg.version),
           [
@@ -144,7 +146,7 @@ export function pages(data, packages, locale) {
             [t.icons.category, category],
             [t.icons.variant, variant],
             [t.icons.aliases, icon.aliases.join(', ')],
-            [t.icons.tags, icon.tags.join(', ')],
+            [t.icons.tags, data.iconTags(icon, id).join(', ')],
           ]
             .filter(([, value]) => value)
             .map(([label, value]) => '- **' + label + '** ' + value)

@@ -6,6 +6,7 @@ import { MemoryRouter, Route, Routes, useLocation, useParams } from 'react-route
 import { describe, expect, it, vi } from 'vitest';
 
 import { setAppLocale } from '@/i18n';
+import { localeOptions } from '@/i18n/locale';
 import { copyTextToClipboard } from '@/shared/lib/clipboard';
 import { AppearanceContext } from '@/shared/theme/appearance-context';
 
@@ -15,6 +16,7 @@ import { IconDetail } from './IconDetail';
 import { IconStudio } from './IconStudio';
 import { getRelatedIcons } from './related';
 import { iconAnimationIdeaKey, searchWebsiteIcons, sortCatalogueIcons } from './search';
+import { iconTags } from './search-keywords';
 
 vi.mock('@/shared/lib/clipboard', () => ({
   copyTextToClipboard: vi.fn().mockResolvedValue(undefined),
@@ -30,6 +32,36 @@ const selectFormat = async (label: string, trigger = 'Code format') => {
   await userEvent.click(screen.getByRole('option', { name: label }));
 };
 describe('Icons platform', () => {
+  it.each(localeOptions)('indexes every family and variant in $value', ({ value }) => {
+    const families = new Set(iconManifest.map((icon) => icon.family));
+    for (const family of families) {
+      const variants = iconManifest.filter((icon) => icon.family === family);
+      const [keyword] = iconTags(variants[0]!, value);
+      expect(keyword?.trim(), family).toBeTruthy();
+      const results = searchWebsiteIcons(keyword!).map((icon) => icon.id);
+      expect(results, family).toEqual(expect.arrayContaining(variants.map((icon) => icon.id)));
+    }
+  });
+
+  it.each([
+    ['en-US', 'camera', 'camera filled', 'camera-filled'],
+    ['zh-CN', '相机', '相机 实心', 'camera-filled'],
+    ['zh-TW', '相機', '鍵盤 實心', 'keyboard-filled'],
+    ['ja-JP', 'カメラ', 'カメラ 塗りつぶし', 'camera-filled'],
+    ['ko-KR', '카메라', '톱니바퀴 윤곽선', 'settings'],
+  ] as const)(
+    'links %s terms to the same catalogue across language changes',
+    async (locale, word, query, id) => {
+      await act(() => setAppLocale(locale));
+      mount(<IconDetail id="camera" />);
+      expect(screen.getByRole('link', { name: word })).toHaveAttribute(
+        'href',
+        '/icons?q=' + encodeURIComponent(word),
+      );
+      expect(searchWebsiteIcons(query).map((icon) => icon.id)).toEqual([id]);
+    },
+  );
+
   it.each([
     ['camera', '相机', 'microphone'],
     ['keyboard', '快捷键', 'arrow-enter'],
@@ -60,6 +92,12 @@ describe('Icons platform', () => {
       }
     },
   );
+  it('preserves partial matches without including the wrong variant', () => {
+    const results = searchWebsiteIcons('설정 윤곽선');
+    expect(results.map((icon) => icon.id)).toContain('settings');
+    expect(results.every((icon) => icon.variant === 'outline')).toBe(true);
+  });
+
   it('lists the silver Grok bot with its public import and original SVG export', async () => {
     expect(searchWebsiteIcons('亮银 机器人').map((icon) => icon.id)).toEqual(['grok-bot']);
     mount(<IconDetail id="grok-bot" />);
@@ -334,7 +372,7 @@ describe('Icons platform', () => {
     await act(() => setAppLocale('zh-CN'));
     expect(screen.getByRole('button', { name: '动画播放' })).toHaveTextContent('非动画');
   });
-  it('keeps catalogue, categories and English / Chinese results in canonical A–Z order', () => {
+  it('keeps catalogue, categories and localized results in canonical A–Z order', () => {
     const assertOrder = (records: readonly { id: string }[]) => {
       const ids = records.map((icon) => icon.id);
       expect(ids).toEqual(
@@ -343,7 +381,15 @@ describe('Icons platform', () => {
     };
     assertOrder(searchWebsiteIcons(''));
     for (const category of iconCategories) assertOrder(searchWebsiteIcons('', category));
-    for (const query of ['arrow', '箭头', 'navigation', '导航']) {
+    for (const query of [
+      'arrow',
+      '箭头',
+      'navigation',
+      '导航',
+      '導覽',
+      'ナビゲーション',
+      '내비게이션',
+    ]) {
       const results = searchWebsiteIcons(query);
       expect(results.length).toBeGreaterThan(1);
       assertOrder(results);
@@ -423,9 +469,12 @@ describe('Icons platform', () => {
       expect(names()).toEqual(english);
     },
   );
-  it.each(['gear', '设置', '齿轮', '系统 偏好'])('searches English and Chinese: %s', (query) => {
-    expect(searchWebsiteIcons(query).map((icon) => icon.id)).toContain('settings');
-  });
+  it.each(['gear', '设置', '齿轮', '系统 偏好', '系統 齒輪', 'システム 歯車', '시스템 톱니바퀴'])(
+    'searches translated categories and terms for %s',
+    (query) => {
+      expect(searchWebsiteIcons(query).map((icon) => icon.id)).toContain('settings');
+    },
+  );
   it.each([
     ['date-picker', 'calendar'],
     ['日历', 'calendar'],
