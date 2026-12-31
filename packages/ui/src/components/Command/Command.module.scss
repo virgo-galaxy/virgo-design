@@ -116,6 +116,11 @@
   flex: 1;
 }
 
+.item[hidden],
+.group[hidden] {
+  display: none;
+}
+
 .shortcut {
   flex: none;
   color: var(--vd-text-tertiary);
