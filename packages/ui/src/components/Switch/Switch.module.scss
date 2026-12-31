@@ -1,17 +1,22 @@
 .root {
-  --switch-width: var(--vd-sizing-44);
-  --switch-height: var(--vd-sizing-24);
-  --switch-thumb-width: var(--vd-sizing-20);
-  --switch-thumb-height: var(--vd-sizing-20);
-  --switch-thumb-inset: var(--vd-spacing-2);
-  --switch-thumb-travel: var(--vd-sizing-20);
+  --switch-thumb-travel: calc(
+    var(--switch-width) - var(--switch-thumb-width) - 2 * var(--switch-thumb-inset)
+  );
+  --switch-width: var(--vd-switch-width, var(--vd-sizing-44));
+  --switch-height: var(--vd-switch-height, var(--vd-sizing-24));
+  --switch-thumb-width: var(--vd-switch-thumb-width, var(--vd-sizing-20));
+  --switch-thumb-height: var(--vd-switch-thumb-height, var(--vd-sizing-20));
+  --switch-thumb-inset: var(--vd-switch-thumb-inset, var(--vd-spacing-2));
   --switch-gap: var(--vd-spacing-8);
-  --switch-background: var(--vd-surface-strong);
-  --switch-background-hover: var(--vd-fill-hover);
-  --switch-background-checked: var(--vd-brand-primary);
-  --switch-background-checked-hover: var(--vd-brand-primary-hover);
-  --switch-thumb-background: var(--vd-surface-default);
-  --switch-thumb-checked: var(--vd-brand-foreground);
+  --switch-background: var(--vd-switch-background, var(--vd-surface-strong));
+  --switch-background-hover: var(--vd-switch-background-hover, var(--vd-fill-hover));
+  --switch-background-checked: var(--vd-switch-background-checked, var(--vd-brand-primary));
+  --switch-background-checked-hover: var(
+    --vd-switch-background-checked-hover,
+    var(--vd-brand-primary-hover)
+  );
+  --switch-thumb-background: var(--vd-switch-thumb-background, var(--vd-surface-default));
+  --switch-thumb-checked: var(--vd-switch-thumb-checked, var(--vd-brand-foreground));
   --switch-focus: var(--vd-border-focus);
 
   position: relative;
@@ -25,22 +30,19 @@
 }
 
 .root[data-size='small'] {
-  --switch-width: var(--vd-sizing-28);
-  --switch-height: var(--vd-sizing-16);
-  --switch-thumb-width: var(--vd-sizing-12);
-  --switch-thumb-height: var(--vd-sizing-12);
-  --switch-thumb-travel: var(--vd-sizing-12);
+  --switch-width: var(--vd-switch-width, var(--vd-sizing-28));
+  --switch-height: var(--vd-switch-height, var(--vd-sizing-16));
+  --switch-thumb-width: var(--vd-switch-thumb-width, var(--vd-sizing-12));
+  --switch-thumb-height: var(--vd-switch-thumb-height, var(--vd-sizing-12));
   --switch-gap: var(--vd-spacing-6);
 }
 
 .root[data-size='default'][data-has-content] {
-  --switch-width: var(--vd-sizing-56);
-  --switch-thumb-travel: var(--vd-sizing-32);
+  --switch-width: var(--vd-switch-width, var(--vd-sizing-56));
 }
 
 .root[data-size='small'][data-has-content] {
-  --switch-width: var(--vd-sizing-44);
-  --switch-thumb-travel: var(--vd-sizing-28);
+  --switch-width: var(--vd-switch-width, var(--vd-sizing-44));
 }
 
 .native {
@@ -58,6 +60,7 @@
   position: relative;
   display: inline-flex;
   flex: none;
+  box-sizing: border-box;
   width: var(--switch-width);
   height: var(--switch-height);
   align-items: center;
@@ -214,19 +217,17 @@
 
 /* Console-style fader appearance */
 .root[data-appearance='fader'] {
-  --switch-width: var(--vd-sizing-44);
-  --switch-height: var(--vd-sizing-24);
-  --switch-thumb-width: var(--vd-sizing-12);
-  --switch-thumb-height: var(--vd-sizing-20);
-  --switch-thumb-travel: var(--vd-sizing-28);
+  --switch-width: var(--vd-switch-width, var(--vd-sizing-44));
+  --switch-height: var(--vd-switch-height, var(--vd-sizing-24));
+  --switch-thumb-width: var(--vd-switch-thumb-width, var(--vd-sizing-12));
+  --switch-thumb-height: var(--vd-switch-thumb-height, var(--vd-sizing-20));
 }
 
 .root[data-appearance='fader'][data-size='small'] {
-  --switch-width: var(--vd-sizing-32);
-  --switch-height: var(--vd-sizing-20);
-  --switch-thumb-width: var(--vd-sizing-12);
-  --switch-thumb-height: var(--vd-sizing-16);
-  --switch-thumb-travel: var(--vd-sizing-16);
+  --switch-width: var(--vd-switch-width, var(--vd-sizing-32));
+  --switch-height: var(--vd-switch-height, var(--vd-sizing-20));
+  --switch-thumb-width: var(--vd-switch-thumb-width, var(--vd-sizing-12));
+  --switch-thumb-height: var(--vd-switch-thumb-height, var(--vd-sizing-16));
 }
 
 .root[data-appearance='fader'] {

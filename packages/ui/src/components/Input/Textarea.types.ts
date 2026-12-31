@@ -18,4 +18,10 @@ export interface TextareaProps extends Omit<PrimitiveTextareaProps, 'size'> {
    * @default false
    */
   invalid?: boolean;
+  /** Expand and shrink with content. Manual resizing stays enabled when omitted. */
+  autoSize?: boolean;
+  /** Minimum visible rows with autoSize. Defaults to rows or one. */
+  minRows?: number;
+  /** Maximum visible rows before scrolling with autoSize. Defaults to no limit. */
+  maxRows?: number;
 }

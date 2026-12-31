@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -7,6 +7,36 @@ import { Textarea } from './Textarea';
 import type { TextareaSize } from './Textarea.types';
 
 describe('Textarea', () => {
+  it('grows from rows, caps the height and restores native sizing on opt-out', () => {
+    const props = {
+      autoSize: true,
+      rows: 2,
+      maxRows: 3,
+      style: {
+        lineHeight: '20px',
+        padding: '4px',
+        border: '1px solid',
+        boxSizing: 'border-box' as const,
+      },
+    };
+    const { rerender } = render(<Textarea {...props} />);
+    const field = screen.getByRole('textbox');
+    const height = () => field.style.getPropertyValue('--textarea-auto-height');
+    expect(height()).toBe('50px');
+    Object.defineProperty(field, 'scrollHeight', {
+      configurable: true,
+      get: () => (field.textContent || (field as HTMLTextAreaElement).value ? 108 : 28),
+    });
+    fireEvent.input(field, { target: { value: 'long' } });
+    expect(height()).toBe('70px');
+    expect(field.style.getPropertyValue('--textarea-auto-overflow')).toBe('auto');
+    fireEvent.input(field, { target: { value: '' } });
+    expect(height()).toBe('50px');
+    rerender(<Textarea />);
+    expect(height()).toBe('');
+    expect(field).not.toHaveAttribute('data-auto-size');
+  });
+
   it('uses the default medium size', () => {
     render(<Textarea aria-label="Description" />);
 

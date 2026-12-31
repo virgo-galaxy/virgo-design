@@ -42,6 +42,13 @@
     box-shadow var(--vd-motion-interaction-duration, var(--vd-duration-120))
       var(--vd-motion-easing-standard, var(--vd-easing-standard));
 
+  &[data-auto-size] {
+    min-height: 0;
+    height: var(--textarea-auto-height, auto);
+    overflow-y: var(--textarea-auto-overflow, hidden);
+    resize: none;
+  }
+
   &::placeholder {
     color: var(--textarea-placeholder);
     opacity: 1;

@@ -11,6 +11,11 @@ describe('Switch', () => {
 
     const control = screen.getByRole('switch', { name: 'Sync changes' });
     expect(control.closest('label')).toHaveAttribute('data-appearance', 'toggle');
+    for (const slot of ['visual-control', 'rail', 'thumb']) {
+      expect(
+        control.closest('label')?.querySelector('[data-slot="' + slot + '"]'),
+      ).toBeInTheDocument();
+    }
     expect(control.closest('label')).toHaveAttribute('data-size', 'default');
   });
 

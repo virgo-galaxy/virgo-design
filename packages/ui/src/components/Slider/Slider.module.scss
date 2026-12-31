@@ -3,7 +3,7 @@
   appearance: none;
   padding: 0;
   --slider-direction: to right;
-  --slider-color: var(--vd-brand-primary);
+  --slider-color: var(--vd-slider-fill, var(--vd-brand-primary));
   &:dir(rtl) {
     --slider-direction: to left;
   }
@@ -16,38 +16,48 @@
   background: transparent;
   color-scheme: var(--virgo-native-color-scheme, light);
   &::-webkit-slider-runnable-track {
-    height: var(--vd-spacing-4);
+    height: var(--vd-slider-track-height, var(--vd-spacing-4));
     border-radius: var(--vd-indicator-radius, var(--vd-radius-full));
     background: linear-gradient(
       var(--slider-direction),
       var(--slider-color) var(--slider-progress),
-      var(--vd-border-default) var(--slider-progress)
+      var(--vd-slider-track, var(--vd-border-default)) var(--slider-progress)
     );
   }
   &::-webkit-slider-thumb {
     appearance: none;
-    width: var(--vd-sizing-16);
-    height: var(--vd-sizing-16);
-    margin-top: calc((var(--vd-spacing-4) - var(--vd-sizing-16)) / 2);
-    border: 0;
+    width: var(--vd-slider-thumb-size, var(--vd-sizing-16));
+    height: var(--vd-slider-thumb-size, var(--vd-sizing-16));
+    margin-top: calc(
+      (
+          var(--vd-slider-track-height, var(--vd-spacing-4)) - var(
+              --vd-slider-thumb-size,
+              var(--vd-sizing-16)
+            )
+        ) /
+        2
+    );
+    box-sizing: border-box;
+    border: var(--vd-slider-thumb-border, 0);
     border-radius: var(--vd-indicator-radius, var(--vd-radius-full));
-    background: var(--slider-color);
+    background: var(--vd-slider-thumb, var(--slider-color));
   }
   &::-moz-range-track,
   &::-moz-range-progress {
-    height: var(--vd-spacing-4);
+    height: var(--vd-slider-track-height, var(--vd-spacing-4));
     border-radius: var(--vd-indicator-radius, var(--vd-radius-full));
-    background: var(--vd-border-default);
+    background: var(--vd-slider-track, var(--vd-border-default));
   }
   &::-moz-range-progress {
     background: var(--slider-color);
   }
   &::-moz-range-thumb {
-    width: var(--vd-sizing-16);
-    height: var(--vd-sizing-16);
-    border: 0;
+    width: var(--vd-slider-thumb-size, var(--vd-sizing-16));
+    height: var(--vd-slider-thumb-size, var(--vd-sizing-16));
+    box-sizing: border-box;
+    border: var(--vd-slider-thumb-border, 0);
     border-radius: var(--vd-indicator-radius, var(--vd-radius-full));
-    background: var(--slider-color);
+    background: var(--vd-slider-thumb, var(--slider-color));
   }
   &[data-size='small'] {
     height: var(--vd-control-small-height, var(--vd-sizing-28));
@@ -75,7 +85,7 @@
   min-width: 0;
   width: 100%;
   height: var(--vd-control-medium-height, var(--vd-sizing-36));
-  padding-inline: var(--vd-spacing-8);
+  padding-inline: calc(var(--vd-slider-thumb-size, var(--vd-sizing-16)) / 2);
   box-sizing: border-box;
   touch-action: none;
   cursor: pointer;
@@ -88,9 +98,9 @@
   [data-slot='track'] {
     position: relative;
     width: 100%;
-    height: var(--vd-spacing-4);
+    height: var(--vd-slider-track-height, var(--vd-spacing-4));
     border-radius: var(--vd-indicator-radius, var(--vd-radius-full));
-    background: var(--vd-border-default);
+    background: var(--vd-slider-track, var(--vd-border-default));
   }
   [data-slot='range'] {
     position: absolute;
@@ -98,18 +108,21 @@
     inset-inline-start: var(--slider-range-start);
     inset-inline-end: calc(100% - var(--slider-range-end));
     border-radius: inherit;
-    background: var(--vd-brand-primary);
+    background: var(--vd-slider-fill, var(--vd-brand-primary));
   }
   [data-slot='thumb'] {
     position: absolute;
     top: 50%;
     transform: translate(-50%, -50%);
     box-sizing: border-box;
-    width: var(--vd-sizing-16);
-    height: var(--vd-sizing-16);
-    border: var(--vd-focus-width, var(--vd-border-width-2)) solid var(--vd-brand-primary);
+    width: var(--vd-slider-thumb-size, var(--vd-sizing-16));
+    height: var(--vd-slider-thumb-size, var(--vd-sizing-16));
+    border: var(
+      --vd-slider-thumb-border,
+      var(--vd-focus-width, var(--vd-border-width-2)) solid var(--vd-brand-primary)
+    );
     border-radius: var(--vd-indicator-radius, var(--vd-radius-full));
-    background: var(--vd-surface-default);
+    background: var(--vd-slider-thumb, var(--vd-surface-default));
     outline: none;
     &:hover,
     &:focus {

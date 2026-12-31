@@ -1,7 +1,9 @@
 import { Textarea as PrimitiveTextarea } from '@virgo-design/primitives';
-import { forwardRef } from 'react';
+import { forwardRef, useRef } from 'react';
 
+import { useComposedRefs } from '../../internal/utils/composeRefs';
 import type { TextareaProps } from './Textarea.types';
+import { useTextareaSize } from './useTextareaSize';
 
 import styles from './Textarea.module.scss';
 
@@ -17,6 +19,9 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   {
     size = 'medium',
     invalid = false,
+    autoSize = false,
+    minRows,
+    maxRows,
     disabled,
     readOnly,
     className,
@@ -25,12 +30,16 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   },
   forwardedRef,
 ) {
+  const localRef = useRef<HTMLTextAreaElement>(null);
+  const ref = useComposedRefs(forwardedRef, localRef);
+  useTextareaSize(localRef, autoSize, minRows ?? props.rows ?? 1, maxRows);
   const isInvalid = invalid || hasAriaInvalidValue(ariaInvalid);
 
   return (
     <PrimitiveTextarea
       {...props}
-      ref={forwardedRef}
+      ref={ref}
+      data-auto-size={autoSize || undefined}
       aria-invalid={invalid ? true : ariaInvalid}
       className={joinClassNames(styles.root, className)}
       data-disabled={disabled || undefined}

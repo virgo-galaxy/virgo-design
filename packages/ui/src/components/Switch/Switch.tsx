@@ -42,7 +42,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
       />
 
       <span className={styles.control} aria-hidden="true" data-slot="visual-control">
-        <span className={styles.rail} />
+        <span data-slot="rail" className={styles.rail} />
 
         {appearance === 'toggle' && hasContent ? (
           <span className={styles.contents}>
@@ -51,7 +51,7 @@ export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
           </span>
         ) : null}
 
-        <span className={styles.thumb} />
+        <span data-slot="thumb" className={styles.thumb} />
       </span>
 
       {children !== undefined ? (
