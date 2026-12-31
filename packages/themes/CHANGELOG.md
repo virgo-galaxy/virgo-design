@@ -1,5 +1,15 @@
 # @virgo-design/themes
 
+## 0.1.2
+
+### Patch Changes
+
+- b66c5fe: Allow compatible updates of internal library dependencies without republishing dependent packages.
+  Public libraries now use caret dependency ranges and are versioned independently.
+- 1466c99: Improve text, link and status contrast across light and dark surfaces in the Glass, Retro and Soft themes.
+- Updated dependencies
+  - @virgo-design/tokens@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes

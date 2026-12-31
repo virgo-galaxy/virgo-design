@@ -1,5 +1,15 @@
 # @virgo-design/charts
 
+## 0.1.2
+
+### Patch Changes
+
+- 244b8f7: Resolve chart colors in one scoped measurement pass and avoid redundant DOM reads for common palette values.
+- b66c5fe: Allow compatible updates of internal library dependencies without republishing dependent packages.
+  Public libraries now use caret dependency ranges and are versioned independently.
+- Updated dependencies
+  - @virgo-design/tokens@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes

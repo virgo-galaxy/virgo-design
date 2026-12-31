@@ -1,5 +1,11 @@
 # @virgo-design/colors
 
+## 0.1.2
+
+### Patch Changes
+
+- 1466c99: Accept three-digit HEX colors for OKLCH scales and conversions while retaining the existing output casing.
+
 ## 0.1.1
 
 ### Patch Changes

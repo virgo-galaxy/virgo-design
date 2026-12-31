@@ -1,5 +1,13 @@
 # @virgo-design/create
 
+## 0.1.2
+
+### Patch Changes
+
+- 1466c99: Connect the default UI labels to the active language in new Vite and Next.js Starter projects. Existing projects can wrap their application in the UI LocaleProvider and pass the locale matching the resolved i18next language.
+- 07e45f0: Offer English, Simplified Chinese, Traditional Chinese, Japanese and Korean in Pro and Starter. Search accessible Pro pages from the header with Ctrl+K or Command+K.
+- Generate projects with UI, themes, tokens and charts at `0.1.2` where used, icons at `0.1.3` and fonts at `0.1.1`. Starter and Pro import all five language packs from `@virgo-design/ui/locale`.
+
 ## 0.1.1
 
 ### Patch Changes

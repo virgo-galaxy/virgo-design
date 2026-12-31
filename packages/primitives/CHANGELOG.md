@@ -1,5 +1,12 @@
 # @virgo-design/primitives
 
+## 0.1.2
+
+### Patch Changes
+
+- c873c89: Let input methods handle candidate navigation and confirmation in Command.Input.
+- 1466c99: Keep controls in sync with native form resets, mount scoped portals in the correct container and restore focus after dialogs close. Preserve inert content on React 18 and improve menu semantics. Preserve component modules for tree shaking.
+
 ## 0.1.1
 
 ### Patch Changes

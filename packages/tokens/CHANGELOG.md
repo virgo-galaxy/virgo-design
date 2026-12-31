@@ -1,5 +1,15 @@
 # @virgo-design/tokens
 
+## 0.1.2
+
+### Patch Changes
+
+- b66c5fe: Allow compatible updates of internal library dependencies without republishing dependent packages.
+  Public libraries now use caret dependency ranges and are versioned independently.
+- 1466c99: Reject invalid required color values and unresolved Virgo token references without a fallback. Theme validation may now flag declarations that were previously counted as valid.
+- Updated dependencies
+  - @virgo-design/colors@0.1.2
+
 ## 0.1.1
 
 ### Patch Changes

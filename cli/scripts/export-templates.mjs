@@ -317,36 +317,6 @@ async function materializeProSources(application, directory) {
   }
 }
 
-// The pinned UI 0.1.1 lacks three packs. Keep standalone projects usable until
-// their baseline advances, without duplicating translations in the repository.
-async function materializeLocalePacks(directory) {
-  const filename = 'src/i18n/react/packs.ts';
-  const source = await readText(path.join(directory, filename));
-  const packs = await Promise.all(
-    ['zh-TW', 'ja-JP', 'ko-KR'].map(async (locale) => {
-      const file = path.join(root, 'packages/ui/src/locale/locales', locale + '.ts');
-      const content = await readText(file);
-      return content
-        .slice(content.indexOf('export const '))
-        .replace('export const ', 'const ')
-        .replace(': UILocale', ': TemplateLocale');
-    }),
-  );
-  await writeFormatted(
-    directory,
-    filename,
-    `import { enUS, type UILocale, zhCN } from '@virgo-design/ui/locale';
-
-type TemplateLocale = UILocale & {
-  slider: { thumbLabel: (position: number) => string };
-  carousel: { roleDescription: string; slideRoleDescription: string };
-};
-
-${packs.join('\n')}
-${source.slice(source.indexOf('export const packs'))}`,
-  );
-}
-
 async function exportMinimal(output, variant, repository, base, libraryVersions) {
   const template = { ...variant, id: `minimal-${variant.id}`, tier: 'minimal' };
   const vite = variant.framework === 'vite';
@@ -613,19 +583,6 @@ export async function exportTemplates() {
       });
     }
     await materializeProSources(application, directory);
-    if (libraryVersions['@virgo-design/ui'] === '0.1.1') {
-      await materializeLocalePacks(directory);
-      // The pinned Command.Item style overrides the browser's hidden rule.
-      const baseStyle = path.join(
-        directory,
-        'src/styles',
-        template.style === 'scss-modules' ? 'base.scss' : 'base.css',
-      );
-      await writeFile(
-        baseStyle,
-        (await readText(baseStyle)) + '\n[data-command-item][hidden] {\n  display: none;\n}\n',
-      );
-    }
     if (template.framework === 'next') await adaptNextPackageAssets(path.join(directory, 'src'));
     const manifest = await readJson(path.join(application, 'package.json'));
     delete manifest.repository;
