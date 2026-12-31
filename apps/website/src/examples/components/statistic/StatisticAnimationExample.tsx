@@ -2,15 +2,18 @@ import { Button, Statistic } from '@virgo-design/ui';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useAppLocale } from '@/i18n';
+
 import styles from './StatisticAnimationExample.module.scss';
 
 export default function App() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
+  const locale = useAppLocale();
   const [value, setValue] = useState(256);
   const [version, setVersion] = useState(0);
   const format = useMemo(
-    () => new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 0 }),
-    [i18n.language],
+    () => new Intl.NumberFormat(locale, { maximumFractionDigits: 0 }),
+    [locale],
   );
   return (
     <div className={styles.root}>

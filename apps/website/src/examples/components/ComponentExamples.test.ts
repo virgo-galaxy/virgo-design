@@ -1,3 +1,5 @@
+import { resolve } from 'node:path';
+
 import type { ComponentType } from 'react';
 import { compileString } from 'sass';
 import * as ts from 'typescript';
@@ -49,6 +51,40 @@ describe('Executable component example sources', () => {
       ).toHaveLength(1);
     }
   });
+
+  it('type checks the standalone copies without website helpers', () => {
+    const sources = new Map(
+      definitions.map(({ id, source }) => [
+        ts.sys.resolvePath(resolve('apps/website', id + '.tsx')),
+        source,
+      ]),
+    );
+    const options: ts.CompilerOptions = {
+      target: ts.ScriptTarget.ES2022,
+      module: ts.ModuleKind.ESNext,
+      moduleResolution: ts.ModuleResolutionKind.Bundler,
+      jsx: ts.JsxEmit.ReactJSX,
+      strict: true,
+      noEmit: true,
+      skipLibCheck: true,
+      types: ['vite/client'],
+      paths: {
+        '@virgo-design/ui': [resolve('packages/ui/src/index.ts')],
+        '@virgo-design/primitives': [resolve('packages/primitives/src/index.ts')],
+        '@virgo-design/icons': [resolve('packages/icons/src/index.ts')],
+      },
+    };
+    const host = ts.createCompilerHost(options);
+    const read = host.readFile;
+    host.readFile = (file) => sources.get(file) ?? read(file);
+    const program = ts.createProgram([...sources.keys()], options, host);
+    const diagnostics = [...sources.keys()].flatMap((file) => {
+      const source = program.getSourceFile(file);
+      if (!source) throw new Error('Missing copied source: ' + file);
+      return program.getSemanticDiagnostics(source);
+    });
+    expect(ts.formatDiagnostics(diagnostics, host)).toBe('');
+  }, 30000);
 
   it.each(definitions)(
     '$id provides a canonical source from its executable file and is independently copyable',
