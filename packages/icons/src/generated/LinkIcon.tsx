@@ -21,7 +21,7 @@ export const LinkIcon = /* @__PURE__ */ forwardRef<SVGSVGElement, LinkIconProps>
     >
       <path
         d={
-          'M10 6v2H8a4 4 0 0 0 0 8h2v2H8A6 6 0 0 1 8 6z M14 6h2a6 6 0 0 1 0 12h-2v-2h2a4 4 0 0 0 0-8h-2z M7 11h10v2H7z'
+          'M9.5 6l.5.5v1l-.5.5H8a4 4 0 0 0 0 8h1.5l.5.5v1l-.5.5H8A6 6 0 0 1 8 6z M14.5 6H16a6 6 0 0 1 0 12h-1.5l-.5-.5v-1l.5-.5H16a4 4 0 0 0 0-8h-1.5l-.5-.5v-1z M7.5 11h9l.5.5v1l-.5.5h-9l-.5-.5v-1z'
         }
         fillRule="evenodd"
       />

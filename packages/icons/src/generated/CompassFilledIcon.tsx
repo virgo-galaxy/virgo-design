@@ -19,7 +19,7 @@ export const CompassFilledIcon = /* @__PURE__ */ forwardRef<SVGSVGElement, Compa
       >
         <path
           d={
-            'M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20z M17 7l-3 7-7 3 3-7z M12 11a1 1 0 1 1 0 2 1 1 0 1 1 0-2z'
+            'M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20z M16.25 7H17v.75L14 14l-6.25 3H7v-.75L10 10z M12 11a1 1 0 1 1 0 2 1 1 0 1 1 0-2z'
           }
           fillRule="evenodd"
         />

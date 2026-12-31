@@ -20,7 +20,9 @@ export const ShieldCheckFilledIcon = /* @__PURE__ */ forwardRef<
       width={size}
     >
       <path
-        d={'M12 2l9 3v6c0 5-4 8.5-9 11-5-2.5-9-6-9-11V5z M7.5 11.5 9 10l2 2 4-4 1.5 1.5L11 15z'}
+        d={
+          'M11.5 2h1l7.75 2.75.75 1V11c0 4.75-3.75 8.5-8.5 11h-1C6.75 19.5 3 15.75 3 11V5.75l.75-1z M7.5 11.25l.75-.75H9l2 2 4-4h.75l.75.75V10l-5 5h-1l-3-3z'
+        }
         fillRule="evenodd"
       />
     </svg>
