@@ -1,3 +1,5 @@
+import './api-description-locales';
+
 import { Breadcrumb, Card, Layout, Tag } from '@virgo-design/ui';
 import { type ReactNode, useLayoutEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';

@@ -25,12 +25,11 @@ pnpm check:api-docs
 
 The generator writes these files under `apps/website/src/generated/`:
 
-| File                                     | Purpose                                  |
-| ---------------------------------------- | ---------------------------------------- |
-| `component-api-reference.generated.ts`   | UI declaration and property facts        |
-| `primitive-api-reference.generated.ts`   | Primitive declaration and property facts |
-| `api-description-resources.generated.ts` | English description resources            |
-| `api-reference.generated.ts`             | Re-export barrel for the fact registries |
+| File                                   | Purpose                                  |
+| -------------------------------------- | ---------------------------------------- |
+| `component-api-reference.generated.ts` | UI declaration and property facts        |
+| `primitive-api-reference.generated.ts` | Primitive declaration and property facts |
+| `api-reference.generated.ts`           | Re-export barrel for the fact registries |
 
 Commit regenerated output with its source change. If generated imports or output structure need
 to change, update the generator and regenerate. `pnpm check:api-docs` compares every output with
@@ -45,13 +44,13 @@ registry or adding Chinese JSDoc to package source.
 
 Changing only a Chinese description does not require regeneration. Changing public API facts or
 English JSDoc does. `ApiReference` resolves translated descriptions and falls back to generated
-English text. The description-resource equivalence test guards agreement with the full registries.
+English text. The locale tests compare translation keys against the generated registries and check both languages.
 
 ## Loading and presentation
 
-The i18n registry imports description strings and Chinese overrides. Detail features import their
-own fact registry, keeping full signatures and declaration metadata out of the initial translation
-bundle.
+Each detail feature loads its own API registry and registers the matching Chinese overrides.
+English uses the descriptions already present in that registry. The initial translation bundle
+contains neither API registry.
 
 Surface owns declaration frames; Table owns table semantics, internal separators and a named
 scroll viewport. Website styles own content geometry and typography. Presentation changes do not

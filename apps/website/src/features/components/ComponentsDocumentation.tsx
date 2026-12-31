@@ -1,3 +1,4 @@
+import './api-description-locales';
 import '@virgo-design/tokens/styles.css';
 import './styles.scss';
 

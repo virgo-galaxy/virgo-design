@@ -1,10 +1,10 @@
-import { carouselApiZhCN } from './locales/carousel/api.zh-CN';
-export { primitivesApiEnUS } from '@/generated/api-description-resources.generated';
+import { i18nInstance } from '@/i18n/runtime';
 
 import { accordionApiZhCN } from './locales/accordion/api.zh-CN';
 import { breadcrumbApiZhCN } from './locales/breadcrumb/api.zh-CN';
 import { buttonApiZhCN } from './locales/button/api.zh-CN';
 import { calendarApiZhCN } from './locales/calendar/api.zh-CN';
+import { carouselApiZhCN } from './locales/carousel/api.zh-CN';
 import { checkboxApiZhCN } from './locales/checkbox/api.zh-CN';
 import { collapsibleApiZhCN } from './locales/collapsible/api.zh-CN';
 import { colorPickerApiZhCN } from './locales/color-picker/api.zh-CN';
@@ -77,3 +77,6 @@ export const primitivesApiZhCN = {
   toast: toastApiZhCN,
   tooltip: tooltipApiZhCN,
 };
+
+// Register only when this documentation feature loads. English is embedded in the API facts.
+i18nInstance.addResourceBundle('zh-CN', 'translation', { primitives: primitivesApiZhCN }, true);

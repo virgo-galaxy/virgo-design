@@ -1,9 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import {
-  componentsApiEnUS,
-  primitivesApiEnUS,
-} from '@/generated/api-description-resources.generated';
+import { componentsApiZhCN } from '@/features/components/api-description-locales';
+import { primitivesApiZhCN } from '@/features/primitives/api-description-locales';
 import { componentApiReference, primitiveApiReference } from '@/generated/api-reference.generated';
 
 import { collectApiDescriptionResources } from './api-description-resources';
@@ -23,9 +21,17 @@ afterEach(async () => {
 });
 
 describe('API description translations', () => {
-  it('keeps the lean generated resources equivalent to canonical API metadata', () => {
-    expect(componentsApiEnUS).toEqual(collectApiDescriptionResources(componentApiReference));
-    expect(primitivesApiEnUS).toEqual(collectApiDescriptionResources(primitiveApiReference));
+  it('keeps Chinese keys in sync with canonical API metadata', () => {
+    const keys = (resources: Record<string, { api: Record<string, string> }>) =>
+      Object.entries(resources)
+        .flatMap(([slug, entry]) => Object.keys(entry.api).map((key) => slug + '.' + key))
+        .sort();
+    expect(keys(componentsApiZhCN)).toEqual(
+      keys(collectApiDescriptionResources(componentApiReference)),
+    );
+    expect(keys(primitivesApiZhCN)).toEqual(
+      keys(collectApiDescriptionResources(primitiveApiReference)),
+    );
   });
 
   it('resolves every description to canonical JSDoc in English and an override in Chinese', async () => {

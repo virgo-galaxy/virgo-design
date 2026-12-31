@@ -1,8 +1,4 @@
-import { carouselApiZhCN } from './pages/carousel/locales/carousel.api.zh-CN';
-import { resultApiZhCN } from './pages/result/locales/result.api.zh-CN';
-import { statisticApiZhCN } from './pages/statistic/locales/statistic.api.zh-CN';
-import { toolbarApiZhCN } from './pages/toolbar/locales/toolbar.api.zh-CN';
-export { componentsApiEnUS } from '@/generated/api-description-resources.generated';
+import { i18nInstance } from '@/i18n/runtime';
 
 import { accordionApiZhCN } from './pages/accordion/locales/accordion.api.zh-CN';
 import { alertApiZhCN } from './pages/alert/locales/alert.api.zh-CN';
@@ -12,6 +8,7 @@ import { breadcrumbApiZhCN } from './pages/breadcrumb/locales/breadcrumb.api.zh-
 import { buttonApiZhCN } from './pages/button/locales/button.api.zh-CN';
 import { calendarApiZhCN } from './pages/calendar/locales/calendar.api.zh-CN';
 import { cardApiZhCN } from './pages/card/locales/card.api.zh-CN';
+import { carouselApiZhCN } from './pages/carousel/locales/carousel.api.zh-CN';
 import { checkboxApiZhCN } from './pages/checkbox/locales/checkbox.api.zh-CN';
 import { collapsibleApiZhCN } from './pages/collapsible/locales/collapsible.api.zh-CN';
 import { colorPickerApiZhCN } from './pages/color-picker/locales/colorPicker.api.zh-CN';
@@ -37,12 +34,14 @@ import { paginationApiZhCN } from './pages/pagination/locales/pagination.api.zh-
 import { popoverApiZhCN } from './pages/popover/locales/popover.api.zh-CN';
 import { progressApiZhCN } from './pages/progress/locales/progress.api.zh-CN';
 import { radioApiZhCN } from './pages/radio/locales/radio.api.zh-CN';
+import { resultApiZhCN } from './pages/result/locales/result.api.zh-CN';
 import { segmentedControlApiZhCN } from './pages/segmented-control/locales/segmentedControl.api.zh-CN';
 import { selectApiZhCN } from './pages/select/locales/select.api.zh-CN';
 import { separatorApiZhCN } from './pages/separator/locales/separator.api.zh-CN';
 import { skeletonApiZhCN } from './pages/skeleton/locales/skeleton.api.zh-CN';
 import { sliderApiZhCN } from './pages/slider/locales/slider.api.zh-CN';
 import { spinnerApiZhCN } from './pages/spinner/locales/spinner.api.zh-CN';
+import { statisticApiZhCN } from './pages/statistic/locales/statistic.api.zh-CN';
 import { stepsApiZhCN } from './pages/steps/locales/steps.api.zh-CN';
 import { surfaceApiZhCN } from './pages/surface/locales/surface.api.zh-CN';
 import { switchApiZhCN } from './pages/switch/locales/switch.api.zh-CN';
@@ -52,6 +51,7 @@ import { tagApiZhCN } from './pages/tag/locales/tag.api.zh-CN';
 import { timePickerApiZhCN } from './pages/time-picker/locales/timePicker.api.zh-CN';
 import { timelineApiZhCN } from './pages/timeline/locales/timeline.api.zh-CN';
 import { toastApiZhCN } from './pages/toast/locales/toast.api.zh-CN';
+import { toolbarApiZhCN } from './pages/toolbar/locales/toolbar.api.zh-CN';
 import { tooltipApiZhCN } from './pages/tooltip/locales/tooltip.api.zh-CN';
 import { treeApiZhCN } from './pages/tree/locales/tree.api.zh-CN';
 
@@ -111,3 +111,6 @@ export const componentsApiZhCN = {
   toast: toastApiZhCN,
   tooltip: tooltipApiZhCN,
 };
+
+// Register only when this documentation feature loads. English is embedded in the API facts.
+i18nInstance.addResourceBundle('zh-CN', 'translation', { components: componentsApiZhCN }, true);
