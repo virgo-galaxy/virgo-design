@@ -1,5 +1,7 @@
 import { createContext, type RefObject, useContext, useLayoutEffect, useMemo } from 'react';
 
+import { PortalContainerContext } from './Portal';
+
 export type OverlayLayer = {
   parent: OverlayLayer | null;
   triggerRef: RefObject<HTMLElement | null>;
@@ -48,9 +50,10 @@ export function useOverlayLayer(
 }
 
 export function useLayerRegistration(layer: OverlayLayer, active: boolean) {
+  const container = useContext(PortalContainerContext);
   useLayoutEffect(() => {
     if (!active) return;
-    const doc = getLayerDocument(layer);
+    const doc = getLayerDocument(layer) ?? container?.current?.ownerDocument;
     if (!doc) return;
     const layers = layersByDocument.get(doc) ?? [];
     layersByDocument.set(doc, layers);
@@ -64,7 +67,7 @@ export function useLayerRegistration(layer: OverlayLayer, active: boolean) {
       if (!layers.length) layersByDocument.delete(doc);
       notifyLayerChange(doc);
     };
-  }, [active, layer]);
+  }, [active, layer, container]);
 }
 
 export function useLayerBranch(

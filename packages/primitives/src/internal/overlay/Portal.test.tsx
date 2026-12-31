@@ -58,6 +58,39 @@ describe('example portal boundary', () => {
     expect(popup).toHaveStyle({ left: '1000px', top: '88px' });
   });
 
+  it('mounts an initially open dialog once inside its workspace without a trigger', async () => {
+    function Workspace() {
+      const ref = useRef<HTMLDivElement>(null);
+      return (
+        <>
+          <button>Outside</button>
+          <div ref={ref} data-testid="workspace">
+            <PortalProvider containerRef={ref}>
+              <Dialog defaultOpen>
+                <Dialog.Portal>
+                  <Dialog.Overlay />
+                  <Dialog.Content aria-label="Edit">
+                    <input defaultValue="first" />
+                  </Dialog.Content>
+                </Dialog.Portal>
+              </Dialog>
+            </PortalProvider>
+          </div>
+        </>
+      );
+    }
+    const { rerender } = render(<Workspace />);
+    const input = screen.getByRole('textbox');
+    expect(screen.getByRole('dialog').parentElement).toBe(screen.getByTestId('workspace'));
+    expect(screen.getByText('Outside').closest('[inert]')).toBeNull();
+    await userEvent.type(input, ' edited');
+    rerender(<Workspace />);
+    expect(screen.getByRole('textbox')).toBe(input);
+    expect(input).toHaveValue('first edited');
+    await userEvent.keyboard('{Escape}');
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
   it('isolates modal content inside the example while the agent controls remain usable', async () => {
     function Workspace() {
       const ref = useRef<HTMLDivElement>(null);
