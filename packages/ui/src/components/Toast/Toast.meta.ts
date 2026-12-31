@@ -22,6 +22,8 @@ export const toastMetadata = {
     pauseOnHover: true,
     pauseOnFocus: true,
     stacking: true,
+    imperative: true,
+    deduplication: true,
     placement: true,
     liveRegion: true,
   },

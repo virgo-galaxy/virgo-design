@@ -24,6 +24,7 @@ export * from './components/Field';
 export * from './components/FloatingAction';
 export * from './components/Form';
 export * from './components/Input';
+export * from './components/Kbd';
 export * from './components/Layout';
 export * from './components/Menu';
 export * from './components/Menubar';

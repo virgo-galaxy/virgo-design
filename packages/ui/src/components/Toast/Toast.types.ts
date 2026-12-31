@@ -34,3 +34,18 @@ export interface ToastViewportProps extends PrimitiveViewportProps {
   /** Location of the notification stack within the viewport. */
   placement?: ToastPlacement;
 }
+
+export interface ToastOptions extends Pick<
+  ToastProps,
+  'appearance' | 'priority' | 'duration' | 'icon' | 'intent'
+> {
+  /** Reusing this ID replaces the current message and restarts its timer. */
+  id?: string;
+  /** Additional detail below the message. */
+  description?: ReactNode;
+}
+
+export interface ToasterProps extends Omit<ToastViewportProps, 'children'> {
+  /** One manager per notification stack. Create it once outside the render cycle or in a state initializer. */
+  manager: import('./manager').ToastManager;
+}

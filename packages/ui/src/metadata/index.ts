@@ -25,6 +25,7 @@ import { floatingActionMetadata } from '../components/FloatingAction/FloatingAct
 import { formMetadata } from '../components/Form/Form.meta';
 import { inputMetadata } from '../components/Input/Input.meta';
 import { textareaMetadata } from '../components/Input/Textarea.meta';
+import { kbdMetadata } from '../components/Kbd/Kbd.meta';
 import { layoutMetadata } from '../components/Layout/Layout.meta';
 import { menuMetadata } from '../components/Menu/Menu.meta';
 import { menubarMetadata } from '../components/Menubar/Menubar.meta';
@@ -81,6 +82,7 @@ export {
   floatingActionMetadata,
   formMetadata,
   inputMetadata,
+  kbdMetadata,
   layoutMetadata,
   menubarMetadata,
   menuMetadata,
@@ -147,6 +149,7 @@ export const componentMetadataRegistry = {
   dock: dockMetadata,
   empty: emptyMetadata,
   input: inputMetadata,
+  kbd: kbdMetadata,
   layout: layoutMetadata,
   floatingAction: floatingActionMetadata,
   navigationMenu: navigationMenuMetadata,

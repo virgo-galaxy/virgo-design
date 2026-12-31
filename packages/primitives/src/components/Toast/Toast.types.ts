@@ -16,6 +16,8 @@ export interface ToastProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'
   onOpenChange?: (open: boolean) => void;
   /** Auto-dismiss delay in milliseconds. Use 0 to keep the toast open. @default 5000 */
   duration?: number;
+  /** Change this key to restart the full dismissal interval without remounting the toast. */
+  timerKey?: string | number;
   /** Announcement priority. @default 'polite' */
   priority?: 'polite' | 'assertive';
 }

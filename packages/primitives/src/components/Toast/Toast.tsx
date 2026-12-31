@@ -82,6 +82,7 @@ export const ToastRoot = forwardRef<HTMLDivElement, ToastProps>(function ToastRo
     defaultOpen = true,
     onOpenChange,
     duration = 5000,
+    timerKey,
     priority = 'polite',
     onPointerEnter,
     onPointerLeave,
@@ -109,7 +110,7 @@ export const ToastRoot = forwardRef<HTMLDivElement, ToastProps>(function ToastRo
   useEffect(() => {
     if (!open) return;
     remaining.current = duration;
-  }, [duration, open]);
+  }, [duration, open, timerKey]);
 
   useEffect(() => {
     if (!open || !provider.viewport || paused || duration <= 0) return;
@@ -119,7 +120,7 @@ export const ToastRoot = forwardRef<HTMLDivElement, ToastProps>(function ToastRo
       window.clearTimeout(timer);
       remaining.current = Math.max(0, remaining.current - (Date.now() - startedAt.current));
     };
-  }, [close, duration, open, paused, provider.viewport]);
+  }, [close, duration, open, paused, provider.viewport, timerKey]);
 
   const present = usePresence(open, localRef);
   if (!present || !provider.viewport) return null;
