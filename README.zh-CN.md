@@ -25,7 +25,11 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> | 简体中文
+  <a href="README.md">English</a> |
+  简体中文 |
+  <a href="README.zh-TW.md">繁體中文</a> |
+  <a href="README.ja-JP.md">日本語</a> |
+  <a href="README.ko-KR.md">한국어</a>
 </p>
 
 <p align="center">
@@ -38,16 +42,17 @@ Virgo Design 是一套 React 设计系统，提供组件、交互原语、图标
 
 ## 包
 
-| 包                                | 当前版本                                                                                                                                   | 用途                                    |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- |
-| [UI](packages/ui)                 | [![UI 版本](https://img.shields.io/npm/v/@virgo-design/ui?label=)](https://www.npmjs.com/package/@virgo-design/ui)                         | 带样式的 React 组件。                   |
-| [Primitives](packages/primitives) | [![Primitives 版本](https://img.shields.io/npm/v/@virgo-design/primitives?label=)](https://www.npmjs.com/package/@virgo-design/primitives) | 无样式的交互与无障碍组件。              |
-| [Icons](packages/icons)           | [![Icons 版本](https://img.shields.io/npm/v/@virgo-design/icons?label=)](https://www.npmjs.com/package/@virgo-design/icons)                | React 图标、SVG 资源和图标工具。        |
-| [Charts](packages/charts)         | [![Charts 版本](https://img.shields.io/npm/v/@virgo-design/charts?label=)](https://www.npmjs.com/package/@virgo-design/charts)             | React 图表、ECharts 集成和 SVG 迷你图。 |
-| [Tokens](packages/tokens)         | [![Tokens 版本](https://img.shields.io/npm/v/@virgo-design/tokens?label=)](https://www.npmjs.com/package/@virgo-design/tokens)             | 基础数值、语义角色和样式集成。          |
-| [Themes](packages/themes)         | [![Themes 版本](https://img.shields.io/npm/v/@virgo-design/themes?label=)](https://www.npmjs.com/package/@virgo-design/themes)             | 六套主题、CSS 生成和主题切换。          |
-| [Fonts](packages/fonts)           | [![Fonts 版本](https://img.shields.io/npm/v/@virgo-design/fonts?label=)](https://www.npmjs.com/package/@virgo-design/fonts)                | 自托管可变字体和字体元数据。            |
-| [Colors](packages/colors)         | [![Colors 版本](https://img.shields.io/npm/v/@virgo-design/colors?label=)](https://www.npmjs.com/package/@virgo-design/colors)             | 颜色转换、色阶和色板生成。              |
+| 包                                | 当前版本                                                                                                                                   | 用途                                            |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
+| [UI](packages/ui)                 | [![UI 版本](https://img.shields.io/npm/v/@virgo-design/ui?label=)](https://www.npmjs.com/package/@virgo-design/ui)                         | 带样式的 React 组件。                           |
+| [Primitives](packages/primitives) | [![Primitives 版本](https://img.shields.io/npm/v/@virgo-design/primitives?label=)](https://www.npmjs.com/package/@virgo-design/primitives) | 无样式的交互与无障碍组件。                      |
+| [Icons](packages/icons)           | [![Icons 版本](https://img.shields.io/npm/v/@virgo-design/icons?label=)](https://www.npmjs.com/package/@virgo-design/icons)                | React 图标、SVG 资源和图标工具。                |
+| [Charts](packages/charts)         | [![Charts 版本](https://img.shields.io/npm/v/@virgo-design/charts?label=)](https://www.npmjs.com/package/@virgo-design/charts)             | React 图表、ECharts 集成和 SVG 迷你图。         |
+| [Tokens](packages/tokens)         | [![Tokens 版本](https://img.shields.io/npm/v/@virgo-design/tokens?label=)](https://www.npmjs.com/package/@virgo-design/tokens)             | 基础数值、语义角色和样式集成。                  |
+| [Themes](packages/themes)         | [![Themes 版本](https://img.shields.io/npm/v/@virgo-design/themes?label=)](https://www.npmjs.com/package/@virgo-design/themes)             | 六套主题、CSS 生成和主题切换。                  |
+| [Fonts](packages/fonts)           | [![Fonts 版本](https://img.shields.io/npm/v/@virgo-design/fonts?label=)](https://www.npmjs.com/package/@virgo-design/fonts)                | 自托管可变字体和字体元数据。                    |
+| [Colors](packages/colors)         | [![Colors 版本](https://img.shields.io/npm/v/@virgo-design/colors?label=)](https://www.npmjs.com/package/@virgo-design/colors)             | 颜色转换、色阶和色板生成。                      |
+| [Create](cli)                     | [![Create 版本](https://img.shields.io/npm/v/@virgo-design/create?label=)](https://www.npmjs.com/package/@virgo-design/create)             | 创建 Minimal、Starter 和 Pro 项目的命令行工具。 |
 
 ## 使用组件
 
@@ -58,6 +63,17 @@ pnpm add @virgo-design/ui @virgo-design/tokens @virgo-design/themes
 ```
 
 样式加载顺序和主题接入方式见 [UI 使用说明](packages/ui/README.md#usage)。
+
+开发工具可以从 `@virgo-design/ui/metadata` 导入 `componentMetadataRegistry`，查询组件的导入语句、
+组成部分和无障碍说明。可用属性以项目中已安装版本的 TypeScript 类型声明为准。
+[组件示例](apps/website/src/examples/components)与仓库当前源码同步。
+
+## 多语言
+
+官网、Starter 和 Pro 支持英语、简体中文、繁体中文、日语和韩语。
+
+从 `@virgo-design/ui/locale` 导入对应的语言包（`enUS`、`zhCN`、`zhTW`、`jaJP` 或 `koKR`），
+将它传给 `LocaleProvider` 的 `locale` 属性，即可切换组件内置文案。业务文案由应用自己的翻译系统管理。
 
 ## 兼容性
 
@@ -121,7 +137,7 @@ pnpm create:pro
 ```
 
 Git 钩子会对暂存文件运行 ESLint、Prettier，并校验符合 Conventional Commits 规范的提交信息。
-`pnpm all` 运行完整的仓库检查；`pnpm check:packages` 在仓库外的独立项目中验证打包后的依赖。
+`pnpm all` 运行完整的仓库检查。`pnpm check:packages` 在仓库外的独立项目中验证打包后的依赖。
 版本管理和打包验证流程见[发版说明](RELEASING.md)。
 
 ## 架构文档

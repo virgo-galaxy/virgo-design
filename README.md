@@ -25,7 +25,11 @@
 </p>
 
 <p align="center">
-  English | <a href="README.zh-CN.md">简体中文</a>
+  English |
+  <a href="README.zh-CN.md">简体中文</a> |
+  <a href="README.zh-TW.md">繁體中文</a> |
+  <a href="README.ja-JP.md">日本語</a> |
+  <a href="README.ko-KR.md">한국어</a>
 </p>
 
 <p align="center">
@@ -50,6 +54,7 @@ and Pro templates.
 | [Themes](packages/themes)         | [![Themes version](https://img.shields.io/npm/v/@virgo-design/themes?label=)](https://www.npmjs.com/package/@virgo-design/themes)             | Six theme presets, CSS generation and theme switching.      |
 | [Fonts](packages/fonts)           | [![Fonts version](https://img.shields.io/npm/v/@virgo-design/fonts?label=)](https://www.npmjs.com/package/@virgo-design/fonts)                | Self-hosted variable fonts and family metadata.             |
 | [Colors](packages/colors)         | [![Colors version](https://img.shields.io/npm/v/@virgo-design/colors?label=)](https://www.npmjs.com/package/@virgo-design/colors)             | Color conversion, tonal scales and palette generation.      |
+| [Create](cli)                     | [![Create version](https://img.shields.io/npm/v/@virgo-design/create?label=)](https://www.npmjs.com/package/@virgo-design/create)             | CLI for generating Minimal, Starter and Pro projects.       |
 
 ## Use components
 
@@ -60,6 +65,20 @@ pnpm add @virgo-design/ui @virgo-design/tokens @virgo-design/themes
 ```
 
 See the [UI usage guide](packages/ui/README.md#usage) for stylesheet loading and theme setup.
+
+Tools can import `componentMetadataRegistry` from `@virgo-design/ui/metadata` to look up each
+component's import statement, parts and accessibility guidance. Check the installed package's
+TypeScript declarations for supported props. The [component examples](apps/website/src/examples/components)
+follow the current source tree.
+
+## Localization
+
+The website, Starter and Pro support English, Simplified Chinese, Traditional Chinese, Japanese
+and Korean.
+
+Import a language pack (`enUS`, `zhCN`, `zhTW`, `jaJP` or `koKR`) from `@virgo-design/ui/locale`
+and pass it to the `locale` prop of `LocaleProvider` to set the language of built-in component
+labels. Use your application's translation system for its own content.
 
 ## Compatibility
 
@@ -128,7 +147,7 @@ pnpm create:pro
 ```
 
 Git hooks run ESLint and Prettier on staged files and validate Conventional Commits headers.
-`pnpm all` runs the complete workspace checks; `pnpm check:packages` verifies packed libraries
+`pnpm all` runs the complete workspace checks. `pnpm check:packages` verifies packed libraries
 in isolated consumers. See the [release guide](RELEASING.md) for versioning and package validation.
 
 ## Architecture
