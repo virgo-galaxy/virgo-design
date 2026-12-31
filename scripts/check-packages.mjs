@@ -224,6 +224,7 @@ if (!packOnly) {
       await run(['exec', 'tsc', '-p', 'tsconfig.json'], directory);
       await run(['exec', 'tsc', '-p', 'tsconfig.node.json'], directory);
       await run(['exec', 'node', 'ssr.mjs'], directory);
+      await run(['exec', 'node', 'bundles.mjs'], directory);
       await run(['exec', 'vite', 'build'], directory);
       const assets = await readdir(path.join(directory, 'dist/assets'));
       assert(
@@ -241,6 +242,7 @@ if (!packOnly) {
       report.consumers.push({
         react: reactVersion,
         passed: true,
+        bundles: await readJson(path.join(directory, 'bundles.json')),
         javascriptEntries: entries.length,
         styleEntries: styles.length,
         assets: assets.length,

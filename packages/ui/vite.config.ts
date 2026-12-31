@@ -18,6 +18,11 @@ export default defineConfig({
     sourcemap: true,
 
     rollupOptions: {
+      // Keep component initializers in separate modules so a named import can drop its siblings.
+      output: {
+        preserveModules: true,
+        preserveModulesRoot: fileURLToPath(new URL('./src', import.meta.url)),
+      },
       external: [
         'react',
         'react-dom',
