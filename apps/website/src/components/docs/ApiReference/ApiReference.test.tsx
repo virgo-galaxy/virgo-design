@@ -21,6 +21,12 @@ describe('ApiReference', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'API' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 3, name: 'ButtonProps' })).toBeInTheDocument();
     expect(screen.getByRole('region', { name: 'ButtonProps properties' })).toBeInTheDocument();
+    const jump = screen.getByRole('navigation', { name: 'Jump to a property table' });
+    const link = within(jump).getByRole('link', { name: 'ButtonProps' });
+    expect(link).toHaveAttribute(
+      'href',
+      `#${screen.getByRole('heading', { name: 'ButtonProps' }).id}`,
+    );
     const publicTypes = screen.getByRole('region', { name: 'Public types' });
     expect(within(publicTypes).getByText('ButtonVariant')).toBeInTheDocument();
     expect(screen.getAllByText('variant').length).toBeGreaterThan(0);

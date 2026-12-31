@@ -7,6 +7,7 @@ export const apiReferenceZhCN = {
     defaultTitle: 'API',
     defaultDescription:
       '由 {{packageName}} 导出的公共 TypeScript API。属性表中省略原生 React 与 DOM 属性。',
+    jump: '跳转到属性表',
     propertiesRegion: '{{name}} 属性',
     columns: {
       property: '属性',

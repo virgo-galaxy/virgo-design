@@ -54,6 +54,16 @@ export function ApiReference({
         <p>{resolvedDescription}</p>
       </header>
 
+      {tableDeclarations.length > 1 ? (
+        <nav className={styles.jump} aria-label={t('docs.apiReference.jump')}>
+          {tableDeclarations.map((entry) => (
+            <a key={entry.name} href={`#${id}-${entry.name}-heading`}>
+              {entry.name}
+            </a>
+          ))}
+        </nav>
+      ) : null}
+
       <div className={styles.declarations}>
         {tableDeclarations.map((declaration) => (
           <Surface
@@ -67,7 +77,7 @@ export function ApiReference({
           >
             <div className={styles.declarationHeader}>
               <div>
-                <h3 id={`${id}-${declaration.name}-heading`}>
+                <h3 tabIndex={-1} id={`${id}-${declaration.name}-heading`}>
                   <code>{declaration.name}</code>
                 </h3>
                 {declaration.description ? (
@@ -131,12 +141,21 @@ export function ApiReference({
                           ) : null}
                         </Table.Head>
                         <Table.Cell>
+                          <span className={styles.mobileLabel} aria-hidden="true">
+                            {t('docs.apiReference.columns.type')}
+                          </span>
                           <code>{property.type}</code>
                         </Table.Cell>
                         <Table.Cell>
+                          <span className={styles.mobileLabel} aria-hidden="true">
+                            {t('docs.apiReference.columns.default')}
+                          </span>
                           {property.defaultValue ? <code>{property.defaultValue}</code> : '—'}
                         </Table.Cell>
                         <Table.Cell>
+                          <span className={styles.mobileLabel} aria-hidden="true">
+                            {t('docs.apiReference.columns.description')}
+                          </span>
                           {property.description
                             ? translateApiDescription(
                                 t,

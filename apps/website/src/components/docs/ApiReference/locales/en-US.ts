@@ -3,6 +3,7 @@ export const apiReferenceEnUS = {
     defaultTitle: 'API',
     defaultDescription:
       'Public TypeScript API exported by {{packageName}}. Native React and DOM attributes are omitted from the property rows.',
+    jump: 'Jump to a property table',
     propertiesRegion: '{{name}} properties',
     columns: {
       property: 'Property',

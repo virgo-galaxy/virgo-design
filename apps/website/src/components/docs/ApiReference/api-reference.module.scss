@@ -34,12 +34,39 @@
   line-height: var(--vd-line-height-4);
 }
 
+.jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--vd-spacing-8) var(--vd-spacing-16);
+  margin-bottom: var(--vd-spacing-16);
+}
+
+.jump a {
+  padding-block: var(--vd-spacing-4);
+  color: var(--vd-brand-link);
+  font-family: var(--vd-typography-code-body-font-family);
+  font-size: var(--vd-font-size-13);
+  overflow-wrap: anywhere;
+  text-underline-offset: var(--vd-spacing-4);
+}
+
+.jump a:focus-visible,
+.declarationHeader h3:focus-visible {
+  outline: var(--vd-focus-width, 2px) solid var(--vd-border-focus);
+  outline-offset: var(--vd-spacing-2);
+}
+
+.mobileLabel {
+  display: none;
+}
+
 .declarations {
   display: grid;
   gap: var(--vd-spacing-20);
 }
 
 .declaration {
+  container-type: inline-size;
   min-width: 0;
   overflow: hidden;
 }
@@ -52,7 +79,13 @@
   padding: var(--vd-spacing-16) var(--vd-spacing-20);
 }
 
+.declarationHeader > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .declarationHeader h3 {
+  scroll-margin-block-start: 9rem;
   margin: 0;
   font-size: var(--vd-font-size-14);
   font-weight: var(--vd-font-weight-600);
@@ -286,4 +319,74 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border: 0;
+}
+
+@container (width < 760px) {
+  .declarationHeader {
+    flex-wrap: wrap;
+    gap: var(--vd-spacing-8);
+    padding-inline: var(--vd-spacing-16);
+  }
+
+  .table {
+    display: block;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table tbody,
+  .table tbody tr {
+    display: block;
+  }
+
+  .tableViewport .table tbody tr {
+    --table-separator-color: transparent;
+    height: auto;
+    padding: var(--vd-spacing-12) var(--vd-spacing-16);
+  }
+
+  .tableViewport .table tbody tr + tr {
+    border-block-start: var(--vd-stroke-width, 1px) solid var(--vd-border-subtle);
+  }
+
+  .table tbody tr > :is(th, td) {
+    display: block;
+    width: auto;
+    height: auto;
+    padding: var(--vd-spacing-4) 0;
+    white-space: normal;
+    border: 0;
+  }
+
+  .table tbody th code {
+    font-weight: var(--vd-font-weight-600);
+    color: var(--vd-brand-link);
+  }
+
+  .mobileLabel,
+  .inherited,
+  .required {
+    display: inline-block;
+    margin-block: 0;
+    font-size: var(--vd-font-size-12);
+  }
+
+  .inherited,
+  .required {
+    margin-inline-start: var(--vd-spacing-8);
+  }
+
+  .mobileLabel {
+    min-width: 5em;
+    margin-inline-end: var(--vd-spacing-8);
+    color: var(--vd-text-tertiary);
+  }
 }
