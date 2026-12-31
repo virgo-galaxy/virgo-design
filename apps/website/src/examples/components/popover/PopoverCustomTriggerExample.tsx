@@ -9,7 +9,7 @@ export default function App() {
   return (
     <Popover>
       <Popover.Trigger
-        aria-label={t('examples.popover.copy.workspaceProfile')}
+        aria-label={`${t('examples.popover.copy.vd')} ${t('examples.popover.copy.workspaceProfile')}`}
         render={(props) => (
           <button {...props} className={styles.root!}>
             <span aria-hidden="true">{t('examples.popover.copy.vd')}</span>

@@ -14,7 +14,10 @@ export default function App() {
         <ColorPicker key={variant} value={value} onValueChange={setValue}>
           <ColorPicker.Trigger
             variant={variant}
-            aria-label={t(`examples.colorPicker.copy.${variant}`)}
+            aria-label={variant === 'swatch' ? t('examples.colorPicker.copy.swatch') : undefined}
+            aria-description={
+              variant === 'value' ? t('examples.colorPicker.copy.value') : undefined
+            }
           />
           <ColorPicker.Panel alpha aria-label={t('examples.colorPicker.copy.panel')} />
         </ColorPicker>

@@ -34,7 +34,7 @@ function DemoSelect({ options, placeholder, 'aria-label': ariaLabel, ...props }:
 
   return (
     <Select {...props}>
-      <Select.Trigger aria-label={ariaLabel} placeholder={placeholder} />
+      <Select.Trigger aria-description={ariaLabel} placeholder={placeholder} />
       <Select.Content>
         {options.map((option) => (
           <Select.Option disabled={option.disabled} key={option.value} value={option.value}>

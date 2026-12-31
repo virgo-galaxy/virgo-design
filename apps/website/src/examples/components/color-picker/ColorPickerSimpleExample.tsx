@@ -9,7 +9,10 @@ export default function App() {
   return (
     <div className={styles.root}>
       <ColorPicker defaultValue="#549c89">
-        <ColorPicker.Trigger variant="value" aria-label={t('examples.colorPicker.copy.simple')} />
+        <ColorPicker.Trigger
+          variant="value"
+          aria-description={t('examples.colorPicker.copy.simple')}
+        />
         <ColorPicker.Panel variant="simple" aria-label={t('examples.colorPicker.copy.panel')} />
       </ColorPicker>
     </div>

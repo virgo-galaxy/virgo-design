@@ -11,7 +11,7 @@ export default function App() {
     <div className={styles.root}>
       <Select.Multiple value={value} onValueChange={setValue}>
         <Select.Trigger
-          aria-label={t('examples.select.copy.item')}
+          aria-description={t('examples.select.copy.item')}
           placeholder={t('examples.select.copy.allItems')}
         />
         <Select.Content>

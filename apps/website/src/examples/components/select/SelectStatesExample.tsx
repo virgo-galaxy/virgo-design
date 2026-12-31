@@ -10,7 +10,7 @@ export default function App() {
     <div className={styles.root!}>
       <Select>
         <Select.Trigger
-          aria-label={t('examples.select.copy.defaultItem')}
+          aria-description={t('examples.select.copy.defaultItem')}
           placeholder={t('examples.select.copy.item')}
         />
         <Select.Content>
@@ -20,7 +20,7 @@ export default function App() {
         </Select.Content>
       </Select>
       <Select disabled defaultValue="design">
-        <Select.Trigger aria-label={t('examples.select.copy.disabledItem')} />
+        <Select.Trigger aria-description={t('examples.select.copy.disabledItem')} />
         <Select.Content>
           <Select.Option value="design">Item A</Select.Option>
           <Select.Option value="docs">{t('examples.select.copy.itemD')}</Select.Option>
@@ -29,7 +29,7 @@ export default function App() {
       </Select>
       <Select invalid>
         <Select.Trigger
-          aria-label={t('examples.select.copy.invalidItem')}
+          aria-description={t('examples.select.copy.invalidItem')}
           placeholder={t('examples.select.copy.chooseAnItem')}
         />
         <Select.Content>

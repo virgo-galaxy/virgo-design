@@ -10,7 +10,7 @@ export default function App() {
     <div className={styles.root!}>
       <Select>
         <Select.Trigger
-          aria-label={t('examples.select.copy.keyboardItem')}
+          aria-description={t('examples.select.copy.keyboardItem')}
           placeholder={t('examples.select.copy.focusThenUseArrowdown')}
         />
         <Select.Content>

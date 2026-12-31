@@ -9,7 +9,7 @@ export default function App() {
   return (
     <div className={styles.root!}>
       <Select defaultValue="homelab">
-        <Select.Trigger aria-label={t('examples.select.copy.environment')} />
+        <Select.Trigger aria-description={t('examples.select.copy.environment')} />
         <Select.Content>
           <Select.Option value="local">{t('examples.select.copy.local')}</Select.Option>
           <Select.Option value="homelab">{t('examples.select.copy.homeLab')}</Select.Option>

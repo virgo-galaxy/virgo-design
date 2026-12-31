@@ -9,7 +9,7 @@ export default function App() {
   return (
     <div className={styles.root!}>
       <Select defaultValue="long">
-        <Select.Trigger aria-label={t('examples.select.copy.longItem')} />
+        <Select.Trigger aria-description={t('examples.select.copy.longItem')} />
         <Select.Content>
           <Select.Option value="short">{t('examples.select.copy.shortName')}</Select.Option>
           <Select.Option value="long">

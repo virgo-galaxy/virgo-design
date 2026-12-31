@@ -13,7 +13,7 @@ export default function App() {
       {(['mini', 'small', 'medium', 'large'] as const).map((size) => (
         <Select key={size} defaultValue="design" size={size}>
           <Select.Trigger
-            aria-label={t('examples.select.details.valueItem', {
+            aria-description={t('examples.select.details.valueItem', {
               v0: translateExampleText(t, 'select', String(size)),
             })}
           />

@@ -15,7 +15,10 @@ export default function App() {
           {t('examples.colorPicker.copy.label')}: {value}
         </Field.Label>
         <ColorPicker value={value} onValueChange={setValue} name="accent">
-          <ColorPicker.Trigger variant="value" aria-label={t('examples.colorPicker.copy.open')} />
+          <ColorPicker.Trigger
+            variant="value"
+            aria-description={t('examples.colorPicker.copy.open')}
+          />
           <ColorPicker.Panel alpha aria-label={t('examples.colorPicker.copy.panel')} />
           <div className={styles.swatches}>
             {['#1a5cff', '#16a34a', '#dc2626', '#9333ea'].map((color) => (
