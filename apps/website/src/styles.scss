@@ -60,7 +60,6 @@
 }
 
 html {
-  min-width: 320px;
   min-height: 100%;
   background: var(--app-page);
   overscroll-behavior-x: none;
@@ -73,7 +72,6 @@ html[data-theme='dark'] {
 }
 
 body {
-  min-width: 320px;
   min-height: 100vh;
   margin: 0;
   background: var(--app-page);
@@ -81,7 +79,6 @@ body {
 }
 
 #root {
-  min-width: 320px;
   min-height: 100vh;
   background: var(--app-page);
 }
