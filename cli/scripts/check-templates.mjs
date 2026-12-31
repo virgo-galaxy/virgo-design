@@ -185,6 +185,11 @@ try {
     const manifest = await readJson(path.join(directory, 'package.json'));
     assert.equal(manifest.name, 'my-pro');
     assert(!JSON.stringify(manifest).includes('workspace:'));
+    if (template.tier === 'minimal' && template.id.endsWith('-tailwind')) {
+      const styles = await readFile(path.join(directory, 'src/styles.css'), 'utf8');
+      assert(styles.startsWith('@layer theme, base, virgo, components, utilities;'));
+      assert(styles.includes("@import '@virgo-design/ui/styles.css' layer(virgo);"));
+    }
     if (template.tier === 'starter') {
       assert(!manifest.dependencies?.msw && !manifest.devDependencies?.msw);
     }

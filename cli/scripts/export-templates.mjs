@@ -342,7 +342,16 @@ async function exportMinimal(output, variant, repository, base, libraryVersions)
   if (tailwind) {
     const filename = path.join(directory, 'src/styles.css');
     const styles = await readText(filename);
-    await writeFile(filename, styles.replace('\n\nbody {', "\n@import 'tailwindcss';\n\nbody {"));
+    // Keep preflight below the UI, and let utilities override a component's defaults.
+    const layers = "@layer theme, base, virgo, components, utilities;\n@import 'tailwindcss';\n";
+    await writeFile(
+      filename,
+      layers +
+        styles.replace(
+          "@import '@virgo-design/ui/styles.css';",
+          "@import '@virgo-design/ui/styles.css' layer(virgo);",
+        ),
+    );
   }
 
   await mkdir(path.join(directory, 'public'));
