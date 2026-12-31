@@ -291,7 +291,14 @@ async function materializeProSources(application, directory) {
   for (const file of await readdir(shared, { recursive: true, withFileTypes: true })) {
     if (!file.isFile()) continue;
     const source = path.join(file.parentPath, file.name);
-    const relative = path.relative(shared, source);
+    const sharedPath = path.relative(shared, source);
+    const serverFixture =
+      path.basename(application).startsWith('next-') &&
+      sharedPath.startsWith('mock' + path.sep + 'fixtures' + path.sep);
+    const relative = serverFixture
+      ? path.join('server', 'demo', 'fixtures', file.name)
+      : sharedPath;
+    const boundary = serverFixture ? "import 'server-only';\n\n" : '';
     const entry = path.join(application, 'src', relative);
     const specifier = path
       .relative(path.dirname(entry), source)
@@ -303,10 +310,10 @@ async function materializeProSources(application, directory) {
     const statement = file.name.endsWith('.test.ts') ? 'import' : 'export * from';
     assert.equal(
       (await readText(entry)).trim(),
-      `${environment}${statement} '${specifier}';`,
+      `${boundary}${environment}${statement} '${specifier}';`,
       `Unexpected Pro entry at ${entry}. Refusing to overwrite local changes.`,
     );
-    await cp(source, path.join(directory, 'src', relative));
+    await writeFile(path.join(directory, 'src', relative), boundary + (await readText(source)));
   }
 }
 
