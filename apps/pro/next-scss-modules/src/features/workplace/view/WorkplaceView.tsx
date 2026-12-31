@@ -29,7 +29,7 @@ type WidgetId = (typeof widgetIds)[number];
 
 function WorkplaceContent() {
   const user = useCurrentUser();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const [reportYear, setReportYear] = useState<number | null>(null);
   const [widgets, setWidgets] = useState<Record<WidgetId, WorkplaceWidgetState>>({
@@ -78,7 +78,9 @@ function WorkplaceContent() {
               title={
                 <>
                   {t('workplace.welcomeBack', { name: user.name })}
-                  <span className={styles.welcomeDot}>.</span>
+                  <span className={styles.welcomeDot}>
+                    {i18n.language === 'ja-JP' || i18n.language.startsWith('zh') ? '。' : '.'}
+                  </span>
                 </>
               }
               description={t('workplace.goodWorkStartsWithAClearViewHereS')}

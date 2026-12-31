@@ -20,6 +20,16 @@ it('updates component labels after a language change and falls back to English',
     await i18n.changeLanguage('zh-CN');
   });
   expect(screen.getByRole('button', { name: '关闭提示' })).toBe(close);
+  for (const [locale, label] of [
+    ['zh-TW', '關閉提示'],
+    ['ja-JP', 'アラートを閉じる'],
+    ['ko-KR', '알림 닫기'],
+  ] as const) {
+    await act(async () => {
+      await i18n.changeLanguage(locale);
+    });
+    expect(screen.getByRole('button', { name: label })).toBe(close);
+  }
   await act(async () => {
     await i18n.changeLanguage('fr-FR');
   });

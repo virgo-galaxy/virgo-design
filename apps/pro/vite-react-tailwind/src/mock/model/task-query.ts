@@ -1,5 +1,5 @@
 import type { TaskDto, TaskListDto } from '@/api/tasks/types';
-import { businessLabel } from '@/lib/formatting/business-labels';
+import { businessSearchText } from '@/lib/formatting/business-labels';
 import { isRecord } from '@/lib/validation/is-record';
 
 import { projects } from '../fixtures/projects';
@@ -87,7 +87,7 @@ export function queryTasks(
         task.priority,
         name,
       ]
-        .flatMap((text) => [text, businessLabel(text, 'zh-CN')])
+        .map(businessSearchText)
         .join(' ')
         .toLowerCase()
         .includes(search)
@@ -114,10 +114,9 @@ export function queryTasks(
             : key === 'project'
               ? (projects.find((project) => project.id === task.project)?.name ?? task.project)
               : key === 'title'
-                ? `${task.id} ${task.title} ${businessLabel(task.title, 'zh-CN')}`
+                ? `${task.id} ${businessSearchText(task.title)}`
                 : String(task[key] ?? '').replaceAll('_', ' ');
-      if (query && !`${text} ${businessLabel(text, 'zh-CN')}`.toLowerCase().includes(query))
-        return false;
+      if (query && !businessSearchText(text).toLowerCase().includes(query)) return false;
     }
 
     const scope = params.get('scope');

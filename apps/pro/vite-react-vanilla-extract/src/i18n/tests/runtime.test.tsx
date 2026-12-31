@@ -55,10 +55,27 @@ function PreferencePreview() {
 
 describe('pro locale runtime', () => {
   it('detects the first supported browser language and falls back to English', () => {
-    expect(resolveAppLocale('auto', ['fr-FR', 'zh-TW', 'en-US'])).toBe('zh-CN');
+    expect(resolveAppLocale('auto', ['fr-FR', 'zh-TW', 'en-US'])).toBe('zh-TW');
     expect(resolveAppLocale('auto', ['en-GB', 'zh-CN'])).toBe('en-US');
-    expect(resolveAppLocale('auto', ['ja-JP'])).toBe('en-US');
+    expect(resolveAppLocale('auto', ['ja-JP'])).toBe('ja-JP');
+    expect(resolveAppLocale('auto', ['fr', 'ko'])).toBe('ko-KR');
+    expect(resolveAppLocale('auto', ['zh-Hant-HK'])).toBe('zh-TW');
+    expect(resolveAppLocale('auto', ['zh-Hans-TW'])).toBe('zh-CN');
+    expect(resolveAppLocale('auto', ['de'])).toBe('en-US');
     expect(resolveAppLocale('en-US', ['zh-CN'])).toBe('en-US');
+  });
+  it.each([
+    ['zh-TW', '搜尋頁面'],
+    ['ja-JP', 'ページを検索'],
+    ['ko-KR', '페이지 검색'],
+  ] as const)('loads %s on demand and updates the document', async (locale, search) => {
+    await setAppLocale(locale);
+    expect(document.documentElement.lang).toBe(locale);
+    expect(i18nInstance.t('app.searchPlaceholder')).toBe(search);
+    expect(document.documentElement.style.getPropertyValue('--app-font-family')).toBe(
+      getLocaleFontFamily(locale),
+    );
+    expect(window.localStorage.getItem(localeStorageKey)).toBe(locale);
   });
   it('tracks automatic preference even when its resolved language is unchanged', async () => {
     vi.spyOn(window.navigator, 'languages', 'get').mockReturnValue(['en-US']);

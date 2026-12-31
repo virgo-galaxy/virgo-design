@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 
 import { MenuControl } from '@/components/MenuControl';
 import { useAppLocalePreference } from '@/i18n/locale';
+import { localeOptions } from '@/i18n/model/locale';
 
 export function LanguageControl() {
   const { t } = useTranslation();
@@ -18,21 +19,17 @@ export function LanguageControl() {
         >
           {t('languageControl.auto')}
         </Dropdown.Item>
-        <Dropdown.Item
-          checked={preference === 'en-US'}
-          lang="en-US"
-          onSelect={() => setAppLocalePreference('en-US')}
-        >
-          {t('languageControl.english')}
-        </Dropdown.Item>
         <Dropdown.Separator />
-        <Dropdown.Item
-          checked={preference === 'zh-CN'}
-          lang="zh-CN"
-          onSelect={() => setAppLocalePreference('zh-CN')}
-        >
-          {t('languageControl.chinese')}
-        </Dropdown.Item>
+        {localeOptions.map(({ value, label }) => (
+          <Dropdown.Item
+            key={value}
+            checked={preference === value}
+            lang={value}
+            onSelect={() => void setAppLocalePreference(value)}
+          >
+            {label}
+          </Dropdown.Item>
+        ))}
       </Dropdown.Content>
     </MenuControl>
   );

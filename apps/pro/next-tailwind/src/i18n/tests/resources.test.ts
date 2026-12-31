@@ -5,7 +5,11 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 import { describe, expect, it } from 'vitest';
 
+import { messages as jaJP } from '../locales/ja-JP';
+import { messages as koKR } from '../locales/ko-KR';
 import { enUS, zhCN } from '../locales/resources';
+import { messages as zhTW } from '../locales/zh-TW';
+import type { LocaleOf } from '../model/locale-types';
 
 function leaves(resource: object, prefix = ''): Record<string, string> {
   return Object.fromEntries(
@@ -17,20 +21,22 @@ function leaves(resource: object, prefix = ''): Record<string, string> {
 }
 
 describe('pro translation resources', () => {
-  it('provides every English key and interpolation in Chinese', () => {
+  it.each(
+    Object.entries({ zhCN, zhTW, jaJP, koKR } satisfies Record<string, LocaleOf<typeof enUS>>),
+  )('provides every English key and interpolation in %s', (_, messages) => {
     const english = leaves(enUS);
-    const chinese = leaves(zhCN);
-    expect(Object.keys(chinese).sort()).toEqual(Object.keys(english).sort());
+    const translated = leaves(messages);
+    expect(Object.keys(translated).sort()).toEqual(Object.keys(english).sort());
     for (const [key, text] of Object.entries(english)) {
-      expect(chinese[key]?.trim(), key).toBeTruthy();
+      expect(translated[key]?.trim(), key).toBeTruthy();
       const variables = (value: string) => value.match(/\{\{[^}]+\}\}/g)?.sort() ?? [];
-      expect(variables(chinese[key]!), key).toEqual(variables(text));
+      expect(variables(translated[key]!), key).toEqual(variables(text));
     }
   });
 
-  it('resolves every literal production translation key in both languages, including plurals', () => {
+  it('resolves every literal production translation key in all languages, including plurals', () => {
     const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-    const resources = [leaves(enUS), leaves(zhCN)];
+    const resources = [enUS, zhCN, zhTW, jaJP, koKR].map((resource) => leaves(resource));
     function sources(directory: string): string[] {
       return readdirSync(directory, { withFileTypes: true }).flatMap((entry) =>
         entry.isDirectory()

@@ -1,5 +1,5 @@
 import type { MemberDto } from '@/api/tasks/types';
-import { businessLabel } from '@/lib/formatting/business-labels';
+import { businessSearchText } from '@/lib/formatting/business-labels';
 
 export type Project = import('@/api/projects/types').ProjectDto;
 
@@ -20,7 +20,7 @@ export function filterProjects(
         project.summary,
         members.find((member) => member.id === project.owner)?.name ?? '',
       ]
-        .flatMap((text) => [text, businessLabel(text, 'zh-CN')])
+        .map(businessSearchText)
         .join(' ')
         .toLowerCase()
         .includes(query),

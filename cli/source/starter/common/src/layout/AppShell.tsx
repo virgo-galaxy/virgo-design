@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { usePathname } from '@/app/navigation';
 import { workplacePath } from '@/app/paths';
 import { useMediaQuery } from '@/hooks/use-media-query';
+import { getLocaleFontFamily, normalizeAppLocale } from '@/i18n/model/locale';
 import {
   type AppearanceMode,
   appearanceStorageKey,
@@ -44,7 +45,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!mode) return;
     const root = document.documentElement;
-    root.lang = i18n.resolvedLanguage ?? 'en-US';
+    const locale = normalizeAppLocale(i18n.resolvedLanguage);
+    root.lang = locale;
+    root.style.setProperty('--app-font-family', getLocaleFontFamily(locale));
     root.dataset.virgoTheme = 'virgo';
     root.dataset.theme = appearance;
     root.style.colorScheme = appearance;

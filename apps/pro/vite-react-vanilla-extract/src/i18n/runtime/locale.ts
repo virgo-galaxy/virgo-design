@@ -3,9 +3,11 @@ import { initReactI18next } from 'react-i18next';
 
 import { localStorageAccess } from '@/lib/storage';
 
+import { localeBackend } from '../locales/backend';
 import {
   type AppLocale,
   getLocaleFontFamily,
+  isAppLocale,
   type LocalePreference,
   normalizeAppLocale,
   resolveAppLocale,
@@ -19,7 +21,7 @@ const defaultLocale = normalizeAppLocale(
 function getInitialPreference(): LocalePreference {
   const saved = localStorageAccess.get(localeStorageKey).value;
 
-  return saved === 'auto' || saved === 'zh-CN' || saved === 'en-US' ? saved : defaultLocale;
+  return saved === 'auto' || isAppLocale(saved) ? saved : defaultLocale;
 }
 
 function detectedLocale(preference: LocalePreference): AppLocale {
@@ -55,13 +57,19 @@ const initialLocale = detectedLocale(localePreference);
 applyDocumentLocale(initialLocale);
 
 export function initializeI18n(resources: Resource) {
-  return i18nInstance.use(initReactI18next).init({
-    resources,
-    lng: initialLocale,
-    fallbackLng: 'en-US',
-    returnNull: false,
-    interpolation: { escapeValue: false },
-  });
+  return i18nInstance
+    .use(localeBackend)
+    .use(initReactI18next)
+    .init({
+      partialBundledLanguages: true,
+      load: 'currentOnly',
+      initAsync: false,
+      resources,
+      lng: initialLocale,
+      fallbackLng: 'en-US',
+      returnNull: false,
+      interpolation: { escapeValue: false },
+    });
 }
 
 i18nInstance.on('languageChanged', (language) => {

@@ -13,8 +13,9 @@ Workspace links are in `src/layout/sidebar/SidebarNavigation.tsx` and translatio
 are in `src/i18n/locale.ts`. The shared `ComponentLocaleProvider` maps the
 resolved i18next language to the UI locale, including labels inside portals.
 For existing projects, wrap the app once with `LocaleProvider` from
-`@virgo-design/ui/locale` and pass `locale={i18n.resolvedLanguage === 'zh-CN' ? zhCN : enUS}`
-from a component that calls `useTranslation()`.
+`@virgo-design/ui/locale` and select a pack with
+`packs[normalizeAppLocale(i18n.resolvedLanguage)]` as in `src/i18n/ComponentLocaleProvider.tsx`.
+The language menu offers automatic detection, English, Simplified Chinese, Traditional Chinese, Japanese and Korean.
 
 Set `NEXT_PUBLIC_API_BASE_URL` in `.env` to configure `src/lib/http/client.ts`.
 To protect a group of routes, add an App Router route group and check the session on the server.

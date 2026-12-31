@@ -37,12 +37,22 @@ export function tokenUsageScale(values: number[]) {
 
 export function formatTokenCount(tokens: number, locale: string) {
   if (locale.startsWith('zh')) {
+    const traditional = locale === 'zh-TW';
     const unit = tokens >= 100000000 ? 100000000 : tokens >= 10000 ? 10000 : 1;
 
     return (
       new Intl.NumberFormat(locale, { maximumFractionDigits: 1, useGrouping: false }).format(
         tokens / unit,
-      ) + (unit === 100000000 ? '亿' : unit === 10000 ? '万' : '')
+      ) +
+      (unit === 100000000
+        ? traditional
+          ? '億'
+          : '亿'
+        : unit === 10000
+          ? traditional
+            ? '萬'
+            : '万'
+          : '')
     );
   }
 
