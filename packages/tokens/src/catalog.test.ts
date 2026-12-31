@@ -144,6 +144,33 @@ describe('theme declaration validation', () => {
   });
 });
 
+it.each(['24px', '#12gg00', 'var(--vd-brand-prmary)', 'inherit', 'linear-gradient(red,blue)'])(
+  'rejects %s as a required text color and subtracts it from coverage',
+  (value) => {
+    const base = getDefaultThemeTokens();
+    const result = validateThemeContract({
+      contractVersion: 1,
+      tokens: { ...base, light: { ...base.light, '--vd-text-primary': value } },
+    });
+    expect(result.valid).toBe(false);
+    expect(result.invalidValues.light).toContain('--vd-text-primary');
+    expect(result.completeness.required.implemented).toBe(199);
+  },
+);
+
+it.each(['var(--product-text)', 'var(--vd-future-color, #fff)', 'oklch(45% 0.13 240)', '#0bfa'])(
+  'accepts %s as a text color',
+  (value) => {
+    const base = getDefaultThemeTokens();
+    expect(
+      validateThemeContract({
+        contractVersion: 1,
+        tokens: { ...base, dark: { ...base.dark, '--vd-text-primary': value } },
+      }).valid,
+    ).toBe(true);
+  },
+);
+
 it('rejects cycles in declaration aliases instead of allowing a silent invalid color', () => {
   const tokens = getDefaultThemeTokens();
   const result = validateThemeContract({

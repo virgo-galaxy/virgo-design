@@ -34,6 +34,21 @@ export interface ThemeValidationResult {
   readonly invalidValues: Readonly<Record<'light' | 'dark', readonly string[]>>;
 }
 
+// Use the same conservative checks during SSR and in the browser. CSS variables
+// outside Virgo's namespace and references with explicit fallbacks are allowed.
+function invalidDeclaration(name: string, value: string) {
+  for (const [, ref] of value.matchAll(/var\(\s*(--vd-[\w-]+)\s*\)/gi)) {
+    if (!Object.hasOwn(tokenValues.light, ref!)) return true;
+  }
+  if (!requiredThemeRoles.includes(name as (typeof requiredThemeRoles)[number])) return false;
+  if (/^(initial|inherit|unset|revert(?:-layer)?)$/i.test(value)) return true;
+  if (name.startsWith('--vd-elevation-')) return false;
+  if (value.startsWith('#')) return !/^#(?:[a-f0-9]{3,4}|[a-f0-9]{6}|[a-f0-9]{8})$/i.test(value);
+  return /^(?:[+-]?(?:\d|\.\d)|none$|(?:calc|min|max|clamp|url|(?:linear|radial|conic)-gradient)\()/i.test(
+    value,
+  );
+}
+
 /** Validate declarations, never computed CSS that might have silently inherited Virgo. */
 export function validateThemeContract(input: ThemeContractInput): ThemeValidationResult {
   const missingRequiredRoles = { light: [] as string[], dark: [] as string[] };
@@ -54,8 +69,7 @@ export function validateThemeContract(input: ThemeContractInput): ThemeValidatio
         typeof value !== 'string' ||
         !value.trim() ||
         /[;{}]|<\/style/i.test(value) ||
-        (requiredThemeRoles.includes(name as (typeof requiredThemeRoles)[number]) &&
-          /^(initial|inherit|unset|revert(?:-layer)?)$/.test(value.trim()))
+        invalidDeclaration(name, value.trim())
       )
         invalidValues[appearance].push(name);
     }
