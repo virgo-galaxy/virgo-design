@@ -10,7 +10,11 @@ pnpm dev
 
 Keep page content in `src/views` and register routes in `src/app/routes.tsx`.
 Workspace links are in `src/layout/sidebar/SidebarNavigation.tsx` and translations
-are in `src/i18n/locale.ts`.
+are in `src/i18n/locale.ts`. The shared `ComponentLocaleProvider` maps the
+resolved i18next language to the UI locale, including labels inside portals.
+For existing projects, wrap the app once with `LocaleProvider` from
+`@virgo-design/ui/locale` and pass `locale={i18n.resolvedLanguage === 'zh-CN' ? zhCN : enUS}`
+from a component that calls `useTranslation()`.
 
 Set `VITE_API_BASE_URL` in `.env` to configure `src/lib/http/client.ts`.
 To protect a group of routes, attach a React Router loader that checks the session.
