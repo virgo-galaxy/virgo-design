@@ -9,7 +9,14 @@ import { fileURLToPath } from 'node:url';
 import { c as archive } from 'tar';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 
-import { packedDependencies, publishInPhases, waitForPublished } from '../scripts/release.mjs';
+import {
+  alreadyPublished,
+  packedDependencies,
+  publishInPhases,
+  readPackedPlan,
+  waitForPublished,
+} from '../scripts/release.mjs';
+import { prepareRelease, publicVersions, selectReleases } from '../scripts/release-plan.mjs';
 
 describe('independent package releases', () => {
   let packages;
@@ -99,7 +106,89 @@ const info = {
   },
 };
 
+describe('release selection', () => {
+  const ui = { ...release, kind: 'publish', access: 'public' };
+  const icons = { ...ui, name: '@virgo-design/icons' };
+  const versions = new Map([ui, icons].map(({ name, version }) => [name, version]));
+  const plan = { version: 1, plan: [[icons], [ui]] };
+
+  it('selects all pending releases or exactly one, allowing an empty selection', () => {
+    expect(selectReleases(plan, 'all-pending', versions)).toEqual([[icons], [ui]]);
+    expect(selectReleases(plan, ui.name, versions)).toEqual([[ui]]);
+    expect(selectReleases({ version: 1, plan: [[icons]] }, ui.name, versions)).toEqual([]);
+    expect(() => selectReleases(plan, undefined, versions)).toThrow('Unknown release selection');
+  });
+
+  it.each([
+    { name: '@virgo-design/website' },
+    { version: '0.1.1' },
+    { tag: 'next' },
+    { access: 'restricted' },
+    { kind: 'tag' },
+  ])('rejects an unexpected release %o', (change) => {
+    expect(() =>
+      selectReleases({ version: 1, plan: [[{ ...ui, ...change }]] }, 'all-pending', versions),
+    ).toThrow();
+  });
+
+  it('rejects duplicate releases', () => {
+    expect(() =>
+      selectReleases({ version: 1, plan: [[ui], [ui]] }, 'all-pending', versions),
+    ).toThrow('Duplicate release');
+  });
+
+  it('preserves tested bytes and detects archive corruption on retry', async () => {
+    const cwd = await mkdtemp(join(tmpdir(), 'virgo-plan-'));
+    try {
+      const version = (await publicVersions()).get(ui.name);
+      const manifest = { ...ui, version };
+      await mkdir(join(cwd, 'package'));
+      await mkdir(join(cwd, 'tested'));
+      await writeFile(join(cwd, 'package/package.json'), JSON.stringify(manifest));
+      await writeFile(join(cwd, 'plan.json'), JSON.stringify({ version: 1, plan: [[manifest]] }));
+      const file = join(cwd, 'tested', `virgo-design-ui-${version}.tgz`);
+      await archive({ file, cwd, gzip: true }, ['package/package.json']);
+      expect(await prepareRelease(cwd, 'all-pending')).toBe(true);
+      const packed = join(cwd, 'packed');
+      const [item] = await readPackedPlan(packed);
+      expect(item.version).toBe(version);
+      await writeFile(item.archive, bytes);
+      await expect(readPackedPlan(packed)).rejects.toThrow('archive integrity mismatch');
+    } finally {
+      await rm(cwd, { recursive: true, force: true });
+    }
+  });
+});
+
 describe('npm release verification', () => {
+  it('resumes only matching versions and fails closed on registry errors', async () => {
+    const fetchImpl = async () => Response.json(info);
+    expect(await alreadyPublished(release, { fetchImpl })).toBe(true);
+    expect(await alreadyPublished({ ...release, version: '0.1.10' }, { fetchImpl })).toBe(false);
+    await expect(
+      alreadyPublished({ ...release, integrity: 'other' }, { fetchImpl }),
+    ).rejects.toThrow('different archive');
+    await expect(
+      alreadyPublished(release, { fetchImpl: async () => new Response(null, { status: 503 }) }),
+    ).rejects.toThrow('cannot confirm npm state');
+    const older = { ...release, version: '0.1.1' };
+    await expect(alreadyPublished(older, { fetchImpl })).rejects.toThrow('latest backwards');
+    expect(await alreadyPublished(older, { fetchImpl, verifyOnly: true })).toBe(false);
+  });
+
+  it('keeps verified tags if a later phase fails', async () => {
+    const verified = vi.fn();
+    const cli = { name: '@virgo-design/create', version: '0.1.2' };
+    await expect(
+      publishInPhases([cli, release], {
+        publish: vi.fn(),
+        verified,
+        verify: vi.fn().mockResolvedValueOnce(undefined).mockRejectedValue(new Error('failed')),
+      }),
+    ).rejects.toThrow('failed');
+    expect(verified).toHaveBeenCalledExactlyOnceWith(release);
+  });
+
   it('waits when a version is listed but its archive is not downloadable yet', async () => {
     const fetchImpl = vi
       .fn()

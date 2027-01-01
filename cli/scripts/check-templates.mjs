@@ -36,14 +36,6 @@ if (values['local-packages']) {
   }
   assert(localPackages.size, 'Build and pack the libraries before using --local-packages.');
 }
-const registry = await readJson(path.join(root, 'cli/templates/manifest.json'));
-const templates = registry.templates.filter(
-  (template) =>
-    (!values.template || template.id === values.template) &&
-    (!values.variant || template.id === `${template.tier}-${values.variant}`) &&
-    (!values.tier || template.tier === values.tier),
-);
-assert(templates.length, `No templates match ${values.template ?? values.variant ?? values.tier}.`);
 const reportName = values.template ?? values.variant ?? values.tier ?? 'all';
 await mkdir(output, { recursive: true });
 const windows = process.platform === 'win32';
@@ -145,6 +137,16 @@ assert.equal(
   'CLI archive version does not match the selected release',
 );
 await checkDocumentation(path.join(consumer, 'node_modules/@virgo-design/create'), installedCli);
+const registry = await readJson(
+  path.join(consumer, 'node_modules/@virgo-design/create/templates/manifest.json'),
+);
+const templates = registry.templates.filter(
+  (template) =>
+    (!values.template || template.id === values.template) &&
+    (!values.variant || template.id === `${template.tier}-${values.variant}`) &&
+    (!values.tier || template.tier === values.tier),
+);
+assert(templates.length, `No templates match ${values.template ?? values.variant ?? values.tier}.`);
 const executable = path.join(consumer, 'node_modules/@virgo-design/create/dist/index.js');
 await run(process.execPath, [executable, '--help'], consumer);
 const report = {

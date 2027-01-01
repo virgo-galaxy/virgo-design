@@ -11,6 +11,7 @@ excluded from versioning and tagging.
 
 Prepare versions and changelogs directly on `main` with `pnpm version:packages`, then review,
 validate, commit and push them. No version branch or release PR is created. Publishing is a
-separate manual workflow: choose one package to publish from `main` using npm trusted publishing.
+separate manual workflow. Choose a single package or `all-pending` on `main` to publish the tested
+archives through npm trusted publishing.
 
 See the [release guide](../RELEASING.md) for package validation and version management.

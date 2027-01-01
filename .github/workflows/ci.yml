@@ -114,6 +114,19 @@ jobs:
           cache: true
       - run: pnpm install --frozen-lockfile
       - run: pnpm check:packages
+      - name: Check the generator against the same library archives
+        if: github.ref == 'refs/heads/main'
+        run: |
+          pnpm check:cli --template starter-vite-react-tailwind --local-packages --startup
+          cp .artifacts/cli/virgo-design-create-*.tgz .artifacts/packages/
+      - name: Keep tested archives for manual releases
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: npm-tested-${{ github.sha }}-${{ github.run_attempt }}
+          path: .artifacts/packages/*.tgz
+          if-no-files-found: error
+          retention-days: 14
 
   templates:
     name: Standalone template (${{ matrix.template }}, ${{ matrix.os }})

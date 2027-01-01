@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       package:
-        description: Package to publish from main
+        description: Publish one package or all prepared versions from main
         required: true
         type: choice
         options:
@@ -17,6 +17,11 @@ on:
           - '@virgo-design/fonts'
           - '@virgo-design/colors'
           - '@virgo-design/create'
+          - all-pending
+      expected_sha:
+        description: Optional full main commit SHA to pin the release
+        type: string
+        required: false
 
 permissions:
   contents: read
@@ -34,7 +39,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 150
     permissions:
       contents: write
       actions: read
@@ -50,13 +55,18 @@ jobs:
           node-version-file: .nvmrc
           package-manager-cache: false
       - uses: pnpm/action-setup@v6
-      - run: pnpm install --frozen-lockfile
+      - run: pnpm install --frozen-lockfile --ignore-scripts
       - name: Require successful CI for the current main commit
         id: source
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EXPECTED_SHA: ${{ inputs.expected_sha }}
         run: |
           RELEASE_SHA=$(git rev-parse HEAD)
+          if [ -n "$EXPECTED_SHA" ] && [ "$EXPECTED_SHA" != "$RELEASE_SHA" ]; then
+            echo 'The requested commit does not match the dispatch commit.'
+            exit 1
+          fi
           MAIN_SHA=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
           if [ "$RELEASE_SHA" != "$MAIN_SHA" ]; then
             if [ "$GITHUB_RUN_ATTEMPT" -eq 1 ]; then
@@ -66,8 +76,12 @@ jobs:
             echo 'Main advanced. Only verification of the original archive and tag recovery are allowed.'
             echo 'recovery=true' >> "$GITHUB_OUTPUT"
           fi
-          CI_RUNS=$(gh run list --workflow ci.yml --commit "$RELEASE_SHA" --branch main --status success --json databaseId --jq 'length')
-          test "$CI_RUNS" -gt 0
+          CI_RUN=$(gh run list --workflow ci.yml --commit "$RELEASE_SHA" --branch main --status success --json databaseId,event --jq '[.[] | select(.event == "push" or .event == "workflow_dispatch")][0].databaseId // empty')
+          if [ -z "$CI_RUN" ]; then
+            echo 'Wait for successful main CI on this exact commit.'
+            exit 1
+          fi
+          echo "ci_run=$CI_RUN" >> "$GITHUB_OUTPUT"
           echo 'ready=true' >> "$GITHUB_OUTPUT"
           echo "sha=$RELEASE_SHA" >> "$GITHUB_OUTPUT"
           echo "artifact=npm-release-$RELEASE_SHA-${RELEASE_PACKAGE##*/}" >> "$GITHUB_OUTPUT"
@@ -86,29 +100,21 @@ jobs:
             echo 'The original archive is unavailable. Cannot recover this release.'
             exit 1
           fi
-      - name: Plan only the selected package
+      - name: Select unpublished versions from tested CI archives
         if: steps.source.outputs.ready == 'true' && steps.source.outputs.recovery != 'true' && steps.resume.outputs.ready != 'true'
         id: plan
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CI_RUN: ${{ steps.source.outputs.ci_run }}
         run: |
+          TESTED=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CI_RUN/artifacts" --jq '[.artifacts[] | select(.expired == false and (.name | startswith("npm-tested-" + env.GITHUB_SHA + "-")))] | max_by(.id).name // empty')
+          if [ -z "$TESTED" ]; then
+            echo 'No tested archives. Run CI again on main before publishing.'
+            exit 1
+          fi
+          gh run download "$CI_RUN" --name "$TESTED" --dir .artifacts/release/tested
           pnpm exec changeset publish-plan --output .artifacts/release/plan.json
-          node --input-type=module <<'NODE'
-          import fs from 'node:fs';
-          const file = '.artifacts/release/plan.json';
-          const output = JSON.parse(fs.readFileSync(file, 'utf8'));
-          const plan = output.plan
-            .map(group => group.filter(release => release.name === process.env.RELEASE_PACKAGE))
-            .filter(group => group.length > 0);
-          fs.writeFileSync(file, JSON.stringify({ ...output, plan }, null, 2));
-          const releases = plan.flat().filter(release => release.kind === 'publish');
-          if (!releases.length) console.log('The selected package has no unpublished version. Prepare its version on main before publishing.');
-          console.log(JSON.stringify(releases, null, 2));
-          fs.appendFileSync(process.env.GITHUB_OUTPUT, `ready=${releases.length > 0}\n`);
-          NODE
-      - name: Build and pack the planned versions
-        if: steps.plan.outputs.ready == 'true'
-        run: |
-          pnpm build:packages
-          pnpm exec changeset pack --from-publish-plan .artifacts/release/plan.json --out-dir .artifacts/release/packed
+          node scripts/release-plan.mjs .artifacts/release
           pnpm release:publish --pack-dir .artifacts/release/packed
       - name: Preserve the exact archives for retries
         if: steps.plan.outputs.ready == 'true'
@@ -122,7 +128,9 @@ jobs:
         if: steps.source.outputs.recovery != 'true' && (steps.plan.outputs.ready == 'true' || steps.resume.outputs.ready == 'true')
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pnpm release:publish --pack-dir .artifacts/release/packed --execute
+        run: |
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')" = "$GITHUB_SHA"
+          pnpm release:publish --pack-dir .artifacts/release/packed --execute
       - name: Verify accepted uploads and recover missing tags
         if: steps.source.outputs.recovery == 'true' && steps.resume.outputs.ready == 'true'
         env:

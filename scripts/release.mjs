@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
+import { appendFile, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
 import { t as listArchive } from 'tar';
+
+import { publicVersions, selectReleases } from './release-plan.mjs';
 
 const registry = 'https://registry.npmjs.org/';
 const generator = '@virgo-design/create';
@@ -91,6 +93,31 @@ async function metadata(name, fetchImpl) {
   return response.json();
 }
 
+// A failed registry read must never be mistaken for an unpublished version.
+export async function alreadyPublished(release, { fetchImpl = fetch, verifyOnly = false } = {}) {
+  const { name, version, integrity } = release;
+  const info = await metadata(name, fetchImpl);
+  assert(info?.versions, `${name}: cannot confirm npm state, retry the workflow`);
+  const existing = info.versions[version];
+  if (existing) {
+    assert.equal(
+      existing.dist.integrity,
+      integrity,
+      `${name}@${version}: npm contains a different archive`,
+    );
+    return true;
+  }
+  if (!verifyOnly) {
+    const latest = info['dist-tags']?.latest;
+    assert.match(latest, /^\d+\.\d+\.\d+$/);
+    assert(
+      version.localeCompare(latest, 'en', { numeric: true }) > 0,
+      `${name}: refusing to move latest backwards`,
+    );
+  }
+  return false;
+}
+
 export async function waitForPublished(
   releases,
   {
@@ -148,9 +175,15 @@ export async function waitForPublished(
 
 function run(command, args, capture = false) {
   return new Promise((resolve, reject) => {
+    const env = { ...process.env, CI: 'true' };
+    delete env.GH_TOKEN;
+    if (command !== 'npm') {
+      delete env.ACTIONS_ID_TOKEN_REQUEST_URL;
+      delete env.ACTIONS_ID_TOKEN_REQUEST_TOKEN;
+    }
     const child = spawn(command, args, {
       stdio: ['ignore', capture ? 'pipe' : 'inherit', 'inherit'],
-      env: { ...process.env, CI: 'true' },
+      env,
     });
     let output = '';
     if (capture) child.stdout.on('data', (chunk) => (output += chunk));
@@ -177,10 +210,11 @@ export function releasePhases(releases) {
   return phases;
 }
 
-export async function publishInPhases(releases, { publish, verify, verifyOnly = false }) {
+export async function publishInPhases(releases, { publish, verify, verified, verifyOnly = false }) {
   if (verifyOnly) {
     // An accepted version remains recoverable after latest moves forward.
     await verify(releases.map(({ name, version, integrity }) => ({ name, version, integrity })));
+    for (const release of releases) await verified?.(release);
     return;
   }
   for (const phase of releasePhases(releases)) {
@@ -188,6 +222,7 @@ export async function publishInPhases(releases, { publish, verify, verifyOnly = 
     if (dependencies.length) await verify(dependencies);
     for (const release of phase) await publish(release);
     await verify(phase);
+    for (const release of phase) await verified?.(release);
   }
 }
 
@@ -243,16 +278,33 @@ async function main() {
   const verifyOnly = values['verify-only'];
   assert(!(values.execute && verifyOnly), 'Choose either publication or recovery');
   if ((!values.execute && !verifyOnly) || !releases.length) return;
-  assert(
-    releases.length === 1 && releases[0].name === process.env.RELEASE_PACKAGE,
-    'The packed release must match the selected package',
+  const selection = process.env.RELEASE_PACKAGE;
+  const plan = selectReleases({ version: 1, plan: [releases] }, selection, await publicVersions());
+  assert.equal(
+    plan.flat().length,
+    releases.length,
+    'Packed plan differs from the release selection',
+  );
+  assert.equal(
+    process.env.GITHUB_WORKFLOW_REF,
+    'virgo-galaxy/virgo-design/.github/workflows/publish-packages.yml@refs/heads/main',
   );
   assert(
     process.env.ACTIONS_ID_TOKEN_REQUEST_URL,
     'Publish from the trusted GitHub Actions workflow',
   );
   assert(process.env.GH_TOKEN && process.env.GITHUB_REPOSITORY, 'Missing GitHub workflow identity');
-  await publishInPhases(releases, {
+  const sha = await run('git', ['rev-parse', 'HEAD'], true);
+  assert.equal(sha, process.env.GITHUB_SHA, 'Wrong release commit');
+  const accepted = await Promise.all(
+    releases.map((release) => alreadyPublished(release, { verifyOnly })),
+  );
+  const selected = releases.filter((release, index) => {
+    if (!verifyOnly || accepted[index]) return true;
+    console.warn(`Skipping unpublished ${release.name}@${release.version} during tag recovery`);
+    return false;
+  });
+  await publishInPhases(selected, {
     verifyOnly,
     publish: async (release) => {
       if (release.name === generator) {
@@ -263,15 +315,7 @@ async function main() {
           Object.entries(versions).map(([name, version]) => ({ name, version })),
         );
       }
-      const info = await metadata(release.name, fetch);
-      if (info?.versions?.[release.version]) {
-        assert.equal(
-          info.versions[release.version].dist.integrity,
-          release.integrity,
-          `${release.name}@${release.version}: version already contains another archive`,
-        );
-        return;
-      }
+      if (await alreadyPublished(release)) return;
       await run('npm', [
         'publish',
         release.archive,
@@ -284,20 +328,24 @@ async function main() {
       ]);
     },
     verify: waitForPublished,
+    verified: async (release) => {
+      if (release.name === generator)
+        await run('pnpm', [
+          'check:cli',
+          '--archive',
+          release.archive,
+          '--template',
+          'starter-vite-react-tailwind',
+          '--startup',
+        ]);
+      await tagRelease(release, sha);
+      const line = `Verified and tagged ${release.name}@${release.version}`;
+      console.log(line);
+      if (process.env.GITHUB_STEP_SUMMARY)
+        await appendFile(process.env.GITHUB_STEP_SUMMARY, `- ${line}\n`);
+    },
   });
-  const cli = releases.find(({ name }) => name === generator);
-  if (cli)
-    await run('pnpm', [
-      'check:cli',
-      '--archive',
-      cli.archive,
-      '--template',
-      'starter-vite-react-tailwind',
-      '--startup',
-    ]);
-  const sha = await run('git', ['rev-parse', 'HEAD'], true);
-  for (const release of releases) await tagRelease(release, sha);
-  console.log('All planned versions are downloadable and tagged.');
+  console.log(`Verified ${selected.length} of ${releases.length} planned releases.`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url))

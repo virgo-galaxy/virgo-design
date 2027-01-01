@@ -9,8 +9,7 @@ The repository root, documentation website and Pro applications are private work
 excluded from package versioning and npm publication. Their `0.0.0` versions do not represent a
 shared version for the libraries.
 
-The [project generator](cli/README.md) has its own version and is released separately from the
-libraries.
+The [project generator](cli/README.md) has its own version. In a batch it ships last.
 
 ## Versions, commits and tags
 
@@ -122,35 +121,38 @@ does not publish them, and a normal code commit does not start npm publication.
 
 ## Publish packages
 
-Run the [Publish packages workflow](.github/workflows/publish-packages.yml) manually on `main` and
-choose the single package to publish. It verifies that the checked commit is still main and has a
-successful CI run. Only the selected package is included in the publish plan; other unpublished
-packages remain untouched. Selecting a package whose current version is already published does
-not upload it again or change its version.
+When shipping the generator, review its [default library versions](cli/config/library-versions.json)
+before committing. Wait for CI on the exact `main` commit. In the
+[Publish packages workflow](.github/workflows/publish-packages.yml), choose one package or
+`all-pending`. The latter selects public workspace versions missing from npm. It does not bump
+versions or include private workspaces. A selection with nothing pending completes without uploads.
+To pin the batch to the commit you reviewed, run this on an up-to-date local `main` branch.
 
-The workflow builds and packs that plan, checks archive hashes, then publishes through npm OIDC:
+```sh
+gh workflow run publish-packages.yml --ref main -f package=all-pending -f expected_sha="$(git rev-parse HEAD)"
+```
 
-1. Read each internal runtime dependency from the selected archive. Verify that its exact
-   lower bound is downloadable from npm before uploading. Release missing dependencies first,
-   one package per run. The workflow never selects additional packages automatically.
-   Publish the selected library and wait for its exact version and tag to be visible, its
-   tarballs to download, and the downloaded hashes to match the planned archives.
-2. If the generator is selected, verify every exact version in its default dependency list before
-   publishing it. Verify its download and use that exact CLI archive to generate a standalone
-   Starter project against npm packages.
-3. Create package-specific Git tags only after verification succeeds.
+1. CI tests the library archives with consumers and starts a Starter project using the generator
+   and those archives. The release downloads the tested tarballs from successful CI for this
+   commit. It checks the selected names, versions and integrity before publishing via npm OIDC.
+2. Each batch follows the dependency order in the packed manifests. The workflow verifies that
+   the exact dependency floors are downloadable before uploading dependents. Single-package
+   runs never add other packages. Publish missing dependencies first or choose `all-pending`.
+3. For each phase, verify the npm version, `latest` and downloaded bytes before creating the
+   package-specific Git tags. The generator waits for its pinned dependencies and must also
+   generate and start a standalone Starter project against npm before tagging.
 
-No long-lived npm publishing token is needed. npm can accept an upload before its scanning and
-download availability checks finish. The workflow waits up to 25 minutes for each verification
-phase. If a phase times out, retry the failed workflow after npm becomes ready; do not bump a
-version simply to retry an accepted upload. Already visible versions must match the packed bytes
-and are not uploaded again.
-The original packed plan is retained as a workflow artifact for 14 days and restored when retrying
-that workflow run, so a retry still verifies accepted uploads and uses the same archive bytes.
-If main has advanced, rerun the original failed job within the retention window. It uses
-`--verify-only` to compare the downloaded version with the original archive and recover a missing
-Git tag at the original commit. It cannot upload an archive or move npm's `latest` tag. A missing
-artifact, mismatched archive or conflicting Git tag stops recovery.
+### Recover a failed run
+
+Use **Re-run failed jobs** on the original release within 14 days. It restores the packed plan,
+skips matching uploads, verifies downloads and recovers missing tags. An integrity mismatch or
+conflicting tag stops the run. npm scanning can delay downloads for up to the workflow's
+25-minute wait per check. If it times out, retry when npm is ready. Keep the accepted version.
+
+If `main` has advanced, the old run can only verify accepted uploads and restore their tags at the
+original commit. It skips unpublished versions and never moves `latest`. Review the remaining
+versions on current `main` before a fresh dispatch. If tested CI archives expire before the first
+dispatch, run CI on `main` again. An expired release artifact cannot be used for recovery.
 
 The publishing command defaults to inspection only. To inspect a prepared pack directory locally:
 
@@ -164,7 +166,17 @@ not update packages that users have already installed.
 
 ## Configure npm trusted publishing
 
-For each package being released, open its npm settings and add this trusted publisher:
+Configure each package once in npm settings or with a recent npm CLI supporting `npm trust`.
+Check existing relationships first. Keep a matching publisher and add only missing grants.
+For example, to configure Colors, run the second command only if the first shows no publisher.
+
+```sh
+npm trust list @virgo-design/colors
+npm trust github @virgo-design/colors --repo virgo-galaxy/virgo-design --file publish-packages.yml --allow-publish
+```
+
+Complete any sign-in or two-factor prompts on npm. Future runs use GitHub OIDC without a stored
+npm publishing token. Keep the following fields aligned with the workflow.
 
 | Field                | Value                                      |
 | -------------------- | ------------------------------------------ |
