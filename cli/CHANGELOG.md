@@ -1,5 +1,12 @@
 # @virgo-design/create
 
+## 0.1.4
+
+### Patch Changes
+
+- a884cd6: Place the UI stylesheet in a cascade layer after Tailwind's base reset and before utilities in new Minimal Tailwind projects for Next.js and Vite.
+- e175276: Read the packaged guides in English, Simplified Chinese, Traditional Chinese, Japanese and Korean. UI and Primitives also include localized API and accessibility notes. The original English document paths remain available.
+
 ## 0.1.3
 
 ### Patch Changes

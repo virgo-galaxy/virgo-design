@@ -1,5 +1,14 @@
 # @virgo-design/primitives
 
+## 0.1.4
+
+### Patch Changes
+
+- 27d3f4d: Add Select.Group, Select.Separator and optional selected-item alignment. Adjust the cross-axis position of menus, popovers, tooltips and selects with alignOffset. Set a shared hover delay on Tooltip.Provider.
+- 8363bd9: Show shortcuts with Kbd and Kbd.Group. Create a scoped toast manager and mount Toaster to show, replace, update and dismiss notifications by ID. Toast.Root accepts a timerKey to restart dismissal.
+- e175276: Read the packaged guides in English, Simplified Chinese, Traditional Chinese, Japanese and Korean. UI and Primitives also include localized API and accessibility notes. The original English document paths remain available.
+- ab0da42: Focus the Select list only after it is visible so keyboard navigation and Escape work inside dialogs, including when all options are disabled.
+
 ## 0.1.3
 
 ### Patch Changes

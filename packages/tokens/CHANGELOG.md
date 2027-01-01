@@ -1,5 +1,14 @@
 # @virgo-design/tokens
 
+## 0.1.4
+
+### Patch Changes
+
+- e175276: Read the packaged guides in English, Simplified Chinese, Traditional Chinese, Japanese and Korean. UI and Primitives also include localized API and accessibility notes. The original English document paths remain available.
+- Updated dependencies [e175276]
+  - @virgo-design/colors@0.1.4
+  - @virgo-design/fonts@0.1.3
+
 ## 0.1.3
 
 ### Patch Changes

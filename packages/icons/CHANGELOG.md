@@ -1,5 +1,12 @@
 # @virgo-design/icons
 
+## 0.1.5
+
+### Patch Changes
+
+- e175276: Read the packaged guides in English, Simplified Chinese, Traditional Chinese, Japanese and Korean. UI and Primitives also include localized API and accessibility notes. The original English document paths remain available.
+- 91ccf31: Add camera, keyboard, waveform, open book, compass, verified shield, feedback, top and left panels, and link icons. Eight families include both outline and filled variants.
+
 ## 0.1.4
 
 ### Patch Changes

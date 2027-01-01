@@ -1,5 +1,22 @@
 # @virgo-design/ui
 
+## 0.1.4
+
+### Patch Changes
+
+- 1145893: Opt into automatic Textarea height with row bounds. Customize Switch and Slider geometry and colors using CSS variables and style the Switch rail and thumb using stable slots.
+- 27d3f4d: Add Select.Group, Select.Separator and optional selected-item alignment. Adjust the cross-axis position of menus, popovers, tooltips and selects with alignOffset. Set a shared hover delay on Tooltip.Provider.
+- 8363bd9: Show shortcuts with Kbd and Kbd.Group. Create a scoped toast manager and mount Toaster to show, replace, update and dismiss notifications by ID. Toast.Root accepts a timerKey to restart dismissal.
+- e175276: Read the packaged guides in English, Simplified Chinese, Traditional Chinese, Japanese and Korean. UI and Primitives also include localized API and accessibility notes. The original English document paths remain available.
+- Updated dependencies [27d3f4d]
+- Updated dependencies [8363bd9]
+- Updated dependencies [e175276]
+- Updated dependencies [ab0da42]
+- Updated dependencies [91ccf31]
+  - @virgo-design/primitives@0.1.4
+  - @virgo-design/icons@0.1.5
+  - @virgo-design/tokens@0.1.4
+
 ## 0.1.3
 
 ### Patch Changes
