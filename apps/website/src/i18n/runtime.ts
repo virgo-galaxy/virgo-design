@@ -25,6 +25,11 @@ function getInitialLocale(): AppLocale {
 
   const explicit = pathLocale(window.location.pathname);
   if (explicit) return explicit;
+  // Standalone previews share a single static route across languages.
+  if (window.location.pathname.startsWith('/examples/')) {
+    const locale = new URLSearchParams(window.location.search).get('locale');
+    if (isAppLocale(locale)) return locale;
+  }
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY);
 

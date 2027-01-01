@@ -256,7 +256,7 @@ export default function App() {
     expect(writeText).toHaveBeenLastCalledWith(buttonExamples.variants.styleSource);
   });
 
-  it('opens the standalone example in a new window with the current theme', async () => {
+  it('opens the standalone example in a new window with the current theme and language', async () => {
     const user = userEvent.setup();
     const open = vi.spyOn(window, 'open').mockImplementation(() => null);
     render(
@@ -271,7 +271,7 @@ export default function App() {
     await user.click(external);
 
     expect(open).toHaveBeenCalledWith(
-      '/examples/button-variants?theme=dark',
+      '/examples/button-variants?theme=dark&locale=en-US',
       '_blank',
       'noopener,noreferrer',
     );

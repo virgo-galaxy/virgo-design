@@ -4,6 +4,7 @@ import type { ParseKeys } from 'i18next';
 import { type ComponentType, useContext, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { useAppLocale } from '@/i18n/use-app-locale';
 import { useSourceCopy } from '@/shared/hooks/use-source-copy';
 import { AppearanceContext } from '@/shared/theme/appearance-context';
 import { HighlightedCodeBlock } from '@/shared/ui/highlighted-code-block/HighlightedCodeBlock';
@@ -41,6 +42,7 @@ function currentTheme() {
 
 export function ComponentExample({ example, showCaption = true }: ComponentExampleProps) {
   const { t } = useTranslation();
+  const locale = useAppLocale();
   const { Component, id, source, styleSource } = example;
   const title = example.titleTranslationKey ? t(example.titleTranslationKey) : example.title;
   const description = example.descriptionTranslationKey
@@ -86,7 +88,7 @@ export function ComponentExample({ example, showCaption = true }: ComponentExamp
         : '';
 
   const openStandaloneExample = () => {
-    const url = `/examples/${encodeURIComponent(id)}?theme=${appearance ?? currentTheme()}`;
+    const url = `/examples/${encodeURIComponent(id)}?theme=${appearance ?? currentTheme()}&locale=${locale}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
