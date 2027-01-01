@@ -15,6 +15,7 @@ export function RemoteState({ loading, error, retry }: RemoteStateProps) {
   if (loading)
     return (
       <div
+        data-pro-loading=""
         role="status"
         aria-label={t('shared.remote.loading')}
         style={{ padding: 'var(--vd-spacing-24)', display: 'grid', gap: 'var(--vd-spacing-16)' }}

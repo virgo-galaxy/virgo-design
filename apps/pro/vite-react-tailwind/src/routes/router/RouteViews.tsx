@@ -29,6 +29,7 @@ export function RouteLoading() {
 
   return (
     <div
+      data-pro-loading=""
       role="status"
       aria-label={t('app.loadingPage')}
       style={{ padding: 'var(--vd-spacing-24)', display: 'grid', gap: 'var(--vd-spacing-16)' }}
@@ -45,7 +46,7 @@ export function PageRoute({ route }: { route: ResolvedProRoute }) {
   const Page = pages.get(route.key)!;
 
   return (
-    <Suspense key={route.key} fallback={<RouteLoading />}>
+    <Suspense fallback={<RouteLoading />}>
       {!canAccessRoute(user, route) ? (
         route.deniedDestination === 'home' ? (
           <Navigate to={routePath(proRouteConfig.home)} replace />
@@ -53,7 +54,7 @@ export function PageRoute({ route }: { route: ResolvedProRoute }) {
           <ForbiddenPage />
         )
       ) : (
-        <Page />
+        <Page key={route.key} />
       )}
     </Suspense>
   );

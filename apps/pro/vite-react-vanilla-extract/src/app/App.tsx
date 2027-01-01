@@ -60,6 +60,7 @@ export function App() {
         />
       ) : (
         <div
+          data-pro-loading=""
           role="status"
           aria-label="Loading"
           style={{ padding: 'var(--vd-spacing-24)', display: 'grid', gap: 'var(--vd-spacing-16)' }}

@@ -70,6 +70,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
       <RemoteState error={error} retry={() => setAttempt((value) => value + 1)} />
     ) : (
       <div
+        data-pro-loading=""
         role="status"
         aria-label="Loading"
         style={{ padding: 'var(--vd-spacing-24)', display: 'grid', gap: 'var(--vd-spacing-16)' }}

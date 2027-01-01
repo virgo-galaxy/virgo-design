@@ -27,3 +27,20 @@
 ::selection {
   background: var(--vd-brand-subtle-hover);
 }
+
+/* Reserve the layout immediately. Fast navigations never paint a skeleton. */
+[data-pro-loading] {
+  animation: pro-loading-in 120ms ease-out 360ms backwards;
+}
+
+@keyframes pro-loading-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-pro-loading] {
+    animation: pro-loading-in 360ms step-end backwards;
+  }
+}
