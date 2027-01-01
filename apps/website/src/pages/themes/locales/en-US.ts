@@ -21,7 +21,7 @@ export const themesEnUS = {
   install: {
     title: 'Install and switch',
     description:
-      'Load Tokens first, official theme CSS next and component styles. Initialize the framework-neutral runtime before rendering.',
+      'UI includes shared tokens and component styles. Load the presets you use and initialize the theme runtime before rendering.',
     persistence:
       'The runtime writes data-virgo-theme on html and saves the choice under virgo-design.theme-style.v1. Header and Settings share one subscription; other tabs synchronize through storage events. Blocked storage leaves in-memory switching available. Ordinary theme switching keeps the appearance preference. For SSR, create a registry/runtime per request and hydrate the same resolved state; install the synchronous head bootstrap before CSS for saved preferences.',
   },

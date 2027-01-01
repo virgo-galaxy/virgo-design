@@ -144,7 +144,7 @@ export const messages = {
     install: {
       title: '安裝與切換',
       description:
-        '先載入 Tokens，再載入官方主題 CSS 和元件樣式；在首次渲染前初始化與框架無關的執行時。',
+        'UI 會自動載入共用 Tokens 與元件樣式。只需匯入用到的主題 CSS，並在首次渲染前初始化主題。',
       persistence:
         '執行時在 html 設定 data-virgo-theme，並將選擇儲存在 virgo-design.theme-style.v1。頂欄與 Settings 共用訂閱，其他標籤頁透過 storage 事件同步。儲存不可用時仍可在當前頁面切換。普通主題切換保留明暗偏好。SSR 為每個請求建立 registry/runtime，並 hydrate 同一個解析結果；儲存偏好透過 CSS 前的同步 head bootstrap 恢復。',
     },

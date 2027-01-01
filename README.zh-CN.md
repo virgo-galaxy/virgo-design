@@ -56,10 +56,14 @@ Virgo Design 是一套 React 设计系统，提供组件、交互原语、图标
 
 ## 使用组件
 
-在已有的 React 应用中安装组件、设计变量和官方主题：
+在已有的 React 应用中安装 UI。按名称导入组件时会自动加载所需样式和共享 Tokens。
 
 ```sh
-pnpm add @virgo-design/ui @virgo-design/tokens @virgo-design/themes
+pnpm add @virgo-design/ui
+```
+
+```tsx
+import { Button } from '@virgo-design/ui';
 ```
 
 样式加载顺序和主题接入方式见 [UI 使用说明](packages/ui/README.md#usage)。

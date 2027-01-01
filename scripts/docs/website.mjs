@@ -111,7 +111,7 @@ async function writeIndex(all, locale) {
   const intro = [
     '# Virgo Design',
     '> React design system with styled components, headless primitives, design tokens, themes, icons, fonts, charts, colors and a project generator.',
-    'Check installed package versions and TypeScript declarations before writing code. Each package is versioned independently. Load the Tokens, Themes and UI stylesheets in that order.',
+    'Check installed package versions and TypeScript declarations before writing code. Each package is versioned independently. Current UI named imports include component CSS and shared tokens. Load only the theme presets in use. Check the installed UI guide for older versions.',
     '## Packages',
     info.map(({ name, version }) => `- ${name}@${version}`).join('\n'),
   ];

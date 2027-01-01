@@ -58,10 +58,14 @@ Minimal・Starter・Pro の 3 種類のテンプレートからプロジェク�
 
 ## コンポーネントを使う
 
-既存の React アプリにコンポーネント、デザイントークン、公式テーマをインストールします。
+既存の React アプリに UI をインストールします。名前付きインポートで必要なスタイルと共通の Tokens が読み込まれます。
 
 ```sh
-pnpm add @virgo-design/ui @virgo-design/tokens @virgo-design/themes
+pnpm add @virgo-design/ui
+```
+
+```tsx
+import { Button } from '@virgo-design/ui';
 ```
 
 スタイルシートの読み込み順とテーマの設定方法は、[UI の使い方](packages/ui/README.md#usage)をご覧ください。

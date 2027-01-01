@@ -11,16 +11,18 @@ import { ThemeExperience } from './ThemeExperience';
 import styles from './themes-page.module.scss';
 
 const installCode = `pnpm add @virgo-design/tokens @virgo-design/themes @virgo-design/ui`;
-const runtimeCode = `import '@virgo-design/tokens/styles.css';
-import '@virgo-design/themes/styles.css';
-import '@virgo-design/ui/styles.css';
+const runtimeCode = `import '@virgo-design/themes/virgo.css';
 import { initializeTheme, setTheme } from '@virgo-design/themes';
+import { loadThemeStyles } from '@virgo-design/themes/load-styles';
 
-initializeTheme(); // before first render
+const saved = initializeTheme();
+if (saved !== 'virgo') await loadThemeStyles(saved);
+await loadThemeStyles('soft');
 setTheme('soft');
 // html: data-virgo-theme="soft" data-theme="light"
 // Appearance stays in your existing light / dark / auto state.`;
-const reactCode = `import { useSyncExternalStore } from 'react';
+const reactCode = `import '@virgo-design/themes/glass.css';
+import { useSyncExternalStore } from 'react';
 import { getTheme, getServerTheme, setTheme, subscribeTheme }
   from '@virgo-design/themes';
 

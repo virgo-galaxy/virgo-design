@@ -57,10 +57,14 @@ Pro 예제 앱 6종, Minimal, Starter, Pro 템플릿으로 프로젝트를 생�
 
 ## 컴포넌트 사용하기
 
-기존 React 앱에 컴포넌트, 디자인 토큰, 공식 테마를 설치합니다.
+기존 React 앱에 UI를 설치하세요. 이름을 지정해 컴포넌트를 가져오면 필요한 스타일과 공통 Tokens가 자동으로 로드됩니다.
 
 ```sh
-pnpm add @virgo-design/ui @virgo-design/tokens @virgo-design/themes
+pnpm add @virgo-design/ui
+```
+
+```tsx
+import { Button } from '@virgo-design/ui';
 ```
 
 스타일시트를 불러오는 순서와 테마 설정 방법은 [UI 사용 가이드](packages/ui/README.md#usage)를 참고하세요.

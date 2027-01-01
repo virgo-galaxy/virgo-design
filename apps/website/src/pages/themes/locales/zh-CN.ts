@@ -22,7 +22,7 @@ export const themesZhCN = {
   install: {
     title: '安装与切换',
     description:
-      '先加载 Tokens，再加载官方主题 CSS 和组件样式；在首次渲染前初始化与框架无关的运行时。',
+      'UI 自动加载共享 Tokens 和组件样式。只需引入用到的主题 CSS，并在首次渲染前初始化主题。',
     persistence:
       '运行时在 html 设置 data-virgo-theme，并将选择保存在 virgo-design.theme-style.v1。顶栏与 Settings 共用订阅，其他标签页通过 storage 事件同步。存储不可用时仍可在当前页面切换。普通主题切换保留明暗偏好。SSR 为每个请求创建 registry/runtime，并 hydrate 同一个解析结果；保存偏好通过 CSS 前的同步 head bootstrap 恢复。',
   },

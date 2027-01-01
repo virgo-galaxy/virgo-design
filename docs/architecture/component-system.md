@@ -19,7 +19,7 @@ Keep implementation, public `*.types.ts`, tests and the family index together un
 `src/components/<Family>`. UI styles and metadata stay with their component. UI-only components
 are valid when no reusable headless behavior is needed.
 
-Consumers use the package root or declared subpaths. UI also exposes `/locale`, `/metadata` and
+Consumers use the package root or declared subpaths. UI also exposes `/locale`, `/metadata`, `/toast` and
 `/styles.css`. Shared providers such as `PortalProvider`, and UI's `LocaleProvider`, are public
 capabilities. Private hooks and helpers remain internal; an emitted declaration dependency is
 not a supported deep import. The package `exports` maps define the actual entry points.

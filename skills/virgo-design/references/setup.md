@@ -8,15 +8,24 @@ behavior. Add only packages needed by the requested feature. Check the installed
 React and React DOM. For official styled UI, the [setup guide](https://design.virgogalaxy.com/docs/getting-started.md)
 shows the basic imports.
 
+For UI versions after 0.1.5, start with a named import.
+
 ```tsx
-import '@virgo-design/tokens/styles.css';
-import '@virgo-design/themes/styles.css';
-import '@virgo-design/ui/styles.css';
+import { Button } from '@virgo-design/ui';
 ```
 
-Keep one global stylesheet chain. If Charts is used, load its stylesheet after the theme layer.
-Place intentional app overrides last. Inspect reset order and cascade layers if controls look wrong.
-JavaScript imports alone do not load these styles. Headless-only use can keep the app's own CSS.
+The production bundler includes shared token defaults and the styles of retained components.
+Do not add the full `@virgo-design/ui/styles.css` to this path. For dynamic notifications use
+`import('@virgo-design/ui/toast')` to keep the rest of the namespace out of the async chunk.
+Import the selected preset such as `@virgo-design/themes/virgo.css` and set the matching
+`data-virgo-theme`. For switchable themes, check for `@virgo-design/themes/load-styles` and await
+`loadThemeStyles(id)` before switching. Keep this loader in the client. Declare
+`@layer theme, base, virgo, components, utilities;` before Tailwind.
+
+For UI 0.1.5 and earlier, keep explicit Tokens, theme and UI stylesheets in that order.
+Keep explicit Tokens for standalone pages using variables without styled UI. Charts needs
+its own stylesheet. Headless-only use can keep the app's own CSS. Verify the production
+CSS and JS output and computed styles when migrating.
 
 In Vite, look for the root entry. In Next.js App Router, keep global styles in the layout and put
 interactive state, event handlers and browser-only theme setup behind a focused client boundary.

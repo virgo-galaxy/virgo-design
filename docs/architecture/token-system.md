@@ -47,7 +47,10 @@ Theme selects a visual language through `data-virgo-theme`; appearance selects l
 `data-theme` and `color-scheme`. Applications own the light/dark/system preference. Changing a
 theme does not itself change that preference. Use `getThemeAttributes` for resolved scopes.
 
-Load styles in this order: Tokens, Themes, UI/Charts, then application styles. The Themes JavaScript
+Styled UI modules import shared token defaults once in `virgo.tokens` and component CSS in
+`virgo`. Use the public named exports for static imports and `@virgo-design/ui/toast` for
+lazy notification views. The aggregate UI stylesheet is for manual pipelines. Pages without UI
+still need explicit Tokens when consuming variables, and Charts has its own stylesheet. The Themes JavaScript
 entry does not load CSS implicitly. Consumers load all official themes or the required theme
 stylesheet explicitly. Custom theme registration also does not insert its CSS: generate it with
 `getThemeCss` and include it in the consuming application.

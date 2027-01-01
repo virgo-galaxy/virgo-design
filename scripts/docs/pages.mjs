@@ -182,7 +182,7 @@ export function pages(data, packages, locale) {
     ['minimal', 'starter', 'pro']
       .map((key) => '- **' + templates[key].name + '** — ' + templates[key].description)
       .join('\n'),
-    code('sh', 'pnpm add @virgo-design/ui @virgo-design/tokens @virgo-design/themes'),
+    code('sh', 'pnpm add @virgo-design/ui'),
     example,
     list(guides),
     `[${t.home.hero.pro}](https://pro.design.virgogalaxy.com/)`,

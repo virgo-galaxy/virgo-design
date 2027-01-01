@@ -58,10 +58,14 @@ and Pro templates.
 
 ## Use components
 
-Add the components, design tokens and official themes to an existing React application:
+Install UI in an existing React application. Named imports include component CSS and shared tokens.
 
 ```sh
-pnpm add @virgo-design/ui @virgo-design/tokens @virgo-design/themes
+pnpm add @virgo-design/ui
+```
+
+```tsx
+import { Button } from '@virgo-design/ui';
 ```
 
 See the [UI usage guide](packages/ui/README.md#usage) for stylesheet loading and theme setup.

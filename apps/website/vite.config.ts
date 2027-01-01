@@ -94,6 +94,9 @@ export default defineConfig({
       '@virgo-design/themes/styles.css': fileURLToPath(
         new URL('../../packages/themes/src/styles.scss', import.meta.url),
       ),
+      '@virgo-design/themes/load-styles': fileURLToPath(
+        new URL('../../packages/themes/src/load-styles.ts', import.meta.url),
+      ),
       '@virgo-design/themes': fileURLToPath(
         new URL('../../packages/themes/src/index.ts', import.meta.url),
       ),
