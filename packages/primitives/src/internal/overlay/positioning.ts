@@ -70,14 +70,18 @@ export function positionOverlay(
     left: anchor.left - offset - margin,
     right: viewport.width - anchor.left - anchor.width - offset - margin,
   };
-  const extent = side === 'top' || side === 'bottom' ? menu.height : menu.width;
+  const extent =
+    side === 'top' || side === 'bottom' ? Math.min(menu.height, itemMaxHeight) : menu.width;
   const resolved: Side =
     extent > space[side] && space[opposite[side]] > space[side] ? opposite[side] : side;
   const vertical = resolved === 'top' || resolved === 'bottom';
   const alignItem = vertical && itemCenter !== undefined;
   const center = anchor.top + anchor.height / 2;
   let alignedTop;
-  let maxHeight = Math.max(0, vertical ? space[resolved] : viewport.height - margin * 2);
+  let maxHeight = Math.max(
+    0,
+    Math.min(itemMaxHeight, vertical ? space[resolved] : viewport.height - margin * 2),
+  );
   if (alignItem) {
     // If there are only two rows below the selection, leave only two rows below
     // the trigger. A taller panel cannot scroll far enough to align the item.

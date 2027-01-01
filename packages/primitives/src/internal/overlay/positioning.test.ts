@@ -6,6 +6,23 @@ describe('Overlay positioning', () => {
   const anchor = { left: 400, top: 300, width: 100, height: 40 };
   const menu = { left: 0, top: 0, width: 160, height: 120 };
   const viewport = { width: 1000, height: 800 };
+  it('uses the row limit before flipping a list without item alignment', () => {
+    const place = (top: number) =>
+      positionOverlay(
+        { ...anchor, top },
+        { ...menu, height: 900 },
+        viewport,
+        'bottomStart',
+        4,
+        'ltr',
+        false,
+        20,
+        { itemMaxHeight: 224 },
+      );
+    expect(place(500)).toMatchObject({ side: 'bottom', top: 544, maxHeight: 224 });
+    expect(place(700)).toMatchObject({ side: 'top', top: 472, maxHeight: 224 });
+  });
+
   it('shifts the cross axis before clamping, including after a flip', () => {
     const placement = (side: PhysicalPlacement, alignOffset: number) =>
       positionOverlay({ ...anchor, left: 940 }, menu, viewport, side, 6, 'ltr', false, 20, {

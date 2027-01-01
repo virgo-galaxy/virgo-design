@@ -361,6 +361,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
     placement,
     offset,
     alignOffset,
+    measureMaxHeight: true,
     alignItemSelector: alignItemWithTrigger
       ? '[role="option"][data-selected="true"]:not([data-disabled="true"])'
       : undefined,

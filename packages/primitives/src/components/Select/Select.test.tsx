@@ -72,6 +72,23 @@ describe('Select primitive', () => {
     expect(screen.getByRole('option', { name: 'Item B' })).toHaveFocus();
   });
 
+  it.each([true, false])(
+    'preserves the CSS height limit without a selection (aligned: %s)',
+    async (aligned) => {
+      const user = userEvent.setup();
+      render(
+        <Select>
+          <Select.Trigger>Options</Select.Trigger>
+          <Select.Content alignItemWithTrigger={aligned} style={{ maxHeight: 172 }}>
+            <Select.Option value="en">English</Select.Option>
+          </Select.Content>
+        </Select>,
+      );
+      await user.click(screen.getByRole('button'));
+      expect(screen.getByRole('listbox').style.maxHeight).toBe('172px');
+    },
+  );
+
   it('keeps focus on the aligned selection and consumes only the top Escape', async () => {
     const user = userEvent.setup();
     render(

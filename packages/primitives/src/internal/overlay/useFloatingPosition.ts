@@ -26,6 +26,7 @@ export function useFloatingPosition({
   anchorRect,
   alignOffset = 0,
   alignItemSelector,
+  measureMaxHeight = false,
 }: {
   active: boolean;
   triggerRef: RefObject<HTMLElement | null>;
@@ -34,6 +35,8 @@ export function useFloatingPosition({
   offset: number;
   alignOffset?: number | undefined;
   alignItemSelector?: string | undefined;
+  /** Read the panel's CSS limit before applying viewport constraints. */
+  measureMaxHeight?: boolean;
   /** Optional virtual anchor; the trigger still supplies theme, direction and document. */
   anchorRect?: { left: number; top: number; width: number; height: number };
 }) {
@@ -95,14 +98,14 @@ export function useFloatingPosition({
 
       // Long labels must wrap at the final field width on the first measurement.
       if (
-        alignedItem &&
+        measureMaxHeight &&
         content.style.getPropertyValue('--overlay-trigger-width') !== referenceRect.width + 'px'
       ) {
         content.style.setProperty('--overlay-trigger-width', referenceRect.width + 'px');
       }
       // Resolve the CSS row limit only once, after the trigger width has settled
       // and before we apply the viewport constraint.
-      if (alignedItem && itemMaxHeight === undefined) {
+      if (measureMaxHeight && itemMaxHeight === undefined) {
         const limit = getComputedStyle(content).maxHeight;
         itemMaxHeight = limit.endsWith('px') ? Number.parseFloat(limit) : Infinity;
       }
@@ -240,6 +243,7 @@ export function useFloatingPosition({
     offset,
     alignOffset,
     alignItemSelector,
+    measureMaxHeight,
     anchorRect,
     containerRef,
   ]);
@@ -261,11 +265,13 @@ export function useFloatingPosition({
     maxWidth: containerRef?.current
       ? `${containerRef.current.clientWidth - 16}px`
       : 'calc(100vw - 16px)',
-    maxHeight: position?.maxHeight ?? (alignItemSelector ? undefined : 'calc(100vh - 16px)'),
+    ...(measureMaxHeight && !position
+      ? {}
+      : { maxHeight: position?.maxHeight ?? 'calc(100vh - 16px)' }),
     visibility: position ? 'visible' : 'hidden',
     '--overlay-arrow-x': `${position?.arrowX ?? 0}px`,
     '--overlay-arrow-y': `${position?.arrowY ?? 0}px`,
-    '--overlay-trigger-width': alignItemSelector && !position ? undefined : `${triggerWidth}px`,
+    '--overlay-trigger-width': measureMaxHeight && !position ? undefined : `${triggerWidth}px`,
   } as CSSProperties;
 
   return {
