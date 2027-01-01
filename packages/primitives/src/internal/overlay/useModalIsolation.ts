@@ -17,6 +17,12 @@ type IsolationManager = {
 
 const managers = new WeakMap<HTMLElement, IsolationManager>();
 
+// Only a dedicated portalled viewport may cross modal isolation. Never
+// exempt an application subtree just because it contains a live region.
+export function toastPortal(target: EventTarget | null) {
+  return target instanceof Element ? target.closest<HTMLElement>('[data-vd-toast-portal]') : null;
+}
+
 function restore(manager: IsolationManager) {
   for (const [element, inert] of manager.originalInert) {
     if (inert) element.setAttribute('inert', '');
@@ -35,7 +41,7 @@ function apply(container: HTMLElement, manager: IsolationManager) {
   const allowed = getLayerBranches(scope.layer);
 
   for (const child of container.children) {
-    if (!(child instanceof HTMLElement)) continue;
+    if (!(child instanceof HTMLElement) || toastPortal(child) === child) continue;
     if (allowed.some((node) => child === node || child.contains(node))) continue;
     manager.originalInert.set(child, child.hasAttribute('inert'));
     child.setAttribute('inert', '');

@@ -2,7 +2,7 @@
 
 .viewport {
   position: fixed;
-  z-index: panel.$layer;
+  z-index: calc(var(--vd-overlay-base-layer, #{panel.$layer}) + 1);
   display: flex;
   width: min(calc(var(--vd-sizing-80) * 4), calc(100vw - var(--vd-spacing-32)));
   max-height: calc(100vh - var(--vd-spacing-32));

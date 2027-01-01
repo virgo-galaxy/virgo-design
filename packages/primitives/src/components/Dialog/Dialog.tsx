@@ -21,7 +21,7 @@ import {
 } from '../../internal/overlay/layers';
 import { Portal } from '../../internal/overlay/Portal';
 import { useFocusScope } from '../../internal/overlay/useFocusScope';
-import { useModalIsolation } from '../../internal/overlay/useModalIsolation';
+import { toastPortal, useModalIsolation } from '../../internal/overlay/useModalIsolation';
 import { usePortalEnvironment } from '../../internal/overlay/usePortalEnvironment';
 import { usePresence } from '../../internal/overlay/usePresence';
 import { composeRefs } from '../../internal/utils/composeRefs';
@@ -244,6 +244,7 @@ export const DialogContent = forwardRef<HTMLDivElement, DialogContentProps>(func
         return;
       }
       if (reason === 'pointer') {
+        if (context.modal && toastPortal(event.target)) return;
         onPointerDownOutside?.(event as PointerEvent);
         if (event.defaultPrevented) return;
         if (context.modal) event.preventDefault();

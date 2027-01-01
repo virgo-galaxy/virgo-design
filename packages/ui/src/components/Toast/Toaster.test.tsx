@@ -1,6 +1,8 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import { Dialog } from '../Dialog';
 import { createToastManager, Toaster } from './index';
 
 afterEach(() => {
@@ -8,6 +10,67 @@ afterEach(() => {
 });
 
 describe('Toaster', () => {
+  it('keeps portalled feedback usable across nested modals without exposing the background', async () => {
+    const user = userEvent.setup();
+    const toast = createToastManager();
+    render(
+      <>
+        <button>Outside</button>
+        <div aria-live="polite">Unrelated live region</div>
+        <Toaster manager={toast} placement="top-center" />
+        <Dialog defaultOpen>
+          <Dialog.Portal>
+            <Dialog.Content aria-label="Settings">
+              <Dialog>
+                <Dialog.Trigger>Open child</Dialog.Trigger>
+                <Dialog.Portal>
+                  <Dialog.Content aria-label="Child">
+                    <button>Inside</button>
+                  </Dialog.Content>
+                </Dialog.Portal>
+              </Dialog>
+            </Dialog.Content>
+          </Dialog.Portal>
+        </Dialog>
+      </>,
+    );
+    await user.click(screen.getByText('Open child'));
+    act(() => {
+      toast.error('Conflict', { duration: 0 });
+    });
+    const inside = screen.getByText('Inside');
+    const message = screen.getByRole('status');
+    expect(message.closest('[inert]')).toBeNull();
+    for (const text of ['Open child', 'Outside', 'Unrelated live region']) {
+      expect(screen.getByText(text).closest('[inert]')).not.toBeNull();
+    }
+    await user.keyboard('{F8}');
+    expect(message).toContainElement(document.activeElement as HTMLElement);
+    await user.keyboard('{Escape}');
+    expect(inside).toHaveFocus();
+    await user.keyboard('{F8}');
+    await user.tab();
+    expect(inside).toHaveFocus();
+    await user.click(message.querySelector('button')!);
+    expect(screen.queryByRole('status')).toBeNull();
+    expect(inside).toHaveFocus();
+    await user.keyboard('{F8}');
+    expect(inside).toHaveFocus();
+    act(() => {
+      toast.info('Second', { duration: 0 });
+    });
+    // WebKit may focus the notification region when a button is clicked.
+    screen.getByRole('region').focus();
+    act(() => toast.dismiss());
+    await vi.waitFor(() => expect(inside).toHaveFocus());
+    expect(screen.getByRole('dialog', { name: 'Child' })).toBeInTheDocument();
+    await user.keyboard('{Escape}');
+    expect(screen.getByRole('button', { name: 'Open child' })).toHaveFocus();
+    expect(screen.getByText('Outside').closest('[inert]')).not.toBeNull();
+    await user.keyboard('{Escape}');
+    expect(screen.getByText('Outside').closest('[inert]')).toBeNull();
+  });
+
   it('queues before mounting, updates IDs in place, scopes stacks and dismisses messages', () => {
     const toast = createToastManager();
     const other = createToastManager();

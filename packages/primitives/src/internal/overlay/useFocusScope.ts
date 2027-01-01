@@ -3,6 +3,7 @@ import { type RefObject, useContext, useLayoutEffect, useRef } from 'react';
 import { focusFirst, getTabbables } from './focus';
 import { containsFocusInLayerContentTree, isDescendantLayer, type OverlayLayer } from './layers';
 import { PortalContainerContext } from './Portal';
+import { toastPortal } from './useModalIsolation';
 
 type FocusScope = {
   layer: OverlayLayer;
@@ -72,9 +73,45 @@ export function useFocusScope({
     if (containsFocusInLayerContentTree(layer, doc.activeElement))
       lastFocused = doc.activeElement as HTMLElement;
 
+    let toastObserver: MutationObserver | undefined;
+    const returnToDialog = () => {
+      if (lastFocused.isConnected && !lastFocused.closest('[inert]'))
+        lastFocused.focus({ preventScroll: true });
+      else focusFirst(contentRef.current);
+    };
     const focus = (event: FocusEvent) => {
       if (!trappedRef.current || !isTopTrappedScope() || !(event.target instanceof Node)) return;
       if (containerRef?.current && !containerRef.current.contains(event.target)) return;
+      toastObserver?.disconnect();
+      const viewport = toastPortal(event.target);
+      if (viewport) {
+        // A focused close button can disappear before another focusin event.
+        const target = event.target;
+        toastObserver = new MutationObserver(() => {
+          // WebKit can focus the viewport itself when a close button is clicked.
+          if (
+            target.isConnected &&
+            viewport.querySelector('[data-toast-root]') &&
+            !viewport.closest('[inert]')
+          )
+            return;
+          toastObserver?.disconnect();
+          if (
+            isTopTrappedScope() &&
+            (doc.activeElement === doc.body || doc.activeElement === target)
+          )
+            returnToDialog();
+        });
+        if (viewport.parentElement)
+          toastObserver.observe(viewport.parentElement, { childList: true });
+        toastObserver.observe(viewport, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['inert'],
+        });
+        return;
+      }
       if (containsFocusInLayerContentTree(layer, event.target)) {
         lastFocused = event.target as HTMLElement;
         return;
@@ -87,10 +124,10 @@ export function useFocusScope({
         if (
           isTopTrappedScope() &&
           !containsFocusInLayerContentTree(layer, doc.activeElement) &&
+          !toastPortal(doc.activeElement) &&
           (!containerRef?.current || containerRef.current.contains(doc.activeElement))
         ) {
-          if (lastFocused.isConnected) lastFocused.focus({ preventScroll: true });
-          else focusFirst(contentRef.current);
+          returnToDialog();
         }
       });
     };
@@ -99,11 +136,23 @@ export function useFocusScope({
         !trappedRef.current ||
         !isTopTrappedScope() ||
         event.defaultPrevented ||
-        event.key !== 'Tab' ||
-        !(event.target instanceof Node) ||
-        !content.contains(event.target)
+        !(event.target instanceof Node)
       )
         return;
+      if (containerRef?.current && !containerRef.current.contains(event.target)) return;
+      const viewport = toastPortal(event.target);
+      if (viewport) {
+        if (event.isComposing || (event.key !== 'Escape' && event.key !== 'Tab')) return;
+        const buttons = getTabbables(viewport);
+        const edge = event.shiftKey ? buttons[0] : buttons.at(-1);
+        if (event.key === 'Tab' && edge && event.target !== edge && event.target !== viewport)
+          return;
+        event.preventDefault();
+        event.stopPropagation();
+        returnToDialog();
+        return;
+      }
+      if (event.key !== 'Tab' || !content.contains(event.target)) return;
 
       const tabbables = getTabbables(content);
       if (!tabbables.length) {
@@ -127,6 +176,7 @@ export function useFocusScope({
     doc.addEventListener('keydown', key);
 
     return () => {
+      toastObserver?.disconnect();
       const index = scopes.indexOf(scope);
       if (index !== -1) scopes.splice(index, 1);
       if (!scopes.length) scopesByDocument.delete(doc);

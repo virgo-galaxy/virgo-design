@@ -60,9 +60,14 @@ export function ToastProvider({ children, hotkey = ['F8'] }: ToastProviderProps)
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
-      if (!hotkey.includes(event.key) || !viewport) return;
+      if (
+        !hotkey.includes(event.key) ||
+        !viewport?.querySelector('[data-toast-root]') ||
+        viewport.closest('[inert]')
+      )
+        return;
       event.preventDefault();
-      (viewport.querySelector<HTMLElement>('[data-toast-root] button') ?? viewport).focus({
+      (viewport.querySelector<HTMLElement>('[data-toast-root] button:enabled') ?? viewport).focus({
         preventScroll: true,
       });
     };
@@ -257,6 +262,7 @@ export const ToastViewport = forwardRef<HTMLDivElement, ToastViewportProps>(func
       data-virgo-theme={portal ? environment.themeStyle : undefined}
       dir={portal ? environment.direction : undefined}
       {...props}
+      data-vd-toast-portal={portal ? '' : undefined}
       ref={setViewportRef}
       role="region"
       aria-label={ariaLabel}
