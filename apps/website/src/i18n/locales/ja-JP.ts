@@ -13,7 +13,7 @@ export const messages = {
     seo: {
       title: 'Virgo Design — React UI コンポーネントライブラリとデザインシステム',
       description:
-        'Virgo Design は、React 向けのオープンソース UI ライブラリとデザインシステムです。TypeScript API と動作例を確認し、デザイントークン、テーマ、アイコン、チャートを使って Vite や Next.js でアプリを開発できます。',
+        'Virgo Design は、React 向けのオープンソースの AI ネイティブなデザインシステムです。コンポーネント、テーマ、アプリテンプレートを使って UI を構築できます。Virgo Design Skill で、コーディングエージェントもプロジェクトのバージョンに合った API を参照できます。',
     },
     skill: {
       label: 'AI スキル',
@@ -36,7 +36,7 @@ export const messages = {
     hero: {
       firstLine: 'コンポーネントから',
       secondLine: 'アプリまで。',
-      description: 'React 向けのコンポーネント、テーマ、アプリ用テンプレート。',
+      description: 'React 向けの AI ネイティブなデザインシステム。',
       start: 'はじめる',
       pro: 'Pro を試す',
       license: 'MIT ライセンス · React · TypeScript',

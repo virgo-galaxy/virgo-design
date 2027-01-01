@@ -34,13 +34,15 @@
 
 <p align="center">
   <a href="https://design.virgogalaxy.com/">公式サイトとドキュメント</a> ·
-  <a href="https://pro.design.virgogalaxy.com/">Pro デモ</a>
+  <a href="https://pro.design.virgogalaxy.com/">Pro デモ</a> ·
+  <a href="https://design.virgogalaxy.com/ja-JP/skills/virgo-design">AI スキル</a>
 </p>
 
-Virgo Design は React 向けのデザインシステムです。UI コンポーネント、操作の基礎となるプリミティブ、
-アイコン、グラフ、デザイントークン、テーマ、フォント、色を扱うツールを提供します。
-このリポジトリには、ドキュメントとデモを掲載する Web サイト、6 種類の Pro サンプルアプリ、
-Minimal・Starter・Pro の 3 種類のテンプレートからプロジェクトを作成できる CLI も含まれています。
+**React 向けの AI ネイティブなデザインシステム。**
+
+コンポーネントを一つだけ導入することも、Vite や Next.js のテンプレートからアプリを構築することもできます。デザイントークンと 6 種類のテーマで外観を統一したり、スタイルを持たない Primitives で独自の UI を作ったりできます。
+
+Virgo Design Skill を使うと、コーディングエージェントは導入済みのバージョンに合った API を確認し、既存のテーマに沿ってページを作成して、キーボード操作やアクセシビリティを検証できます。
 
 ## パッケージ
 
@@ -66,6 +68,10 @@ pnpm add @virgo-design/ui
 
 ```tsx
 import { Button } from '@virgo-design/ui';
+
+export function SaveButton() {
+  return <Button type="submit">変更を保存</Button>;
+}
 ```
 
 スタイルシートの読み込み順とテーマの設定方法は、[UI の使い方](packages/ui/README.md#usage)をご覧ください。

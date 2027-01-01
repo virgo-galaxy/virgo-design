@@ -34,13 +34,15 @@
 
 <p align="center">
   <a href="https://design.virgogalaxy.com/">Website &amp; Docs</a> ·
-  <a href="https://pro.design.virgogalaxy.com/">Pro Demo</a>
+  <a href="https://pro.design.virgogalaxy.com/">Pro Demo</a> ·
+  <a href="https://design.virgogalaxy.com/skills/virgo-design">AI Skill</a>
 </p>
 
-Virgo Design is a React design system with components, interaction primitives, icons, charts,
-design tokens, themes, fonts and color utilities. The repository also includes a documentation
-and demo website, six Pro reference applications and a project generator with Minimal, Starter
-and Pro templates.
+**An AI-native design system for React.**
+
+Build a screen with individual components or start an app from a Vite or Next.js template. Bring your own styles with Primitives, or use the shared design tokens and six built-in themes.
+
+With Virgo Design Skill, coding agents can check the API for the versions installed in your project, then build and review pages against your theme and accessibility requirements.
 
 ## Packages
 
@@ -66,6 +68,10 @@ pnpm add @virgo-design/ui
 
 ```tsx
 import { Button } from '@virgo-design/ui';
+
+export function SaveButton() {
+  return <Button type="submit">Save changes</Button>;
+}
 ```
 
 See the [UI usage guide](packages/ui/README.md#usage) for stylesheet loading and theme setup.

@@ -13,7 +13,7 @@ export const messages = {
     seo: {
       title: 'Virgo Design — React UI 컴포넌트 라이브러리와 디자인 시스템',
       description:
-        'Virgo Design은 React용 오픈 소스 UI 라이브러리이자 디자인 시스템입니다. TypeScript API와 사용 예제를 살펴보고 디자인 토큰, 테마, 아이콘, 차트와 Vite 및 Next.js 템플릿으로 앱을 만들어 보세요.',
+        'Virgo Design은 React를 위한 오픈 소스 AI 네이티브 디자인 시스템입니다. 컴포넌트, 테마, 앱 템플릿으로 UI를 만들고 Virgo Design Skill로 코딩 에이전트가 프로젝트 버전에 맞는 API를 참고하도록 하세요.',
     },
     skill: {
       label: 'AI 스킬',
@@ -36,7 +36,7 @@ export const messages = {
     hero: {
       firstLine: '컴포넌트부터',
       secondLine: '앱까지.',
-      description: 'React를 위한 컴포넌트, 테마, 애플리케이션 템플릿.',
+      description: 'React를 위한 AI 네이티브 디자인 시스템.',
       start: '시작하기',
       pro: 'Pro 체험하기',
       license: 'MIT 라이선스 · React · TypeScript',

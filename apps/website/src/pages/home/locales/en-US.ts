@@ -9,7 +9,7 @@ export const homeEnUS = {
   seo: {
     title: 'Virgo Design — React UI Components & Design System',
     description:
-      'Build React apps with Virgo Design, an open-source UI library and design system. Explore TypeScript APIs, design tokens, themes, icons, charts and starter templates.',
+      'Virgo Design is an open-source, AI-native design system for React. Build with UI components, themes, and app templates. Give coding agents version-specific API docs with Virgo Design Skill.',
   },
   skill: {
     label: 'AI Skill',
@@ -32,7 +32,7 @@ export const homeEnUS = {
   hero: {
     firstLine: 'From components,',
     secondLine: 'to applications.',
-    description: 'Components, themes, and application templates for React.',
+    description: 'An AI-native design system for React.',
     start: 'Get started',
     pro: 'Explore Pro',
     license: 'MIT licensed · React · TypeScript',

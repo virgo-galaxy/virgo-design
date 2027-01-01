@@ -34,11 +34,15 @@
 
 <p align="center">
   <a href="https://design.virgogalaxy.com/">官网与文档</a> ·
-  <a href="https://pro.design.virgogalaxy.com/">Pro 演示</a>
+  <a href="https://pro.design.virgogalaxy.com/">Pro 演示</a> ·
+  <a href="https://design.virgogalaxy.com/zh-CN/skills/virgo-design">AI 技能</a>
 </p>
 
-Virgo Design 是一套 React 设计系统，提供组件、交互原语、图标、图表、设计 Tokens、主题、字体和颜色工具。
-仓库还提供文档与演示站点、六套 Pro 参考应用，以及支持 Minimal、Starter 和 Pro 三档模板的项目生成器。
+**面向 React 的 AI 原生设计系统。**
+
+从一个组件开始，也可以用 Vite 或 Next.js 模板搭建完整应用。用设计变量和六套内置主题统一界面，或用无样式的 Primitives 自定义外观。
+
+通过 Virgo Design Skill，编程智能体可以核对项目实际安装版本的 API，沿用现有主题搭建页面，并检查键盘操作和无障碍表现。
 
 ## 包
 
@@ -64,6 +68,10 @@ pnpm add @virgo-design/ui
 
 ```tsx
 import { Button } from '@virgo-design/ui';
+
+export function SaveButton() {
+  return <Button type="submit">保存更改</Button>;
+}
 ```
 
 样式加载顺序和主题接入方式见 [UI 使用说明](packages/ui/README.md#usage)。

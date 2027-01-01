@@ -13,7 +13,7 @@ export const homeZhCN = {
   seo: {
     title: 'Virgo Design — React 组件库与设计系统',
     description:
-      'Virgo Design 是面向 React 的开源 UI 组件库与设计系统。查阅 TypeScript API 和交互示例，探索设计变量、主题、图标与图表，使用 Vite 或 Next.js 模板快速创建应用。',
+      'Virgo Design 是面向 React 的开源 AI 原生设计系统。用组件、主题和应用模板搭建界面，让编程智能体通过 Virgo Design Skill 查阅项目所用版本的 API。',
   },
   skill: {
     label: 'AI 技能',
@@ -35,7 +35,7 @@ export const homeZhCN = {
   hero: {
     firstLine: '从组件，',
     secondLine: '到应用。',
-    description: '面向 React 的组件、主题与应用模板。',
+    description: '面向 React 的 AI 原生设计系统。',
     start: '开始使用',
     pro: '体验 Pro',
     license: 'MIT 开源 · React · TypeScript',
