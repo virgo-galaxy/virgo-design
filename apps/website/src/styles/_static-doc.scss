@@ -1,3 +1,46 @@
+// The boot script enables this sibling before the parser reaches the static document.
+[data-website-loading]:not([hidden]) + .static-doc {
+  display: none;
+}
+
+[data-website-loading] {
+  min-height: 100svh;
+  background: var(--app-page);
+
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0 0 auto;
+    height: 2px;
+    background: var(--vd-brand-primary);
+    transform-origin: left;
+    animation: website-loading 4s 180ms ease-out both;
+  }
+}
+
+[data-website-loading='home'] {
+  background: #fafbfe;
+
+  [data-theme='dark'] & {
+    background: #101216;
+  }
+}
+
+@keyframes website-loading {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.9);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-website-loading]::before {
+    animation: none;
+  }
+}
+
 // Readable first response for readers without JavaScript. React replaces this subtree on mount.
 .static-doc {
   margin-inline: auto;

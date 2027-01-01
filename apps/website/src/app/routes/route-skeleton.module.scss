@@ -1,3 +1,19 @@
+:global([data-route-skeleton]) {
+  animation: reveal 120ms ease-out 360ms backwards;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global([data-route-skeleton]) {
+    animation: reveal 360ms step-end backwards;
+  }
+}
+
 .page {
   width: min(1280px, calc(100% - 64px));
   min-height: calc(100svh - var(--layout-header-height));

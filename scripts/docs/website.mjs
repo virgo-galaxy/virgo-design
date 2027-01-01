@@ -14,6 +14,26 @@ import { origin, publicPackages, root, website, withSources } from './sources.mj
 
 const dist = path.join(website, 'dist');
 const template = await readFile(path.join(dist, 'index.html'), 'utf8');
+const manifest = JSON.parse(await readFile(path.join(dist, '.vite/manifest.json'), 'utf8'));
+
+// Fetch the landing page in parallel with the entry, without loading demos on docs routes.
+const homeAssets = new Set();
+function preloadHome(key) {
+  const chunk = manifest[key];
+  assert(chunk, 'Missing homepage chunk: ' + key);
+  if (homeAssets.has(chunk.file)) return;
+  homeAssets.add(chunk.file);
+  for (const file of chunk.css ?? []) homeAssets.add(file);
+  for (const dependency of chunk.imports ?? []) preloadHome(dependency);
+}
+preloadHome('src/pages/home/HomePage.tsx');
+const homeLinks = [...homeAssets]
+  .filter((file) => !template.includes(`href="/${file}"`))
+  .map((file) => {
+    const hint = file.endsWith('.css') ? 'rel="preload" as="style"' : 'rel="modulepreload"';
+    return `<link ${hint} crossorigin href="/${file}">`;
+  })
+  .join('\n');
 assert(
   template.includes('<div id="root"></div>'),
   'Run the Vite build before generating static documentation',
@@ -43,7 +63,19 @@ const escape = (value) =>
 const json = (value) => JSON.stringify(value).replaceAll('<', '\\u003c');
 const parser = new Marked({ renderer: { html: ({ text }) => escape(text) } });
 
-function render(page, locale, options, meta) {
+// Run before parsing any fallback text. With scripts disabled the document stays readable.
+// A missing entry or a stalled startup must never leave a permanent loading screen.
+function startWebsite(document) {
+  const pending = document.currentScript.parentElement;
+  pending.hidden = false;
+  const reveal = () => {
+    pending.hidden = true;
+  };
+  document.querySelector('script[type="module"][src]').addEventListener('error', reveal);
+  setTimeout(reveal, 12000);
+}
+
+function render(page, locale, options, meta, loadingLabel) {
   const { path: route, markdown } = page;
   const alternates = options.map(
     ({ value }) =>
@@ -69,12 +101,15 @@ ${alternates.join('\n')}
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:url" content="${url}">
 <script type="application/ld+json">${json(schema)}</script>`;
-  const body = `<div id="root"><main class="static-doc">
+  const body = `<div id="root">
+<div hidden data-website-loading="${route === '/' ? 'home' : 'page'}" role="status" aria-label="${escape(loadingLabel)}"><script>(${startWebsite})(document);</script></div>
+<main class="static-doc">
 <nav><a href="${routeUrl('/', locale)}">Virgo Design</a> ${languages.join(' ')}</nav>
 ${parser.parse(markdown)}
 </main></div>`;
   // The regular React root replaces the readable document when the application is ready.
   return template
+    .replace('</head>', () => (route === '/' ? homeLinks + '\n</head>' : '</head>'))
     .replace('<html lang="en-US">', `<html lang="${locale}">`)
     .replace(/<title>[^<]*<\/title>\s*<meta\s+name="description"[^>]*>/, () => tags)
     .replace('<div id="root"></div>', () => body);
@@ -148,7 +183,8 @@ await withSources(async (sources) => {
   }
   const locations = [];
   for (const { value: locale } of data.localeOptions) {
-    const all = pages(data, packages, await sources.locale(locale));
+    const pack = await sources.locale(locale);
+    const all = pages(data, packages, pack);
     await writeIndex(all, locale);
     const manifest = {};
     for (const page of all) {
@@ -160,7 +196,13 @@ await withSources(async (sources) => {
       const meta = { title, description: page.description };
       manifest[page.path] = meta;
       await emit(markdownPath(page.path, locale), page.markdown);
-      const html = render(page, locale, data.localeOptions, meta);
+      const html = render(
+        page,
+        locale,
+        data.localeOptions,
+        meta,
+        pack.text.app.controls.loadingPage,
+      );
       assert(
         html.includes(`<html lang="${locale}">`) &&
           html.includes('rel="canonical"') &&

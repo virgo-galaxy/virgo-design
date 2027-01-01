@@ -1,4 +1,5 @@
 import { Skeleton } from '@virgo-design/ui';
+import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router-dom';
 
 import { PageSkeleton } from '@/components/loading/PageSkeleton';
@@ -7,6 +8,7 @@ import { ROUTE_PATHS } from '@/shared/routes/route-config';
 import styles from './route-skeleton.module.scss';
 
 export function RouteSkeleton() {
+  const { t } = useTranslation();
   const { pathname } = useLocation();
   const path = pathname.replace(/\/+$/, '');
   const document =
@@ -24,8 +26,8 @@ export function RouteSkeleton() {
 
   if (path === '') {
     return (
-      <main id="website-main" tabIndex={-1} className={styles.page}>
-        <PageSkeleton variant="page" />
+      <main id="website-main" tabIndex={-1} data-website-loading="home">
+        <span role="status" aria-label={t('app.controls.loadingPage')} />
       </main>
     );
   }

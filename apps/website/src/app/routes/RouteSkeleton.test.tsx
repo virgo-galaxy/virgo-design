@@ -20,6 +20,9 @@ describe('Pending route landmarks', () => {
     );
     expect(screen.getAllByRole('main')).toHaveLength(1);
     expect(screen.getByRole('main')).toHaveAttribute('id', 'website-main');
+    expect(screen.getByRole('main')).toHaveAttribute('data-website-loading', 'home');
+    expect(screen.getByRole('status')).toHaveAccessibleName('Loading page…');
+    expect(document.querySelector('[data-page-skeleton]')).toBeNull();
   });
 
   it.each([

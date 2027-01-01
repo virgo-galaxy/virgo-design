@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, type ReactNode, Suspense } from 'react';
 import { Route, Routes } from 'react-router-dom';
 
 import { PageSkeleton } from '@/components/loading/PageSkeleton';
@@ -121,11 +121,11 @@ function PrimitiveDocumentation() {
   );
 }
 
-export function AppRouter() {
+export function AppRouter({ initialHome }: { initialHome?: ReactNode }) {
   return (
     <Suspense fallback={<RouteSkeleton />}>
       <Routes>
-        <Route path={ROUTE_PATHS.root} element={<HomePage />} />
+        <Route path={ROUTE_PATHS.root} element={initialHome ?? <HomePage />} />
         <Route path={ROUTE_PATHS.skill} element={<SkillPage />} />
         <Route path={ROUTE_PATHS.themes} element={<ThemesPage />} />
         <Route path={ROUTE_PATHS.charts} element={<ChartsPage />} />

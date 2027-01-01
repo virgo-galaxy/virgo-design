@@ -9,6 +9,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { AppearanceProvider } from '@/app/theme/AppearanceProvider';
+import { pathLocale } from '@/i18n/locale';
 import { localeReady } from '@/i18n/runtime';
 
 import { App } from './App';
@@ -17,11 +18,20 @@ document.documentElement.style.setProperty('--app-font-family-mono', fontFamily.
 
 initializeTheme();
 
-void localeReady.then(() => {
+// Start the landing route alongside the locale. Mount its first frame without a
+// second Suspense pass, but keep its demos out of direct visits to the docs.
+const { pathname } = window.location;
+const locale = pathLocale(pathname);
+const home =
+  pathname.replace(/\/+$/, '') === (locale ? '/' + locale : '')
+    ? import('./pages/home/HomePage')
+    : undefined;
+
+void Promise.all([localeReady, home]).then(([, landing]) => {
   createRoot(document.getElementById('root')!).render(
     <StrictMode>
       <AppearanceProvider>
-        <App />
+        <App initialHome={landing && <landing.HomePage />} />
       </AppearanceProvider>
     </StrictMode>,
   );
