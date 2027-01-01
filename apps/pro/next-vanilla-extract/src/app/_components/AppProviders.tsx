@@ -1,5 +1,6 @@
 'use client';
 
+import { loadThemeStyles } from '@virgo-design/themes/load-styles';
 import { Skeleton } from '@virgo-design/ui';
 import { type ReactNode, useEffect, useState } from 'react';
 
@@ -21,7 +22,11 @@ let starting: Promise<void> | undefined;
 
 function initializeClient() {
   starting ??= (async () => {
-    await initializeAppLocale();
+    const preset = document.documentElement.dataset.virgoTheme;
+    await Promise.all([
+      initializeAppLocale(),
+      preset && preset !== 'virgo' ? loadThemeStyles(preset) : undefined,
+    ]);
     await retireMockWorker();
     if (process.env.NEXT_PUBLIC_DEMO_API === 'true') {
       await initializeDemoClient();

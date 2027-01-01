@@ -1,4 +1,4 @@
 @import './fonts.css';
 @import '@virgo-design/tokens/styles.css';
-@import '@virgo-design/themes/styles.css';
+@import '@virgo-design/themes/virgo.css';
 @import './base.css';

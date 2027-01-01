@@ -9,16 +9,19 @@
   -webkit-font-smoothing: antialiased;
 }
 
-body {
-  margin: 0;
+@layer base {
+  body {
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  button,
+  input {
+    font: inherit;
+  }
 }
-* {
-  box-sizing: border-box;
-}
-button,
-input {
-  font: inherit;
-}
+
 ::selection {
   background: var(--vd-brand-subtle-hover);
 }

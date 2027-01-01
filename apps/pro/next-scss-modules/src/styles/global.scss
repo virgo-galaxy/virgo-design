@@ -1,9 +1,7 @@
 @use 'sass:meta';
 @use './fonts';
 
-@import url('@virgo-design/tokens/styles.css');
-@import url('@virgo-design/themes/styles.css');
-@import url('@virgo-design/ui/styles.css');
+@import url('@virgo-design/themes/virgo.css');
 @import url('@virgo-design/charts/styles.css');
 
 @include meta.load-css('./base');

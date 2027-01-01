@@ -344,14 +344,7 @@ async function exportMinimal(output, variant, repository, base, libraryVersions)
     const styles = await readText(filename);
     // Keep preflight below the UI, and let utilities override a component's defaults.
     const layers = "@layer theme, base, virgo, components, utilities;\n@import 'tailwindcss';\n";
-    await writeFile(
-      filename,
-      layers +
-        styles.replace(
-          "@import '@virgo-design/ui/styles.css';",
-          "@import '@virgo-design/ui/styles.css' layer(virgo);",
-        ),
-    );
+    await writeFile(filename, layers + styles);
   }
 
   await mkdir(path.join(directory, 'public'));
@@ -365,7 +358,7 @@ async function exportMinimal(output, variant, repository, base, libraryVersions)
     'react-dom': await installedVersion('react-dom', application),
     ...(!vite ? { next: await installedVersion('next', application) } : {}),
   };
-  for (const name of ['@virgo-design/tokens', '@virgo-design/themes', '@virgo-design/ui']) {
+  for (const name of ['@virgo-design/themes', '@virgo-design/ui']) {
     assert(libraryVersions[name], `Missing released dependency version: ${name}`);
     dependencies[name] = libraryVersions[name];
   }
@@ -650,12 +643,15 @@ export async function exportTemplates() {
     if (template.framework === 'vite') {
       const scss = template.style === 'scss-modules';
       const stylesheet = path.join(directory, `src/styles/global.${scss ? 'scss' : 'css'}`);
-      const styles = (await readFile(stylesheet, 'utf8')).replace(
-        scss ? "@use './base';" : "@import './base.css';",
-        scss
-          ? "@use '@virgo-design/ui/styles.css' as ui;\n@use '@virgo-design/charts/styles.css' as charts;\n@use './base';"
-          : "@import '@virgo-design/ui/styles.css';\n@import '@virgo-design/charts/styles.css';\n@import './base.css';",
-      );
+      // Workspace Vite uses raw UI sources. Published UI brings its own tokens.
+      const styles = (await readFile(stylesheet, 'utf8'))
+        .replace(/^@(use|import) '@virgo-design\/tokens\/styles\.css'.*\n/m, '')
+        .replace(
+          scss ? "@use './base';" : "@import './base.css';",
+          scss
+            ? "@use '@virgo-design/charts/styles.css' as charts;\n@use './base';"
+            : "@import '@virgo-design/charts/styles.css';\n@import './base.css';",
+        );
       await writeFile(stylesheet, styles);
       await cp(path.join(application, 'index.html'), path.join(directory, 'index.html'));
       await mkdir(path.join(directory, 'config'));

@@ -1,5 +1,7 @@
 import '@/styles/global.scss';
 
+import { loadThemeStyles } from '@virgo-design/themes/load-styles';
+
 import { initializeAppLocale } from '@/i18n/bootstrap';
 import { localStorageAccess } from '@/lib/storage';
 import { createAppRouter } from '@/routes/router';
@@ -15,7 +17,11 @@ let starting: Promise<AppInitialization> | undefined;
 
 export function initializeApp(): Promise<AppInitialization> {
   starting ??= (async () => {
-    await localeReady;
+    const preset = document.documentElement.dataset.virgoTheme;
+    await Promise.all([
+      localeReady,
+      preset && preset !== 'virgo' ? loadThemeStyles(preset) : undefined,
+    ]);
     initializeAppStores();
 
     if (import.meta.env.VITE_API_MOCKING === 'true') {

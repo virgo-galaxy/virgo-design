@@ -1,4 +1,4 @@
-@layer theme, base, components, utilities;
+@layer theme, base, virgo, components, utilities;
 
 /* Keep the Pro baseline reset; deliberately omit Tailwind Preflight. */
 @import 'tailwindcss/theme.css' layer(theme);

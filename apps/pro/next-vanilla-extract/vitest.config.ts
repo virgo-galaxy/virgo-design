@@ -56,8 +56,11 @@ export default defineConfig({
         new URL('../../../packages/icons/src/index.ts', import.meta.url),
       ),
       '@': fileURLToPath(new URL('./src', import.meta.url)),
-      '@virgo-design/themes/styles.css': fileURLToPath(
-        new URL('../../../packages/themes/src/styles.scss', import.meta.url),
+      '@virgo-design/themes/virgo.css': fileURLToPath(
+        new URL('../../../packages/themes/src/themes/virgo.scss', import.meta.url),
+      ),
+      '@virgo-design/themes/load-styles': fileURLToPath(
+        new URL('../../../packages/themes/src/load-styles.ts', import.meta.url),
       ),
       '@virgo-design/themes': fileURLToPath(
         new URL('../../../packages/themes/src/index.ts', import.meta.url),

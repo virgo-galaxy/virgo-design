@@ -1,4 +1,5 @@
 import { hydrateTheme, resolveTheme } from '@virgo-design/themes';
+import { loadThemeStyles } from '@virgo-design/themes/load-styles';
 
 import { storageResetCompleteEvent, storageResetEvent } from '@/lib/storage';
 import { localStorageAccess } from '@/lib/storage';
@@ -36,6 +37,13 @@ export function startPreferencesSync(store: PreferencesStore) {
   const applyTheme = () => {
     const { preferences, systemDark } = store.getState();
 
+    // Presets are scoped by ID. A late response cannot switch the active theme.
+    // If offline, keep the saved preference and fall back to the shared tokens.
+    if (preferences.theme !== 'virgo') {
+      void loadThemeStyles(preferences.theme).catch((error: unknown) => {
+        console.warn('Could not load the selected theme', error);
+      });
+    }
     hydrateTheme(
       resolveTheme({
         theme: preferences.theme,

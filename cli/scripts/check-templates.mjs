@@ -11,6 +11,8 @@ import { parseArgs } from 'node:util';
 
 import { checkDocumentation } from '../../scripts/docs/check-archive.mjs';
 
+import { checkTemplateStyles } from './check-styles.mjs';
+
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const output = path.join(root, '.artifacts/cli');
 const { values } = parseArgs({
@@ -187,10 +189,16 @@ try {
     const manifest = await readJson(path.join(directory, 'package.json'));
     assert.equal(manifest.name, 'my-pro');
     assert(!JSON.stringify(manifest).includes('workspace:'));
+    const stylesheet =
+      template.tier === 'minimal'
+        ? 'src/styles.css'
+        : 'src/styles/global.' +
+          (template.tier === 'pro' && template.id.endsWith('-scss-modules') ? 'scss' : 'css');
+    const styles = await readFile(path.join(directory, stylesheet), 'utf8');
+    assert(!/@virgo-design\/(ui|themes|tokens)\/styles\.css/.test(styles), stylesheet);
+    assert(styles.includes('@virgo-design/themes/virgo.css'), stylesheet);
     if (template.tier === 'minimal' && template.id.endsWith('-tailwind')) {
-      const styles = await readFile(path.join(directory, 'src/styles.css'), 'utf8');
       assert(styles.startsWith('@layer theme, base, virgo, components, utilities;'));
-      assert(styles.includes("@import '@virgo-design/ui/styles.css' layer(virgo);"));
     }
     if (template.tier === 'starter') {
       assert(!manifest.dependencies?.msw && !manifest.devDependencies?.msw);
@@ -237,6 +245,7 @@ try {
         ? ['typecheck', 'format:check', 'build']
         : ['typecheck', 'lint', 'format:check', 'test', 'build'];
     for (const command of checks) await runPnpm([command], directory);
+    await checkTemplateStyles(template, directory);
     if (values.startup) await checkStartup(template.framework, directory);
     result.passed = true;
     await writeFile(
