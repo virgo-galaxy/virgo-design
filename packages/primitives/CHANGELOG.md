@@ -1,5 +1,12 @@
 # @virgo-design/primitives
 
+## 0.1.5
+
+### Patch Changes
+
+- 892289e: Add optional closed-trigger typeahead and rich label matching to Select. Respect the CSS height limit before choosing a popup side. Preserve the aligned selection on keyboard open, respect IME composition and keep Escape in the top overlay. UI adds hover scroll arrows for long lists and auto-size measurements for Textarea.
+- 23230ce: Keep portalled notifications interactive above nested dialogs. Return focus to the active dialog after leaving or dismissing a notification and ignore empty notification regions on F8.
+
 ## 0.1.4
 
 ### Patch Changes

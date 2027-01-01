@@ -1,5 +1,11 @@
 # @virgo-design/icons
 
+## 0.1.6
+
+### Patch Changes
+
+- 870bbbe: Add outline and filled icons for app windows, boxes, help, accounts, profile editing, conversations, sliders and wrenches. Find the existing layout icon using panels-top-left.
+
 ## 0.1.5
 
 ### Patch Changes
