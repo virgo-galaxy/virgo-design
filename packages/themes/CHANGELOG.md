@@ -1,5 +1,11 @@
 # @virgo-design/themes
 
+## 0.1.5
+
+### Patch Changes
+
+- 8398497: Add `@virgo-design/themes/load-styles` to load a selected official preset in the browser. Importing the theme runtime or server bootstrap leaves the preset styles out of the initial bundle.
+
 ## 0.1.4
 
 ### Patch Changes
