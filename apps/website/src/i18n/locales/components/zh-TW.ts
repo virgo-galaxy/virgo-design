@@ -837,6 +837,8 @@ export const messages = {
     },
     input: {
       api: {
+        'textarea-props.properties.on-height-change.description':
+          'autoSize 首次測量或尺寸變更時觸發，提供高度、單行高度（像素）及可見行數。',
         'textarea-props.properties.auto-size.description':
           '高度隨內容變化。省略時保留手動調整大小的行為。',
         'textarea-props.properties.min-rows.description':
@@ -1255,11 +1257,17 @@ export const messages = {
       api: {
         'select-content-props.properties.align-offset.description':
           '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
+        'select-props.properties.typeahead-on-trigger.description':
+          '單選清單收合時，在觸發按鈕上輸入標籤開頭的文字即可選取。',
+        'select-option-props.properties.text-value.description':
+          '為含圖示或自訂內容的選項指定鍵盤比對文字，預設使用標籤文字。',
+        'select-content-props.properties.scroll-arrows.description':
+          '清單超出可用高度時顯示捲動箭頭，將滑鼠游標移至箭頭上即可捲動。',
         'select-content-props.properties.align-item-with-trigger.description':
-          '在上方或下方展開且空間足夠時，將初始選取項目與觸發按鈕的中心對齊。',
+          '以方向鍵開啟時聚焦目前選項。向上或向下展開且空間足夠時，選取項目與觸發按鈕置中對齊。',
         'select-group-props.properties.label.description': '可見的群組標題，預設用作無障礙名稱。',
         'select-props.properties.children.description': '此選擇器的觸發器與選項。',
-        'select-props.properties.size.description': '與選項匹配的受控值。',
+        'select-props.properties.size.description': '控制觸發按鈕與選項的大小及間距。',
         'select-props.properties.invalid.description': '標記選擇值無效。',
         'select-props.properties.class-name.description': '應用到選擇器根容器的類名。',
         'select-props.properties.default-value.description': '非受控模式下的初始選中值。',

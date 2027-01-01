@@ -18,19 +18,19 @@ export default function App() {
       <Textarea
         disabled
         aria-label={t('examples.input.copy.disabledTextarea')}
-        defaultValue="This content is unavailable."
+        defaultValue={t('examples.input.copy.unavailableContent')}
         rows={4}
       />
       <Textarea
         readOnly
         aria-label={t('examples.input.copy.readOnlyTextarea')}
-        defaultValue="This is an example of multiline content."
+        defaultValue={t('examples.input.copy.multilineExample')}
         rows={4}
       />
       <Textarea
         invalid
         aria-label={t('examples.input.copy.invalidTextarea')}
-        defaultValue="Needs revision"
+        defaultValue={t('examples.input.copy.needsRevision')}
         rows={4}
       />
     </div>

@@ -8,13 +8,13 @@ export default function App() {
 
   return (
     <div className={styles.root!}>
-      <Select>
+      <Select typeaheadOnTrigger>
         <Select.Trigger
           aria-description={t('examples.select.copy.keyboardItem')}
           placeholder={t('examples.select.copy.focusThenUseArrowdown')}
         />
         <Select.Content>
-          <Select.Option value="design">Item A</Select.Option>
+          <Select.Option value="design">{t('examples.select.details.itemA')}</Select.Option>
           <Select.Option value="docs">{t('examples.select.copy.itemD')}</Select.Option>
           <Select.Option value="runtime">{t('examples.select.copy.runtime')}</Select.Option>
         </Select.Content>

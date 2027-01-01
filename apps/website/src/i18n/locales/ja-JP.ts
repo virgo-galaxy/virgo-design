@@ -2629,6 +2629,9 @@ export const messages = {
         disabledInput: '入力欄の使用を禁止する',
         readOnlyInput: '読み取り専用の入力フィールド',
         invalidInput: '無効な入力フィールド',
+        unavailableContent: 'この内容は利用できません。',
+        multilineExample: '複数行のテキストの例です。',
+        needsRevision: '修正が必要です',
         defaultTextarea: 'デフォルトのテキストエリア',
         describeTheContent: '記述項目',
         disabledTextarea: '禁止テキストエリア',
@@ -2727,10 +2730,10 @@ export const messages = {
           '使用可能でないターゲットのコンテキストは保持されますが、選択は禁止されています。',
         longContent: '長い内容',
         constrainTheTriggerWhilePreservingCompleteOptionLabels:
-          'トリガーの幅を制限しつつ、完全なオプションタグを保持する。',
+          'ボタンの幅は固定です。リストの端の矢印にマウスを重ねるとスクロールして項目全体を確認できます。',
         keyboardSelection: 'キーボードの選択',
         focusTheTriggerUseArrowdownHomeEndEnterAndEscape:
-          'フォーカスするのはトリガーです。ArrowDown、Home/End、Enter、Escapeのキーを使用します。',
+          'フォーカスして先頭の文字を入力するか、↓、Home、End、Enter、Esc で操作します。',
         referenceItem: '参照項目',
         bodyMedium: 'Body Medium',
       },

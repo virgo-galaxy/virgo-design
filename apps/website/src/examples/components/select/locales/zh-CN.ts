@@ -37,10 +37,10 @@ export const selectExamplesZhCN = {
       '保留不可用目标的上下文，但不允许选择。',
     longContent: '长内容',
     constrainTheTriggerWhilePreservingCompleteOptionLabels:
-      '限制触发器宽度，同时保留完整选项标签。',
+      '触发按钮保持固定宽度。将鼠标悬停在列表边缘的箭头上可滚动查看完整选项。',
     keyboardSelection: '键盘选择',
     focusTheTriggerUseArrowdownHomeEndEnterAndEscape:
-      '聚焦触发器；使用 ArrowDown、Home/End、Enter 和 Escape。',
+      '聚焦后输入选项开头的文字，或按 ↓、Home、End、Enter 和 Esc 操作列表。',
     referenceItem: '参考条目',
     bodyMedium: 'Body Medium',
   },

@@ -1015,6 +1015,8 @@ export const messages = {
     },
     input: {
       api: {
+        'textarea-props.properties.on-height-change.description':
+          'autoSize の初回計測時とサイズ変更時に、高さと行の高さ（ピクセル）、表示行数を通知します。',
         'textarea-props.properties.auto-size.description':
           '内容に合わせて高さを調整します。省略時は手動で変更できます。',
         'textarea-props.properties.min-rows.description':
@@ -1540,12 +1542,18 @@ export const messages = {
       api: {
         'select-content-props.properties.align-offset.description':
           '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
+        'select-props.properties.typeahead-on-trigger.description':
+          '単一選択ではリストを閉じたまま、トリガー上でラベルの先頭を入力して選択できます。',
+        'select-option-props.properties.text-value.description':
+          'アイコンなどを含む項目の検索文字列です。既定ではラベルの文字を使います。',
+        'select-content-props.properties.scroll-arrows.description':
+          'リストが表示範囲を超えると矢印を表示します。マウスを重ねるとスクロールします。',
         'select-content-props.properties.align-item-with-trigger.description':
-          '上下に開く際に十分なスペースがあれば、選択中の項目をボタンの中央に合わせます。',
+          '矢印キーで開くと選択中の項目にフォーカスします。上下に開く際に余白があればトリガーと中央を揃えます。',
         'select-group-props.properties.label.description':
           'グループの見出し。既定でアクセシブルな名前にも使われます。',
         'select-props.properties.children.description': 'このセレクターのトリガーとオプション。',
-        'select-props.properties.size.description': 'オプションに合致する制御値。',
+        'select-props.properties.size.description': 'トリガーと項目のサイズと間隔を設定します。',
         'select-props.properties.invalid.description': 'マーク選択値が有効ではありません。',
         'select-props.properties.class-name.description':
           '選択子のルートコンテナのクラス名に適用されます。',

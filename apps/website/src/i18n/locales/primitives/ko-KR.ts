@@ -1016,8 +1016,12 @@ export const messages = {
       api: {
         'select-content-props.properties.align-offset.description':
           '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
+        'select-props.properties.typeahead-on-trigger.description':
+          '단일 선택 목록이 닫힌 상태에서 트리거에 항목 이름의 첫 글자를 입력해 선택합니다.',
+        'select-option-props.properties.text-value.description':
+          '아이콘 등이 포함된 항목을 키보드로 찾을 때 사용할 문자열입니다. 기본값은 항목의 텍스트입니다.',
         'select-content-props.properties.align-item-with-trigger.description':
-          '위아래로 열 때 공간이 충분하면 처음 선택된 항목을 버튼 중앙에 맞춥니다.',
+          '화살표 키로 열면 현재 선택된 항목에 초점을 맞춥니다. 위아래로 열 때 공간이 충분하면 트리거와 중심을 맞춥니다.',
         'select-state.properties.multiple.description':
           '단일 선택 값과 다중 선택 값 배열을 구분합니다.',
         'select-state.properties.value.description':

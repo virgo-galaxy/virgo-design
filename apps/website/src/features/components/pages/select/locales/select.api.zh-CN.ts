@@ -4,11 +4,17 @@ export const selectApiZhCN = {
   api: {
     'select-content-props.properties.align-offset.description':
       '浮层限制在视口内之前的交叉轴偏移量，单位为像素。正值向右或向下移动。',
+    'select-props.properties.typeahead-on-trigger.description':
+      '单选列表收起时，在触发按钮上输入标签前缀即可选值。',
+    'select-option-props.properties.text-value.description':
+      '为含图标或自定义内容的选项指定键盘匹配文本，默认使用标签文字。',
+    'select-content-props.properties.scroll-arrows.description':
+      '列表超出可用高度时显示滚动箭头，鼠标悬停即可滚动。',
     'select-content-props.properties.align-item-with-trigger.description':
-      '在上方或下方展开且空间足够时，将初始选中项与触发按钮的中心对齐。',
+      '用方向键打开时聚焦当前选项。向上或向下展开且空间足够时，选中项与触发按钮居中对齐。',
     'select-group-props.properties.label.description': '可见的分组标题，默认用作无障碍名称。',
     'select-props.properties.children.description': '此选择器的触发器与选项。',
-    'select-props.properties.size.description': '与选项匹配的受控值。',
+    'select-props.properties.size.description': '控制触发按钮和选项的尺寸与间距。',
     'select-props.properties.invalid.description': '标记选择值无效。',
     'select-props.properties.class-name.description': '应用到选择器根容器的类名。',
     'select-props.properties.default-value.description': '非受控模式下的初始选中值。',

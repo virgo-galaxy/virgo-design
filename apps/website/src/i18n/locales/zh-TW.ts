@@ -2441,6 +2441,9 @@ export const messages = {
         disabledInput: '禁用輸入框',
         readOnlyInput: '只讀輸入框',
         invalidInput: '無效輸入框',
+        unavailableContent: '此內容無法使用。',
+        multilineExample: '這是多行文字範例。',
+        needsRevision: '需要修改',
         defaultTextarea: '預設文字區域',
         describeTheContent: '描述條目',
         disabledTextarea: '禁用文字區域',
@@ -2530,10 +2533,10 @@ export const messages = {
           '保留不可用目標的上下文，但不允許選擇。',
         longContent: '長內容',
         constrainTheTriggerWhilePreservingCompleteOptionLabels:
-          '限制觸發器寬度，同時保留完整選項標籤。',
+          '觸發按鈕保持固定寬度。將滑鼠游標移至清單邊緣的箭頭上即可捲動查看完整選項。',
         keyboardSelection: '鍵盤選擇',
         focusTheTriggerUseArrowdownHomeEndEnterAndEscape:
-          '聚焦觸發器；使用 ArrowDown、Home/End、Enter 和 Escape。',
+          '聚焦後輸入選項開頭的文字，或按 ↓、Home、End、Enter 和 Esc 操作清單。',
         referenceItem: '參考條目',
         bodyMedium: 'Body Medium',
       },

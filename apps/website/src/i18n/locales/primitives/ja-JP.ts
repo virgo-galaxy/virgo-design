@@ -1010,8 +1010,12 @@ export const messages = {
       api: {
         'select-content-props.properties.align-offset.description':
           '画面内に収める前の交差軸の調整量（ピクセル）。正の値で右または下に移動します。',
+        'select-props.properties.typeahead-on-trigger.description':
+          '単一選択ではリストを閉じたまま、トリガー上でラベルの先頭を入力して選択できます。',
+        'select-option-props.properties.text-value.description':
+          'アイコンなどを含む項目の検索文字列です。既定ではラベルの文字を使います。',
         'select-content-props.properties.align-item-with-trigger.description':
-          '上下に開く際に十分なスペースがあれば、選択中の項目をボタンの中央に合わせます。',
+          '矢印キーで開くと選択中の項目にフォーカスします。上下に開く際に余白があればトリガーと中央を揃えます。',
         'select-state.properties.multiple.description': '単選値と複選値の配列を区別する。',
         'select-state.properties.value.description':
           '現在選択されている値。単選リストの場合、空のままになることもあります。',

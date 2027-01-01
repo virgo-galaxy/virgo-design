@@ -2610,6 +2610,9 @@ export const messages = {
         disabledInput: '입력란 사용 금지',
         readOnlyInput: '읽기 전용 입력란',
         invalidInput: '무효 입력란',
+        unavailableContent: '이 내용은 사용할 수 없습니다.',
+        multilineExample: '여러 줄 텍스트 예시입니다.',
+        needsRevision: '수정이 필요합니다',
         defaultTextarea: '기본 텍스트 영역',
         describeTheContent: '설명 항목',
         disabledTextarea: '텍스트 영역 비활성화',
@@ -2708,10 +2711,10 @@ export const messages = {
           '사용할 수 없는 목표의 컨텍스트는 유지되지만, 선택은 허용되지 않습니다.',
         longContent: '긴 내용',
         constrainTheTriggerWhilePreservingCompleteOptionLabels:
-          '트리거의 너비를 제한하면서, 동시에 전체 옵션 태그를 유지합니다.',
+          '버튼 너비는 고정됩니다. 목록 가장자리의 화살표에 마우스를 올려 항목 전체를 확인하세요.',
         keyboardSelection: '키보드 선택',
         focusTheTriggerUseArrowdownHomeEndEnterAndEscape:
-          '트리거에 초점을 맞추세요; ArrowDown, Home/End, Enter, Escape 키를 사용하세요.',
+          '초점을 맞추고 항목의 첫 글자를 입력하거나 ↓, Home, End, Enter, Esc 키를 사용하세요.',
         referenceItem: '참고 항목',
         bodyMedium: 'Body Medium',
       },

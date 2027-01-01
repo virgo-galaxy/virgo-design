@@ -15,10 +15,10 @@ export const translations = {
       '在控件或其容器上设置变量。Switch 的 data-slot 包括 control、visual-control、rail、thumb 和 label。滑块移动距离会扣除两侧留白。Slider 使用数字，Slider.Range 使用数组，两者共用滑轨和滑块变量。',
     fields: '快捷键、输入框和浮层',
     select:
-      'Select 默认在触发器旁展开。alignItemWithTrigger 在上下展开时尽量让选中项与触发器居中对齐。Select、Menu、子菜单、Popover 和 Tooltip 的 alignOffset 在边界修正前向右或向下偏移。单个 Tooltip 可覆盖 openDelay，键盘聚焦时立即显示。Textarea 用 autoSize 和行数上下限控制高度。Kbd 只显示按键。',
+      'Select 默认在触发器旁展开。alignItemWithTrigger 在上下展开时尽量让选中项与触发器居中对齐。Select、Menu、子菜单、Popover 和 Tooltip 的 alignOffset 在边界修正前向右或向下偏移。单个 Tooltip 可覆盖 openDelay，键盘聚焦时立即显示。Textarea 用 autoSize 和行数上下限控制高度。Kbd 只显示按键。 单选启用 typeaheadOnTrigger 后可在列表收起时输入前缀选值，复杂标签用 textValue 指定匹配文本。开启 alignItemWithTrigger 后，方向键打开列表时聚焦当前选项。长列表可用 scrollArrows 显示悬停滚动箭头。启用 autoSize 时，onHeightChange 返回高度、单行高度和可见行数。',
     notifications: '通知',
     toast:
-      '每个 Toaster 在客户端组件内创建独立的管理器，避免不同请求共享队列。show、success、info、warning、error 返回 ID。同一 ID 替换原消息，update 合并字段，两者都会重启计时并保留焦点。dismiss(id) 关闭一条，dismiss() 清空全部。自定义操作可用 Toast 的组合部件。',
+      '每个 Toaster 在客户端组件内创建独立的管理器，避免不同请求共享队列。show、success、info、warning、error 返回 ID。同一 ID 替换原消息，update 合并字段，两者都会重启计时并保留焦点。dismiss(id) 关闭一条，dismiss() 清空全部。自定义操作可用 Toast 的组合部件。 弹窗打开时，按 F8 聚焦通过 Portal 显示的通知，按 Esc 返回最上层弹窗。',
     primitives:
       'React 与 React DOM 18 及以上版本可用。无样式组件负责状态、交互和无障碍行为。应用负责内容、业务数据、遮罩与布局。按类名设置样式，无需包内 CSS。从包根导入 PortalProvider、类型和组件族，使用 Dialog.Content 等组合部件。',
     icons:
@@ -53,10 +53,10 @@ export const translations = {
       '在控制項或容器設定變數。Switch 的 data-slot 包含 control、visual-control、rail、thumb 與 label。滑塊移動距離會扣除兩側留白。Slider 使用數字，Slider.Range 使用陣列，兩者共用滑軌與滑塊變數。',
     fields: '快速鍵、輸入框與浮層',
     select:
-      'Select 預設在觸發器旁展開。alignItemWithTrigger 在上下展開時盡量讓選取項目與觸發器置中對齊。Select、Menu、子選單、Popover 與 Tooltip 的 alignOffset 在邊界修正前向右或向下偏移。個別 Tooltip 可覆寫 openDelay，鍵盤聚焦時立即顯示。Textarea 以 autoSize 和行數上下限控制高度。Kbd 只顯示按鍵。',
+      'Select 預設在觸發器旁展開。alignItemWithTrigger 在上下展開時盡量讓選取項目與觸發器置中對齊。Select、Menu、子選單、Popover 與 Tooltip 的 alignOffset 在邊界修正前向右或向下偏移。個別 Tooltip 可覆寫 openDelay，鍵盤聚焦時立即顯示。Textarea 以 autoSize 和行數上下限控制高度。Kbd 只顯示按鍵。 單選啟用 typeaheadOnTrigger 後，可在清單收合時輸入開頭文字選取項目，以 textValue 指定比對文字。啟用 alignItemWithTrigger 後，以方向鍵開啟時聚焦目前選項。長清單可用 scrollArrows 顯示捲動箭頭。啟用 autoSize 時，onHeightChange 會回報高度、單行高度及可見行數。',
     notifications: '通知',
     toast:
-      '每個 Toaster 在用戶端元件內建立獨立管理器，避免不同請求共用佇列。show、success、info、warning、error 會傳回 ID。重用 ID 可取代訊息，update 會合併欄位，兩者都會重新計時並保留焦點。dismiss(id) 關閉一則，dismiss() 全部清除。自訂操作可用 Toast 的組合部件。',
+      '每個 Toaster 在用戶端元件內建立獨立管理器，避免不同請求共用佇列。show、success、info、warning、error 會傳回 ID。重用 ID 可取代訊息，update 會合併欄位，兩者都會重新計時並保留焦點。dismiss(id) 關閉一則，dismiss() 全部清除。自訂操作可用 Toast 的組合部件。 對話框開啟時，按 F8 聚焦透過 Portal 顯示的通知，按 Esc 返回最上層對話框。',
     primitives:
       '支援 React 與 React DOM 18 以上版本。無樣式元件處理狀態、互動及無障礙行為。應用程式提供內容、資料、遮罩與版面。透過類別名稱設定樣式，無須載入套件 CSS。從套件根目錄匯入 PortalProvider、型別與元件家族，使用 Dialog.Content 等組合部件。',
     icons:
@@ -91,10 +91,10 @@ export const translations = {
       '変数は要素または親に設定します。Switch の data-slot は control、visual-control、rail、thumb、label です。つまみの移動幅からは両端の余白が引かれます。Slider には数値、Slider.Range には配列を渡します。トラックとつまみの変数は共通です。',
     fields: 'ショートカット、入力欄、パネル',
     select:
-      'Select は通常トリガーの隣に開きます。上下に開く場合、alignItemWithTrigger は選択項目をトリガーの中央に合わせます。Select、Menu、サブメニュー、Popover、Tooltip の alignOffset は境界補正前に右または下へ移動します。Tooltip ごとに openDelay を変更できます。キーボードでフォーカスすると即時表示されます。Textarea は autoSize と行数の上下限で高さを調整します。Kbd はキー表示専用です。',
+      'Select は通常トリガーの隣に開きます。上下に開く場合、alignItemWithTrigger は選択項目をトリガーの中央に合わせます。Select、Menu、サブメニュー、Popover、Tooltip の alignOffset は境界補正前に右または下へ移動します。Tooltip ごとに openDelay を変更できます。キーボードでフォーカスすると即時表示されます。Textarea は autoSize と行数の上下限で高さを調整します。Kbd はキー表示専用です。 単一選択で typeaheadOnTrigger を有効にすると、リストを閉じたまま先頭の文字で選択できます。検索文字列は textValue で指定します。alignItemWithTrigger を有効にすると矢印キーで開いたときに選択中の項目にフォーカスします。長いリストでは scrollArrows でスクロール用の矢印を表示できます。autoSize の使用時に onHeightChange で高さ、行の高さ、表示行数を取得できます。',
     notifications: '通知',
     toast:
-      'リクエスト間でキューを共有しないよう、クライアント内で Toaster ごとに管理インスタンスを作ります。show、success、info、warning、error は ID を返します。同じ ID で置換し、update で部分更新できます。いずれもタイマーを再開しフォーカスを維持します。dismiss(id) で一件、dismiss() で全件を閉じます。独自操作には Toast の各パーツを使います。',
+      'リクエスト間でキューを共有しないよう、クライアント内で Toaster ごとに管理インスタンスを作ります。show、success、info、warning、error は ID を返します。同じ ID で置換し、update で部分更新できます。いずれもタイマーを再開しフォーカスを維持します。dismiss(id) で一件、dismiss() で全件を閉じます。独自操作には Toast の各パーツを使います。 ダイアログを開いたまま F8 で Portal 内の通知に移動し、Esc で最前面のダイアログに戻れます。',
     primitives:
       'React と React DOM 18 以降に対応します。スタイルなしのコンポーネントが状態、操作、アクセシビリティを管理します。文言、データ、背景、レイアウトはアプリで指定します。クラスで装飾でき、パッケージの CSS は不要です。ルートから PortalProvider、型、各コンポーネントを読み込み、Dialog.Content などを組み合わせます。',
     icons:
@@ -129,10 +129,10 @@ export const translations = {
       '컨트롤이나 상위 요소에 변수를 지정합니다. Switch의 data-slot은 control, visual-control, rail, thumb, label입니다. 손잡이 이동 거리는 양쪽 여백을 제외합니다. Slider에는 숫자, Slider.Range에는 배열을 전달합니다. 트랙과 손잡이 변수는 공통입니다.',
     fields: '단축키, 입력란 및 패널',
     select:
-      'Select는 기본적으로 트리거 옆에 열립니다. 위아래로 열릴 때 alignItemWithTrigger로 선택 항목과 트리거의 중심을 맞춥니다. Select, Menu, 하위 메뉴, Popover, Tooltip의 alignOffset은 경계 보정 전에 오른쪽이나 아래로 이동합니다. 각 Tooltip에서 openDelay를 재정의할 수 있으며 키보드 포커스에는 즉시 열립니다. Textarea는 autoSize와 행 수 제한으로 높이를 조절합니다. Kbd는 키를 표시합니다.',
+      'Select는 기본적으로 트리거 옆에 열립니다. 위아래로 열릴 때 alignItemWithTrigger로 선택 항목과 트리거의 중심을 맞춥니다. Select, Menu, 하위 메뉴, Popover, Tooltip의 alignOffset은 경계 보정 전에 오른쪽이나 아래로 이동합니다. 각 Tooltip에서 openDelay를 재정의할 수 있으며 키보드 포커스에는 즉시 열립니다. Textarea는 autoSize와 행 수 제한으로 높이를 조절합니다. Kbd는 키를 표시합니다. 단일 선택에서 typeaheadOnTrigger를 켜면 목록을 열지 않고 이름의 첫 글자를 입력해 선택할 수 있습니다. textValue로 검색할 문자열을 지정합니다. alignItemWithTrigger를 켜고 화살표 키로 열면 선택된 항목에 초점을 맞춥니다. 긴 목록에는 scrollArrows로 스크롤 화살표를 표시합니다. autoSize 사용 시 onHeightChange로 높이, 행 높이, 표시 행 수를 받습니다.',
     notifications: '알림',
     toast:
-      '요청 사이에 대기열이 공유되지 않도록 클라이언트 컴포넌트에서 Toaster마다 관리자를 만듭니다. show, success, info, warning, error는 ID를 반환합니다. 같은 ID를 쓰면 메시지를 바꾸고 update는 필드를 병합합니다. 둘 다 타이머를 다시 시작하고 포커스를 유지합니다. dismiss(id)는 한 건, dismiss()는 전체를 닫습니다. 사용자 지정 작업에는 Toast의 개별 요소를 사용합니다.',
+      '요청 사이에 대기열이 공유되지 않도록 클라이언트 컴포넌트에서 Toaster마다 관리자를 만듭니다. show, success, info, warning, error는 ID를 반환합니다. 같은 ID를 쓰면 메시지를 바꾸고 update는 필드를 병합합니다. 둘 다 타이머를 다시 시작하고 포커스를 유지합니다. dismiss(id)는 한 건, dismiss()는 전체를 닫습니다. 사용자 지정 작업에는 Toast의 개별 요소를 사용합니다. 대화 상자가 열려 있어도 F8로 Portal의 알림에 초점을 옮기고 Esc로 맨 위 대화 상자에 돌아갈 수 있습니다.',
     primitives:
       'React와 React DOM 18 이상을 지원합니다. 스타일이 없는 컴포넌트가 상태, 상호작용, 접근성을 관리합니다. 앱은 문구, 데이터, 배경과 레이아웃을 제공합니다. 클래스에 스타일을 적용하며 패키지 CSS는 필요 없습니다. 루트에서 PortalProvider, 타입, 컴포넌트를 가져와 Dialog.Content 등을 조합합니다.',
     icons:

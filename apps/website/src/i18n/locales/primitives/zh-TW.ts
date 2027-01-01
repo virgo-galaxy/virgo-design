@@ -837,8 +837,12 @@ export const messages = {
       api: {
         'select-content-props.properties.align-offset.description':
           '限制浮層在可視範圍內之前的交叉軸位移量，單位為像素。正值向右或向下移動。',
+        'select-props.properties.typeahead-on-trigger.description':
+          '單選清單收合時，在觸發按鈕上輸入標籤開頭的文字即可選取。',
+        'select-option-props.properties.text-value.description':
+          '為含圖示或自訂內容的選項指定鍵盤比對文字，預設使用標籤文字。',
         'select-content-props.properties.align-item-with-trigger.description':
-          '在上方或下方展開且空間足夠時，將初始選取項目與觸發按鈕的中心對齊。',
+          '以方向鍵開啟時聚焦目前選項。向上或向下展開且空間足夠時，選取項目與觸發按鈕置中對齊。',
         'select-state.properties.multiple.description': '區分單選值和多選值陣列。',
         'select-state.properties.value.description': '當前選中值。單選時可能為空。',
         'select-props.properties.children.description': '此選擇器的觸發器與選項。',

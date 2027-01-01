@@ -95,9 +95,9 @@ import { Kbd, Select, Textarea, Tooltip } from '@virgo-design/ui';
 export function Preferences() {
   return (
     <Tooltip.Provider openDelay={250}>
-      <Select defaultValue="en">
+      <Select defaultValue="en" typeaheadOnTrigger>
         <Select.Trigger aria-label="Language" />
-        <Select.Content alignItemWithTrigger>
+        <Select.Content alignItemWithTrigger scrollArrows>
           <Select.Group label="Recent">
             <Select.Option value="en">English</Select.Option>
           </Select.Group>
@@ -120,6 +120,14 @@ try to center the initial selection over the trigger within the viewport. `align
 Select.Content, Menu.Content, Menu.SubmenuContent, Popover.Content and Tooltip.Content shifts
 the panel along the cross axis before collision handling. Positive values move right or down.
 Set `openDelay` on a single Tooltip to override its provider. Keyboard focus opens immediately.
+
+When aligned, opening with an arrow key focuses the current enabled selection. Enable
+`typeaheadOnTrigger` for prefix selection while a single Select is closed. Declare options
+directly or inside groups and fragments. Set `textValue` on rich options for keyboard matching.
+Use `scrollArrows` on Select.Content for hover scrolling in long lists.
+
+With `autoSize`, Textarea calls `onHeightChange(height, { rowHeight, rows })` on the first
+measurement and when the measured height or visible row metrics change. Heights are in pixels.
 
 ### Notifications
 
@@ -154,6 +162,9 @@ export function Save({ save }: { save: () => Promise<void> }) {
 message. `update(id, { title, description })` merges changes into an existing message.
 Both restart the timer and preserve focus. Use `dismiss(id)` to remove one message or
 `dismiss()` to clear the stack. Use the declarative Toast parts for custom actions.
+
+With the default portal, press F8 to reach a notification while a modal is open.
+Escape returns focus to the top dialog without closing it.
 
 ## Package exports
 

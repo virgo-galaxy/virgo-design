@@ -37,10 +37,10 @@ export const selectExamplesEnUS = {
       'Keep an unavailable destination in context without allowing selection.',
     longContent: 'Long content',
     constrainTheTriggerWhilePreservingCompleteOptionLabels:
-      'Constrain the trigger while preserving complete option labels.',
+      'Hover over an arrow to scroll through the full labels without widening the trigger.',
     keyboardSelection: 'Keyboard selection',
     focusTheTriggerUseArrowdownHomeEndEnterAndEscape:
-      'Focus the trigger; use ArrowDown, Home/End, Enter, and Escape.',
+      'Type a prefix on the closed trigger or use ↓, Home, End, Enter and Escape.',
     referenceItem: 'Reference item',
     bodyMedium: 'Body Medium',
   },

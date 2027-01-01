@@ -7450,6 +7450,17 @@ export const componentApiReference: ApiReferenceRegistry = {
             descriptionTranslationKey:
               'components.input.api.textarea-props.properties.max-rows.description',
           },
+          {
+            name: 'onHeightChange',
+            type: '(height: number, details: { rowHeight: number; rows: number }) => void',
+            required: false,
+            defaultValue: '',
+            description:
+              'Reports the initial autoSize height and changes to the height or visible row metrics in pixels.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey:
+              'components.input.api.textarea-props.properties.on-height-change.description',
+          },
         ],
         descriptionTranslationKey: 'components.input.api.textarea-props.description',
       },
@@ -10740,7 +10751,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             type: 'SelectSize | undefined',
             required: false,
             defaultValue: '',
-            description: 'Controlled value matching an option.',
+            description: 'Control density for the built-in presentation.',
             source: '@virgo-design/ui',
             descriptionTranslationKey:
               'components.select.api.select-props.properties.size.description',
@@ -10864,6 +10875,16 @@ export const componentApiReference: ApiReferenceRegistry = {
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-props.properties.on-value-change.description',
+          },
+          {
+            name: 'typeaheadOnTrigger',
+            type: 'boolean',
+            required: false,
+            defaultValue: 'false',
+            description: 'Type a label prefix on the closed trigger to change a single selection.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.select.api.select-props.properties.typeahead-on-trigger.description',
           },
         ],
         descriptionTranslationKey: 'components.select.api.select-props.description',
@@ -11091,6 +11112,16 @@ export const componentApiReference: ApiReferenceRegistry = {
         reExported: false,
         properties: [
           {
+            name: 'scrollArrows',
+            type: 'boolean',
+            required: false,
+            defaultValue: 'false',
+            description: 'Show hover scroll arrows at the edges of an overflowing list.',
+            source: '@virgo-design/ui',
+            descriptionTranslationKey:
+              'components.select.api.select-content-props.properties.scroll-arrows.description',
+          },
+          {
             name: 'children',
             type: 'ReactNode',
             required: true,
@@ -11137,7 +11168,7 @@ export const componentApiReference: ApiReferenceRegistry = {
             required: false,
             defaultValue: '',
             description:
-              'Center the opening selection on the trigger for vertical placements when space permits.',
+              'Focus the current selection on arrow-key open and center it on vertical triggers when space permits.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-content-props.properties.align-item-with-trigger.description',
@@ -11193,6 +11224,16 @@ export const componentApiReference: ApiReferenceRegistry = {
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'components.select.api.select-option-props.properties.disabled.description',
+          },
+          {
+            name: 'textValue',
+            type: 'string',
+            required: false,
+            defaultValue: '',
+            description: 'Search text for a rich option label. Defaults to the visible text.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'components.select.api.select-option-props.properties.text-value.description',
           },
         ],
         descriptionTranslationKey: 'components.select.api.select-option-props.description',

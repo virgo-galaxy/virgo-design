@@ -7030,6 +7030,16 @@ export const primitiveApiReference: ApiReferenceRegistry = {
               'primitives.select.api.select-props.properties.id.description',
           },
           {
+            name: 'typeaheadOnTrigger',
+            type: 'boolean',
+            required: false,
+            defaultValue: 'false',
+            description: 'Type a label prefix on the closed trigger to change a single selection.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'primitives.select.api.select-props.properties.typeahead-on-trigger.description',
+          },
+          {
             name: 'value',
             type: 'string | undefined',
             required: false,
@@ -7135,7 +7145,8 @@ export const primitiveApiReference: ApiReferenceRegistry = {
       {
         name: 'SelectMultipleProps',
         kind: 'interface',
-        signature: "extends Omit< SelectProps, 'value' | 'defaultValue' | 'onValueChange' >",
+        signature:
+          "extends Omit< SelectProps, 'value' | 'defaultValue' | 'onValueChange' | 'typeaheadOnTrigger' >",
         description: '',
         source: '@virgo-design/primitives',
         reExported: false,
@@ -7319,7 +7330,7 @@ export const primitiveApiReference: ApiReferenceRegistry = {
             required: false,
             defaultValue: '',
             description:
-              'Center the opening selection on the trigger for vertical placements when space permits.',
+              'Focus the current selection on arrow-key open and center it on vertical triggers when space permits.',
             source: '@virgo-design/primitives',
             descriptionTranslationKey:
               'primitives.select.api.select-content-props.properties.align-item-with-trigger.description',
@@ -7335,6 +7346,16 @@ export const primitiveApiReference: ApiReferenceRegistry = {
         source: '@virgo-design/primitives',
         reExported: false,
         properties: [
+          {
+            name: 'textValue',
+            type: 'string',
+            required: false,
+            defaultValue: '',
+            description: 'Search text for a rich option label. Defaults to the visible text.',
+            source: '@virgo-design/primitives',
+            descriptionTranslationKey:
+              'primitives.select.api.select-option-props.properties.text-value.description',
+          },
           {
             name: 'value',
             type: 'string',

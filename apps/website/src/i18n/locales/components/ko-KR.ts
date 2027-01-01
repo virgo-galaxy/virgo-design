@@ -1023,6 +1023,8 @@ export const messages = {
     },
     input: {
       api: {
+        'textarea-props.properties.on-height-change.description':
+          'autoSize의 첫 측정과 크기 변경 시 높이와 행 높이(픽셀), 표시되는 행 수를 전달합니다.',
         'textarea-props.properties.auto-size.description':
           '내용에 따라 높이를 조절합니다. 생략하면 수동으로 크기를 조절할 수 있습니다.',
         'textarea-props.properties.min-rows.description':
@@ -1548,12 +1550,18 @@ export const messages = {
       api: {
         'select-content-props.properties.align-offset.description':
           '화면 안으로 위치를 조정하기 전 교차축 이동 거리입니다. 양수는 오른쪽 또는 아래로 이동합니다(픽셀).',
+        'select-props.properties.typeahead-on-trigger.description':
+          '단일 선택 목록이 닫힌 상태에서 트리거에 항목 이름의 첫 글자를 입력해 선택합니다.',
+        'select-option-props.properties.text-value.description':
+          '아이콘 등이 포함된 항목을 키보드로 찾을 때 사용할 문자열입니다. 기본값은 항목의 텍스트입니다.',
+        'select-content-props.properties.scroll-arrows.description':
+          '목록이 표시 영역보다 길 때 화살표를 표시합니다. 마우스를 올리면 목록이 스크롤됩니다.',
         'select-content-props.properties.align-item-with-trigger.description':
-          '위아래로 열 때 공간이 충분하면 처음 선택된 항목을 버튼 중앙에 맞춥니다.',
+          '화살표 키로 열면 현재 선택된 항목에 초점을 맞춥니다. 위아래로 열 때 공간이 충분하면 트리거와 중심을 맞춥니다.',
         'select-group-props.properties.label.description':
           '표시되는 그룹 제목입니다. 기본적으로 접근 가능한 이름으로 사용됩니다.',
         'select-props.properties.children.description': '이 선택지에 속하는 트리거와 옵션들.',
-        'select-props.properties.size.description': '옵션과 일치하는 제어값입니다.',
+        'select-props.properties.size.description': '트리거와 항목의 크기 및 간격을 설정합니다.',
         'select-props.properties.invalid.description': '마크 선택 값이 유효하지 않습니다.',
         'select-props.properties.class-name.description':
           '선택기의 루트 컨테이너에 적용되는 컴포넌트의 이름입니다.',
