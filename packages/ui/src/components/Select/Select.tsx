@@ -12,6 +12,7 @@ import {
 } from 'react';
 
 import { useLocale } from '../../locale/context/locale-context';
+import { ScrollArrows } from './ScrollArrows';
 import type {
   SelectContentProps,
   SelectGroupProps,
@@ -242,21 +243,25 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
 SelectTrigger.displayName = 'Select.Trigger';
 
 export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(function SelectContent(
-  { children, className, ...props },
+  { children, className, scrollArrows, ...props },
   forwardedRef,
 ) {
   const context = useSelectVisualContext('Select.Content');
+  const viewport = (
+    <div className={styles.viewport} data-slot="viewport" data-overlay-viewport="">
+      {children}
+    </div>
+  );
 
   return (
     <PrimitiveSelect.Content
       {...props}
       ref={forwardedRef}
       data-size={context.size}
+      data-scroll-arrows={scrollArrows || undefined}
       className={joinClassNames(styles.content, className)}
     >
-      <div className={styles.viewport} data-slot="viewport" data-overlay-viewport="">
-        {children}
-      </div>
+      {scrollArrows ? <ScrollArrows>{viewport}</ScrollArrows> : viewport}
     </PrimitiveSelect.Content>
   );
 });

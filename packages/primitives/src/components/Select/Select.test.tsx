@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -22,6 +22,101 @@ function PrimitiveSelectExample({ onValueChange }: { onValueChange?: (value: str
 }
 
 describe('Select primitive', () => {
+  it('matches closed prefixes across fragments and groups, skipping disabled options and IME input', async () => {
+    const user = userEvent.setup();
+    const change = vi.fn();
+    render(
+      <Select typeaheadOnTrigger defaultValue="tw" onValueChange={change}>
+        <Select.Trigger>Language</Select.Trigger>
+        <Select.Content>
+          <Select.Group>
+            <Select.Option value="tw">繁體中文</Select.Option>
+            <Select.Option value="es" disabled>
+              Español
+            </Select.Option>
+          </Select.Group>
+          <Select.Separator />
+          <>
+            <Select.Option value="en">
+              <strong>English</strong> (US)
+            </Select.Option>
+            <Select.Option value="ee" textValue="Estonian">
+              <span>ET</span>
+            </Select.Option>
+          </>
+        </Select.Content>
+      </Select>,
+    );
+    const trigger = screen.getByRole('button');
+    trigger.focus();
+    fireEvent.keyDown(trigger, { key: 'e', isComposing: true });
+    fireEvent.keyDown(trigger, { key: 'e', ctrlKey: true });
+    expect(change).not.toHaveBeenCalled();
+    await user.keyboard('ee');
+    expect(change.mock.calls).toEqual([['en'], ['ee']]);
+    await user.keyboard('s');
+    expect(change).toHaveBeenCalledTimes(2);
+    expect(trigger).toHaveFocus();
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
+  it('keeps the existing closed shortcuts and edge focus unless opted in', async () => {
+    const user = userEvent.setup();
+    const change = vi.fn();
+    render(<PrimitiveSelectExample onValueChange={change} />);
+    screen.getByRole('button').focus();
+    await user.keyboard('i');
+    expect(change).not.toHaveBeenCalled();
+    await user.keyboard('{ArrowUp}');
+    expect(screen.getByRole('option', { name: 'Item B' })).toHaveFocus();
+  });
+
+  it('keeps focus on the aligned selection and consumes only the top Escape', async () => {
+    const user = userEvent.setup();
+    render(
+      <Dialog defaultOpen>
+        <Dialog.Portal>
+          <Dialog.Content aria-label="Settings">
+            <Select defaultValue="tw">
+              <Select.Trigger>Language</Select.Trigger>
+              <Select.Content alignItemWithTrigger>
+                <Select.Option value="en">English</Select.Option>
+                <Select.Option value="tw">繁體中文</Select.Option>
+                <Select.Option value="ja">日本語</Select.Option>
+              </Select.Content>
+            </Select>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog>,
+    );
+    const trigger = screen.getByRole('button');
+    const escaped = vi.fn();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') escaped();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    try {
+      for (const key of ['ArrowDown', 'ArrowUp']) {
+        trigger.focus();
+        await user.keyboard('{' + key + '}');
+        const selected = screen.getByRole('option', { name: '繁體中文' });
+        expect(selected).toHaveFocus();
+        fireEvent.keyDown(selected, { key: 'Enter', isComposing: true });
+        expect(fireEvent.keyDown(selected, { key: 'Escape', isComposing: true })).toBe(true);
+        expect(fireEvent.keyDown(selected, { key: 'Escape', keyCode: 229 })).toBe(true);
+        expect(selected).toHaveFocus();
+        expect(escaped).not.toHaveBeenCalled();
+        await user.keyboard('{Escape}');
+        expect(escaped).not.toHaveBeenCalled();
+        expect(trigger).toHaveFocus();
+        expect(screen.getByRole('dialog')).toBeInTheDocument();
+      }
+    } finally {
+      window.removeEventListener('keydown', handleKeyDown);
+    }
+  });
+
   it('focuses the selection only after positioning and dismisses one layer at a time', async () => {
     const user = userEvent.setup();
     const visibility: string[] = [];

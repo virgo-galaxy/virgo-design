@@ -22,6 +22,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
     autoSize = false,
     minRows,
     maxRows,
+    onHeightChange,
     disabled,
     readOnly,
     className,
@@ -32,7 +33,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
 ) {
   const localRef = useRef<HTMLTextAreaElement>(null);
   const ref = useComposedRefs(forwardedRef, localRef);
-  useTextareaSize(localRef, autoSize, minRows ?? props.rows ?? 1, maxRows);
+  useTextareaSize(localRef, autoSize, minRows ?? props.rows ?? 1, maxRows, onHeightChange);
   const isInvalid = invalid || hasAriaInvalidValue(ariaInvalid);
 
   return (

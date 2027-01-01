@@ -330,6 +330,39 @@
     var(--vd-motion-easing-standard, var(--vd-easing-standard));
 }
 
+.content[data-scroll-arrows] {
+  scroll-padding-block: var(--vd-sizing-20);
+}
+
+.scrollArrow {
+  position: sticky;
+  z-index: 1;
+  height: 0;
+
+  &[data-slot='scroll-up'] {
+    top: calc(-1 * var(--vd-spacing-4));
+  }
+
+  &[data-slot='scroll-down'] {
+    bottom: calc(-1 * var(--vd-spacing-4));
+
+    > span {
+      bottom: 0;
+    }
+  }
+
+  > span {
+    position: absolute;
+    inset-inline: calc(-1 * var(--vd-spacing-4));
+    display: grid;
+    place-items: center;
+    height: var(--vd-sizing-20);
+    font-size: var(--select-icon-size);
+    color: var(--vd-text-secondary);
+    background: var(--vd-surface-elevated);
+  }
+}
+
 .viewport {
   @include option-highlight.viewport;
 }

@@ -16,7 +16,7 @@ export type SelectSize = 'mini' | 'small' | 'medium' | 'large';
 export interface SelectProps extends Omit<PrimitiveSelectProps, 'children' | 'className'> {
   /** Trigger and options belonging to this selection. */
   children: ReactNode;
-  /** Controlled value matching an option. */
+  /** Control density for the built-in presentation. */
   size?: SelectSize | undefined;
   /** Marks the selection as invalid. */
   invalid?: boolean | undefined;
@@ -51,6 +51,8 @@ export interface SelectTriggerProps extends Omit<PrimitiveSelectTriggerProps, 'c
 }
 
 export interface SelectContentProps extends Omit<PrimitiveSelectContentProps, 'children'> {
+  /** Show hover scroll arrows at the edges of an overflowing list. @default false */
+  scrollArrows?: boolean;
   /** Option list displayed in the popup. */
   children: ReactNode;
 }

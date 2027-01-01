@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef, forwardRef, useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -33,6 +33,59 @@ function SelectExample({ label, placeholder, ...props }: SelectExampleProps) {
 }
 
 describe('Select', () => {
+  it('matches grouped rich labels while closed and only shows available scroll directions', async () => {
+    const user = userEvent.setup();
+    render(
+      <Select typeaheadOnTrigger>
+        <Select.Trigger aria-label="Region" />
+        <Select.Content scrollArrows>
+          <Select.Group label="Regions">
+            <Select.Option value="one" disabled>
+              Berlin
+            </Select.Option>
+            <Select.Option value="two" textValue="Boston">
+              <strong>BOS</strong>
+            </Select.Option>
+          </Select.Group>
+        </Select.Content>
+      </Select>,
+    );
+    const trigger = screen.getByRole('button', { name: 'Region' });
+    trigger.focus();
+    await user.keyboard('bo');
+    expect(trigger).toHaveTextContent('BOS');
+    expect(screen.queryByRole('listbox')).toBeNull();
+    await user.click(trigger);
+    const list = screen.getByRole('listbox');
+    const up = list.querySelector('[data-slot="scroll-up"]');
+    const down = list.querySelector('[data-slot="scroll-down"]');
+    expect(up).toHaveAttribute('hidden');
+    expect(down).toHaveAttribute('hidden');
+    Object.defineProperties(list, { scrollHeight: { value: 300 }, clientHeight: { value: 100 } });
+    fireEvent.scroll(list);
+    expect(down).not.toHaveAttribute('hidden');
+    const request = vi.spyOn(window, 'requestAnimationFrame').mockReturnValue(42);
+    const cancel = vi.spyOn(window, 'cancelAnimationFrame');
+    try {
+      fireEvent.pointerEnter(down!, { pointerType: 'touch' });
+      expect(request).not.toHaveBeenCalled();
+      fireEvent.pointerEnter(down!, { pointerType: 'mouse' });
+      const tick = request.mock.calls[0]?.[0];
+      expect(tick).toBeDefined();
+      tick?.(performance.now() + 30);
+      expect(list.scrollTop).toBeGreaterThan(0);
+      fireEvent.pointerLeave(down!);
+      expect(cancel).toHaveBeenCalledWith(42);
+    } finally {
+      request.mockRestore();
+      cancel.mockRestore();
+    }
+    list.scrollTop = 200;
+    fireEvent.scroll(list);
+    expect(up).not.toHaveAttribute('hidden');
+    expect(down).toHaveAttribute('hidden');
+  });
+
   it.each(['controlled', 'uncontrolled'] as const)(
     'keeps %s selection labels when options retain their pre-refresh component identity',
     async (mode) => {

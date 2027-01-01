@@ -28,10 +28,9 @@ import type {
   SelectState,
   SelectTriggerProps,
 } from './Select.types';
+import { declaredOptions, isComposing, optionLabel, useTypeahead } from './typeahead';
 
 type OpenFocusIntent = 'selected' | 'first' | 'last';
-
-const TYPEAHEAD_RESET_MS = 500;
 
 type SelectContextValue = {
   value: string | readonly string[] | undefined;
@@ -47,6 +46,7 @@ type SelectContextValue = {
   triggerId: string;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
   contentRef: React.RefObject<HTMLDivElement | null>;
+  typeaheadChildren: React.ReactNode;
   openFocusIntentRef: React.MutableRefObject<OpenFocusIntent>;
 };
 
@@ -81,6 +81,7 @@ const SelectRoot = forwardRef<HTMLDivElement, SelectRootProps>(function SelectRo
   {
     id,
     multiple = false,
+    typeaheadOnTrigger = false,
     value: controlledValue,
     defaultValue,
     onValueChange,
@@ -137,8 +138,10 @@ const SelectRoot = forwardRef<HTMLDivElement, SelectRootProps>(function SelectRo
     open,
     layer,
     outsideFocus: false,
-    escape: false,
-    onDismiss: () => setOpen(false),
+    onDismiss: (reason) => {
+      setOpen(false);
+      if (reason === 'escape') triggerRef.current?.focus();
+    },
   });
 
   useEffect(() => {
@@ -172,6 +175,7 @@ const SelectRoot = forwardRef<HTMLDivElement, SelectRootProps>(function SelectRo
         triggerId,
         triggerRef,
         contentRef,
+        typeaheadChildren: typeaheadOnTrigger && !multiple ? children : null,
         openFocusIntentRef,
       }}
     >
@@ -248,10 +252,11 @@ SelectRemove.displayName = 'Select.Remove';
 
 export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
   function SelectTrigger(
-    { disabled, onClick, onKeyDown, type = 'button', ...props },
+    { disabled, onClick, onKeyDown, onBlur, type = 'button', ...props },
     forwardedRef,
   ) {
     const context = useSelectContext('SelectTrigger');
+    const search = useTypeahead();
     const fieldProps = useFieldControl({
       ...props,
       readOnly: context.readOnly,
@@ -288,6 +293,10 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
             context.requestOpen('selected');
           }
         }}
+        onBlur={(event) => {
+          search.reset();
+          onBlur?.(event);
+        }}
         onKeyDown={(event) => {
           onKeyDown?.(event);
 
@@ -295,12 +304,18 @@ export const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
             return;
           }
 
+          if (isComposing(event)) return;
           if (event.key === 'ArrowDown') {
             event.preventDefault();
             context.requestOpen('first');
           } else if (event.key === 'ArrowUp') {
             event.preventDefault();
             context.requestOpen('last');
+          } else if (!context.open && context.typeaheadChildren && event.key.length === 1) {
+            const options = declaredOptions(context.typeaheadChildren);
+            const index = options.findIndex((option) => option.value === context.value);
+            const match = search.match(event, options, index, optionLabel);
+            if (match) context.setValue(match.value);
           }
         }}
       />
@@ -350,16 +365,10 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
       ? '[role="option"][data-selected="true"]:not([data-disabled="true"])'
       : undefined,
   });
-  const typeaheadRef = useRef('');
-  const typeaheadTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
+  const { match, reset } = useTypeahead();
   useEffect(() => {
-    return () => {
-      if (typeaheadTimerRef.current !== null) {
-        clearTimeout(typeaheadTimerRef.current);
-      }
-    };
-  }, []);
+    if (!context.open) reset();
+  }, [context.open, reset]);
 
   useLayoutEffect(() => {
     // Browsers ignore focus while the floating list is hidden for measurement.
@@ -377,7 +386,8 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
     const selectedOption = content.querySelector<HTMLElement>(
       '[role="option"][data-selected="true"]:not([data-disabled="true"])',
     );
-    const intent = context.openFocusIntentRef.current;
+    const intent =
+      alignItemWithTrigger && selectedOption ? 'selected' : context.openFocusIntentRef.current;
     const target =
       intent === 'first'
         ? options[0]
@@ -386,7 +396,13 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
           : (selectedOption ?? options[0]);
 
     (target ?? content).focus();
-  }, [context.open, context.openFocusIntentRef, contentRef, floating.positioned]);
+  }, [
+    context.open,
+    context.openFocusIntentRef,
+    contentRef,
+    floating.positioned,
+    alignItemWithTrigger,
+  ]);
 
   if (!context.open) {
     return null;
@@ -412,7 +428,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
         onKeyDown={(event) => {
           onKeyDown?.(event);
 
-          if (event.defaultPrevented) {
+          if (event.defaultPrevented || isComposing(event)) {
             return;
           }
 
@@ -437,34 +453,15 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
           } else if (event.key === 'End') {
             event.preventDefault();
             focusOptionAtIndex(options, options.length - 1);
-          } else if (event.key === 'Escape') {
-            event.preventDefault();
-            context.setOpen(false);
-            context.triggerRef.current?.focus();
           } else if (event.key === 'Tab') {
             context.setOpen(false);
-          } else if (event.key.length === 1 && !event.altKey && !event.ctrlKey && !event.metaKey) {
-            if (typeaheadTimerRef.current !== null) {
-              clearTimeout(typeaheadTimerRef.current);
-            }
-
-            typeaheadRef.current += event.key.toLocaleLowerCase();
-            typeaheadTimerRef.current = setTimeout(() => {
-              typeaheadRef.current = '';
-              typeaheadTimerRef.current = null;
-            }, TYPEAHEAD_RESET_MS);
-
-            const query = typeaheadRef.current;
-            const startIndex = activeIndex < 0 ? 0 : activeIndex + 1;
-            const orderedOptions = [...options.slice(startIndex), ...options.slice(0, startIndex)];
-            const match = orderedOptions.find((option) =>
-              option.textContent?.trim().toLocaleLowerCase().startsWith(query),
-            );
-
-            if (match) {
-              event.preventDefault();
-              match.focus();
-            }
+          } else {
+            match(
+              event,
+              options,
+              activeIndex,
+              (option) => option.dataset.textValue ?? option.textContent ?? '',
+            )?.focus();
           }
         }}
       />
@@ -475,7 +472,7 @@ export const SelectContent = forwardRef<HTMLDivElement, SelectContentProps>(func
 SelectContent.displayName = 'Select.Content';
 
 export const SelectOption = forwardRef<HTMLDivElement, SelectOptionProps>(function SelectOption(
-  { value, disabled = false, onClick, onKeyDown, onPointerMove, ...props },
+  { value, textValue, disabled = false, onClick, onKeyDown, onPointerMove, ...props },
   forwardedRef,
 ) {
   const context = useSelectContext('SelectOption');
@@ -503,6 +500,7 @@ export const SelectOption = forwardRef<HTMLDivElement, SelectOptionProps>(functi
       data-disabled={disabled || undefined}
       data-selected={isSelected || undefined}
       data-value={value}
+      data-text-value={textValue}
       onClick={(event) => {
         onClick?.(event);
 
@@ -513,7 +511,7 @@ export const SelectOption = forwardRef<HTMLDivElement, SelectOptionProps>(functi
       onKeyDown={(event) => {
         onKeyDown?.(event);
 
-        if (event.defaultPrevented) {
+        if (event.defaultPrevented || isComposing(event)) {
           return;
         }
 

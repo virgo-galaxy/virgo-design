@@ -24,4 +24,6 @@ export interface TextareaProps extends Omit<PrimitiveTextareaProps, 'size'> {
   minRows?: number;
   /** Maximum visible rows before scrolling with autoSize. Defaults to no limit. */
   maxRows?: number;
+  /** Reports the initial autoSize height and changes to the height or visible row metrics in pixels. */
+  onHeightChange?: (height: number, details: { rowHeight: number; rows: number }) => void;
 }

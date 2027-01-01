@@ -58,6 +58,8 @@ export function useDismiss({
         return;
       if (escape && isTopLayer(layer) && event.key === 'Escape' && !event.defaultPrevented) {
         event.stopPropagation();
+        // Leave cancellation to the IME without leaking Escape to window shortcuts.
+        if (event.isComposing || event.keyCode === 229) return;
         callback.current('escape', event);
         event.preventDefault();
       }

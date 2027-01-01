@@ -24,6 +24,8 @@ export interface SelectProps extends Omit<
   children: ReactNode;
   /** Identifier applied to the interactive trigger. */
   id?: string | undefined;
+  /** Type a label prefix on the closed trigger to change a single selection. @default false */
+  typeaheadOnTrigger?: boolean;
   /** Controlled value matching an option. */
   value?: string | undefined;
   /** Initially selected value in uncontrolled mode. */
@@ -48,7 +50,7 @@ export type SelectTriggerProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, '
 
 export interface SelectMultipleProps extends Omit<
   SelectProps,
-  'value' | 'defaultValue' | 'onValueChange'
+  'value' | 'defaultValue' | 'onValueChange' | 'typeaheadOnTrigger'
 > {
   /** Controlled selected values; an empty array means no selection. */
   value?: readonly string[] | undefined;
@@ -70,11 +72,13 @@ export interface SelectContentProps extends HTMLAttributes<HTMLDivElement> {
   offset?: number;
   /** Cross-axis adjustment in pixels before viewport clamping. Positive moves right or down. */
   alignOffset?: number;
-  /** Center the opening selection on the trigger for vertical placements when space permits. */
+  /** Focus the current selection on arrow-key open and center it on vertical triggers when space permits. */
   alignItemWithTrigger?: boolean;
 }
 
 export interface SelectOptionProps extends HTMLAttributes<HTMLDivElement> {
+  /** Search text for a rich option label. Defaults to the visible text. */
+  textValue?: string;
   /** Unique identifier for this option. */
   value: string;
   /** Excludes the option from selection and keyboard navigation. */

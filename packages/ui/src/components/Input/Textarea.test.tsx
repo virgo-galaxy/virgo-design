@@ -37,6 +37,30 @@ describe('Textarea', () => {
     expect(field).not.toHaveAttribute('data-auto-size');
   });
 
+  it('reports visible row metrics only on auto-size changes, including controlled updates', () => {
+    const change = vi.fn();
+    const props = { style: { lineHeight: '20px', padding: 0 }, maxRows: 3, onHeightChange: change };
+    const { rerender } = render(<Textarea {...props} />);
+    expect(change).not.toHaveBeenCalled();
+    const field = screen.getByRole('textbox');
+    Object.defineProperty(field, 'scrollHeight', {
+      configurable: true,
+      get: () => (field as HTMLTextAreaElement).value.length * 20,
+    });
+    rerender(<Textarea {...props} autoSize />);
+    expect(change).toHaveBeenLastCalledWith(20, { rowHeight: 20, rows: 1 });
+    fireEvent.input(field, { target: { value: 'abcd' } });
+    fireEvent.input(field, { target: { value: 'abcde' } });
+    expect(change).toHaveBeenCalledTimes(2);
+    expect(change).toHaveBeenLastCalledWith(60, { rowHeight: 20, rows: 3 });
+    rerender(<Textarea {...props} autoSize maxRows={2} />);
+    expect(change).toHaveBeenLastCalledWith(40, { rowHeight: 20, rows: 2 });
+    rerender(
+      <Textarea {...props} autoSize maxRows={2} onHeightChange={(...args) => change(...args)} />,
+    );
+    expect(change).toHaveBeenCalledTimes(3);
+  });
+
   it('uses the default medium size', () => {
     render(<Textarea aria-label="Description" />);
 
