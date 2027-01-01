@@ -3,6 +3,7 @@
   "version": "0.1.4",
   "type": "module",
   "sideEffects": [
+    "./dist/presets/*.js",
     "**/*.css",
     "**/*.scss"
   ],
@@ -18,6 +19,11 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./load-styles": {
+      "types": "./dist/load-styles.d.ts",
+      "import": "./dist/load-styles.js",
+      "default": "./dist/load-styles.js"
     },
     "./styles.css": "./dist/styles.css",
     "./virgo.css": "./dist/virgo.css",

@@ -7,49 +7,44 @@ token/theme contract. Applications own business state and translation resources.
 
 ## Installation
 
-Requires React and ReactDOM 18 or later in the consuming application. To use the official themes:
+Requires React and React DOM 18 or later. With Vite or Next.js, install the UI package.
 
 ```sh
-pnpm add @virgo-design/ui @virgo-design/tokens @virgo-design/themes
+pnpm add @virgo-design/ui
 ```
 
 ## Usage
 
 ```tsx
-import '@virgo-design/tokens/styles.css';
-import '@virgo-design/themes/styles.css';
-import '@virgo-design/ui/styles.css';
-import { Button, LocaleProvider } from '@virgo-design/ui';
-import { enUS } from '@virgo-design/ui/locale';
+import { Button } from '@virgo-design/ui';
 
 export function Example() {
-  return (
-    <div data-virgo-theme="virgo" data-theme="light">
-      <LocaleProvider locale={enUS}>
-        <Button type="button">Save changes</Button>
-      </LocaleProvider>
-    </div>
-  );
+  return <Button type="button">Save changes</Button>;
 }
 ```
 
-Load styles once in this order: Tokens, Themes, UI, then application styles. The example sets a
-local Virgo/light scope; applications can also set theme attributes on the document root and use
-`@virgo-design/themes` to manage theme switching. `LocaleProvider` supplies built-in component
-text; application copy is managed by the application's translation system.
+Named imports bring the component, its dependencies and shared light/dark tokens into the
+production build. No CSS import or runtime style injection is required. Keep interactive
+components in a client boundary in the Next.js App Router. Use `LocaleProvider` for built-in
+text and your own translations for application copy.
+
+For an official preset, install `@virgo-design/themes`, import just
+`@virgo-design/themes/virgo.css` and set `data-virgo-theme="virgo"` on the root.
+Set `data-theme="dark"` for dark mode. Import other presets only when needed.
+
+**Upgrading from 0.1.5 or earlier** — Remove global UI and token CSS imports once you
+verify the new bundle. Keep explicit tokens on pages that need them without a styled
+component. The unlayered `@virgo-design/ui/styles.css` remains available for manual
+pipelines. Loading it alongside automatic styles includes the full library again.
 
 ## Tailwind CSS v4
 
-Use one global CSS entry point. This layer order lets Tailwind utilities override UI defaults
-while keeping the Tailwind reset below the components. The Minimal Next.js and Vite templates
-use this order. Skip the JavaScript style imports above when using this entry point.
+Declare the layer order before importing Tailwind so the reset stays below components
+and utilities can override defaults.
 
 ```css
 @layer theme, base, virgo, components, utilities;
 @import 'tailwindcss';
-@import '@virgo-design/tokens/styles.css';
-@import '@virgo-design/themes/styles.css';
-@import '@virgo-design/ui/styles.css' layer(virgo);
 ```
 
 Apply width utilities to the Select root for a fixed field width. Use `className` on
@@ -171,7 +166,9 @@ Escape returns focus to the top dialog without closing it.
 - `@virgo-design/ui`: components, public types, `LocaleProvider` and `PortalProvider`.
 - `/locale`: built-in `enUS`, `zhCN`, `zhTW`, `jaJP` and `koKR` packs and the complete `UILocale` contract.
 - `/metadata`: component metadata for documentation and tooling.
-- `/styles.css`: compiled component styles; load after token and theme styles.
+- `/toast`: `Toast`, `Toaster`, `createToastManager` and related types. Prefer
+  `import('@virgo-design/ui/toast')` when loading a notification viewport dynamically.
+- `/styles.css`: full, unlayered component styles for manual pipelines.
 
 Connect the application's language to `LocaleProvider` using one of these locale packs or a complete custom
 `UILocale` pack. Component APIs are documented in the Virgo Design website's Components section.

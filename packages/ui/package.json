@@ -12,6 +12,13 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "style": "./dist/styles.css",
+  "imports": {
+    "#vd-styles/*.css": {
+      "browser": "./dist/*.css",
+      "node": "./dist/no-styles.js",
+      "default": "./dist/*.css"
+    }
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -27,6 +34,11 @@
       "types": "./dist/metadata/index.d.ts",
       "import": "./dist/metadata/index.js",
       "default": "./dist/metadata/index.js"
+    },
+    "./toast": {
+      "types": "./dist/components/Toast/index.d.ts",
+      "import": "./dist/toast.js",
+      "default": "./dist/toast.js"
     },
     "./styles.css": "./dist/styles.css"
   },

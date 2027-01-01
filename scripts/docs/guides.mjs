@@ -7,9 +7,9 @@ export const translations = {
     install: '安装',
     usage: '用法',
     entry: '公共入口',
-    ui: '在 React 和 React DOM 18 及以上版本中使用带样式的组件。全局样式按 Tokens、Themes、UI、应用样式的顺序加载一次。应用管理业务状态，LocaleProvider 提供内置文案。',
+    ui: 'React 和 React DOM 18 及以上版本可直接按名称导入组件。Vite 和 Next.js 生产构建会自动带上组件 CSS 和共享 Tokens。升级后移除重复的全局样式导入，@virgo-design/ui/styles.css 仍提供全量样式。若只用 Virgo 主题，安装 @virgo-design/themes 并导入 @virgo-design/themes/virgo.css。动态加载通知时使用 @virgo-design/ui/toast。内置文案由 LocaleProvider 提供。',
     tailwind:
-      '只保留一个全局 CSS 入口，删去上例中重复的样式导入。把 UI 放在基础重置和工具类之间。宽度设在 Select 根元素，边框和文字用 Select.Trigger 的 className。弹层会继承主题和方向，局部变量可用同一作用域内的 PortalProvider 容器。',
+      '在导入 Tailwind 前声明层顺序。把 UI 放在基础重置和工具类之间。宽度设在 Select 根元素，边框和文字用 Select.Trigger 的 className。弹层会继承主题和方向，局部变量可用同一作用域内的 PortalProvider 容器。',
     controls: '控件样式',
     styling:
       '在控件或其容器上设置变量。Switch 的 data-slot 包括 control、visual-control、rail、thumb 和 label。滑块移动距离会扣除两侧留白。Slider 使用数字，Slider.Range 使用数组，两者共用滑轨和滑块变量。',
@@ -28,7 +28,7 @@ export const translations = {
     colors:
       '无需 React 或浏览器。generateColorScale 返回十级十六进制色阶，第六级保留标准化后的基色。调色板支持 oklch、hsl 和 hsv。语义角色与 CSS 变量由 Tokens 提供。',
     themes:
-      '在浏览器渲染前用 initializeTheme 恢复偏好或默认主题，用 setTheme 切换。data-virgo-theme 选择预设，data-theme 独立控制明暗。可加载全部六套主题或单独的 /soft.css 等样式。',
+      '在浏览器渲染前用 initializeTheme 恢复偏好或默认主题，用 setTheme 切换。data-virgo-theme 选择预设，data-theme 独立控制明暗。可加载全部六套主题或单独的 /soft.css 等样式。 用 loadThemeStyles(id) 按需加载官方主题，成功后再切换。',
     fonts:
       '按需导入字体 CSS 来声明 @font-face，用 cssFamily 设置 font-family。只导入 sansFonts 和 monoFonts 元数据不会加载字体。字体文件由应用提供。',
     charts:
@@ -45,9 +45,9 @@ export const translations = {
     install: '安裝',
     usage: '使用方式',
     entry: '公開入口',
-    ui: '在 React 與 React DOM 18 以上版本使用內建樣式的元件。全域樣式依 Tokens、Themes、UI、應用程式的順序載入一次。應用程式管理業務狀態，LocaleProvider 提供內建文字。',
+    ui: 'React 與 React DOM 18 以上版本可直接具名匯入元件。Vite 與 Next.js 正式建置會自動載入元件 CSS 和共用 Tokens。升級後請移除重複的全域樣式匯入，@virgo-design/ui/styles.css 仍提供完整樣式。若只用 Virgo 主題，安裝 @virgo-design/themes 並匯入 @virgo-design/themes/virgo.css。動態載入通知時使用 @virgo-design/ui/toast。內建文字由 LocaleProvider 提供。',
     tailwind:
-      '只保留一個全域 CSS 入口，移除上例重複的樣式匯入。將 UI 放在基礎重設與工具類別之間。在 Select 根元素設定寬度，用 Select.Trigger 的 className 調整框線與文字。浮層繼承佈景主題與方向，區域變數可透過同一範圍內的 PortalProvider 容器提供。',
+      '匯入 Tailwind 前先宣告圖層順序。將 UI 放在基礎重設與工具類別之間。在 Select 根元素設定寬度，用 Select.Trigger 的 className 調整框線與文字。浮層繼承佈景主題與方向，區域變數可透過同一範圍內的 PortalProvider 容器提供。',
     controls: '控制項樣式',
     styling:
       '在控制項或容器設定變數。Switch 的 data-slot 包含 control、visual-control、rail、thumb 與 label。滑塊移動距離會扣除兩側留白。Slider 使用數字，Slider.Range 使用陣列，兩者共用滑軌與滑塊變數。',
@@ -66,7 +66,7 @@ export const translations = {
     colors:
       '無須 React 或瀏覽器。generateColorScale 會傳回十級十六進位色階，第六級保留正規化的基色。調色盤支援 oklch、hsl 與 hsv。語意角色與 CSS 變數由 Tokens 提供。',
     themes:
-      '在瀏覽器繪製前用 initializeTheme 還原偏好或預設主題，用 setTheme 切換。data-virgo-theme 選擇預設集，data-theme 獨立控制明暗。可載入全部六套主題或個別的 /soft.css 等樣式。',
+      '在瀏覽器繪製前用 initializeTheme 還原偏好或預設主題，用 setTheme 切換。data-virgo-theme 選擇預設集，data-theme 獨立控制明暗。可載入全部六套主題或個別的 /soft.css 等樣式。 用 loadThemeStyles(id) 按需載入官方主題，成功後再切換。',
     fonts:
       '按需匯入字型 CSS 宣告 @font-face，以 cssFamily 設定 font-family。單獨匯入 sansFonts 與 monoFonts 中繼資料不會載入字型。字型檔案由應用程式提供。',
     charts:
@@ -83,9 +83,9 @@ export const translations = {
     install: 'インストール',
     usage: '使い方',
     entry: '公開エントリーポイント',
-    ui: 'React と React DOM 18 以降で使えるスタイル付きコンポーネントです。グローバル CSS は Tokens、Themes、UI、アプリの順に一度だけ読み込みます。業務データはアプリが管理し、組み込みの文言には LocaleProvider を使います。',
+    ui: 'React と React DOM 18 以降に対応しています。名前付きインポートを使うと、Vite と Next.js の本番ビルドにコンポーネントの CSS と共通の Tokens が自動で含まれます。更新後は重複する読み込みを削除してください。@virgo-design/ui/styles.css には全スタイルが含まれます。Virgo だけを使う場合は @virgo-design/themes をインストールして @virgo-design/themes/virgo.css を読み込みます。通知の遅延読み込みには @virgo-design/ui/toast を使います。組み込みの文言は LocaleProvider で設定します。',
     tailwind:
-      'グローバル CSS の入口を一つにまとめ、上の例と重複する CSS の import を外します。リセットとユーティリティの間に UI を配置します。幅は Select のルートに、枠線や文字は Select.Trigger の className に指定します。パネルはテーマと方向を引き継ぎます。ローカル変数には同じスコープ内の PortalProvider を使います。',
+      'Tailwind の読み込み前にレイヤーの順序を指定します。リセットとユーティリティの間に UI を配置します。幅は Select のルートに、枠線や文字は Select.Trigger の className に指定します。パネルはテーマと方向を引き継ぎます。ローカル変数には同じスコープ内の PortalProvider を使います。',
     controls: 'コントロールのスタイル',
     styling:
       '変数は要素または親に設定します。Switch の data-slot は control、visual-control、rail、thumb、label です。つまみの移動幅からは両端の余白が引かれます。Slider には数値、Slider.Range には配列を渡します。トラックとつまみの変数は共通です。',
@@ -104,7 +104,7 @@ export const translations = {
     colors:
       'React やブラウザーは不要です。generateColorScale は 16 進数で 10 段階の色を返し、6 番目に正規化した基準色を保持します。パレットは oklch、hsl、hsv に対応します。意味別の色と CSS 変数は Tokens が提供します。',
     themes:
-      '描画前にブラウザーで initializeTheme を呼び、保存済みまたは既定のテーマを復元します。切り替えは setTheme を使います。data-virgo-theme でプリセット、data-theme で明暗を指定します。全 6 種類または /soft.css など一つだけを読み込めます。',
+      '描画前にブラウザーで initializeTheme を呼び、保存済みまたは既定のテーマを復元します。切り替えは setTheme を使います。data-virgo-theme でプリセット、data-theme で明暗を指定します。全 6 種類または /soft.css など一つだけを読み込めます。 loadThemeStyles(id) で必要な公式テーマを読み込み、成功後に切り替えます。',
     fonts:
       '必要なフォント CSS で @font-face を宣言し、cssFamily を font-family に指定します。sansFonts と monoFonts のメタデータだけではフォントは読み込まれません。ファイルはアプリから配信します。',
     charts:
@@ -121,9 +121,9 @@ export const translations = {
     install: '설치',
     usage: '사용법',
     entry: '공개 진입점',
-    ui: 'React와 React DOM 18 이상에서 스타일이 적용된 컴포넌트를 사용합니다. 전역 CSS는 Tokens, Themes, UI, 앱 순서로 한 번만 불러옵니다. 앱이 업무 상태를 관리하고 LocaleProvider가 기본 문구를 제공합니다.',
+    ui: 'React와 React DOM 18 이상에서 이름을 지정해 컴포넌트를 가져오면 Vite와 Next.js 프로덕션 빌드에 컴포넌트 CSS와 공통 Tokens가 자동으로 포함됩니다. 업그레이드 후 중복된 전역 스타일을 제거하세요. @virgo-design/ui/styles.css에는 모든 스타일이 들어 있습니다. Virgo 테마만 쓰려면 @virgo-design/themes를 설치하고 @virgo-design/themes/virgo.css를 가져오세요. 알림을 지연 로드할 때는 @virgo-design/ui/toast를 사용하세요. 기본 문구는 LocaleProvider로 설정합니다.',
     tailwind:
-      '전역 CSS 진입점을 하나만 두고 앞 예제와 중복되는 CSS import를 제거합니다. 기본 초기화와 유틸리티 사이에 UI를 배치합니다. 너비는 Select 루트에, 테두리와 글자는 Select.Trigger의 className에 지정합니다. 패널은 테마와 방향을 상속합니다. 지역 변수는 같은 범위의 PortalProvider로 전달합니다.',
+      'Tailwind를 가져오기 전에 레이어 순서를 선언합니다. 기본 초기화와 유틸리티 사이에 UI를 배치합니다. 너비는 Select 루트에, 테두리와 글자는 Select.Trigger의 className에 지정합니다. 패널은 테마와 방향을 상속합니다. 지역 변수는 같은 범위의 PortalProvider로 전달합니다.',
     controls: '컨트롤 스타일',
     styling:
       '컨트롤이나 상위 요소에 변수를 지정합니다. Switch의 data-slot은 control, visual-control, rail, thumb, label입니다. 손잡이 이동 거리는 양쪽 여백을 제외합니다. Slider에는 숫자, Slider.Range에는 배열을 전달합니다. 트랙과 손잡이 변수는 공통입니다.',
@@ -142,7 +142,7 @@ export const translations = {
     colors:
       'React나 브라우저가 필요 없습니다. generateColorScale은 16진수 색상 10단계를 반환하며 6단계에 정규화한 기본색을 유지합니다. 팔레트는 oklch, hsl, hsv를 지원합니다. 의미별 색상과 CSS 변수는 Tokens에서 제공합니다.',
     themes:
-      '브라우저 렌더링 전에 initializeTheme으로 저장된 테마나 기본 테마를 복원하고 setTheme으로 전환합니다. data-virgo-theme은 프리셋을, data-theme은 밝기 모드를 설정합니다. 6개 테마 전체나 /soft.css 등 한 가지를 불러올 수 있습니다.',
+      '브라우저 렌더링 전에 initializeTheme으로 저장된 테마나 기본 테마를 복원하고 setTheme으로 전환합니다. data-virgo-theme은 프리셋을, data-theme은 밝기 모드를 설정합니다. 6개 테마 전체나 /soft.css 등 한 가지를 불러올 수 있습니다. loadThemeStyles(id)로 필요한 공식 테마를 불러온 뒤 전환하세요.',
     fonts:
       '필요한 글꼴 CSS로 @font-face를 선언하고 cssFamily를 font-family에 지정합니다. sansFonts와 monoFonts 메타데이터만으로는 글꼴이 로드되지 않습니다. 파일은 앱에서 제공합니다.',
     charts:

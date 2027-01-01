@@ -5,7 +5,7 @@ import { compile } from 'sass';
 
 const output = new URL('../dist/', import.meta.url);
 
-await mkdir(output, { recursive: true });
+await mkdir(new URL('presets/', output), { recursive: true });
 
 const options = { style: 'compressed' };
 const all = compile(fileURLToPath(new URL('../src/styles.scss', import.meta.url)), options).css;
@@ -17,4 +17,5 @@ for (const theme of ['virgo', 'minimal', 'soft', 'glass', 'retro', 'contrast']) 
   const css = compile(source, options).css;
 
   await writeFile(new URL(`${theme}.css`, output), css);
+  await writeFile(new URL(`presets/${theme}.js`, output), `import '../${theme}.css';\n`);
 }

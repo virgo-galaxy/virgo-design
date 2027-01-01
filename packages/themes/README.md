@@ -15,23 +15,30 @@ pnpm add @virgo-design/themes @virgo-design/tokens
 
 ```ts
 import '@virgo-design/tokens/styles.css';
-import '@virgo-design/themes/styles.css';
+import '@virgo-design/themes/virgo.css';
 import { initializeTheme, setTheme } from '@virgo-design/themes';
+import { loadThemeStyles } from '@virgo-design/themes/load-styles';
 
-initializeTheme({ defaultTheme: 'virgo' });
+const saved = initializeTheme({ defaultTheme: 'virgo' });
+if (saved !== 'virgo') await loadThemeStyles(saved);
 
-export function selectSoftTheme() {
+export async function selectSoftTheme() {
+  await loadThemeStyles('soft');
   setTheme('soft');
 }
 ```
 
 Call `initializeTheme` in the browser before rendering, and `setTheme` from your theme selector.
+Use `loadThemeStyles(id)` to fetch a preset without changing the active theme. It skips custom
+IDs and server environments. Handle a failed request before switching. A fixed preset only
+needs its own stylesheet. Styled UI imports already supply the shared token defaults.
 Initialization restores a saved theme or uses the configured default. Light/dark appearance is
 managed separately through the `data-theme` attribute on the theme scope.
 
 ## Package exports
 
 - `@virgo-design/themes`: theme runtime, registry, CSS generation and first-paint setup.
+- `/load-styles`: browser-only, on-demand loading with `loadThemeStyles`.
 - `/styles.css`: all six official themes.
 - `/<theme>.css`: one official theme, such as `/soft.css`.
 - Theme scopes use `data-virgo-theme` for the preset and `data-theme` for appearance.
