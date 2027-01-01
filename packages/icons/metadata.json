@@ -44,6 +44,28 @@
     "animated": false
   },
   {
+    "id": "app-window",
+    "family": "app-window",
+    "variant": "outline",
+    "category": "layout",
+    "tags": ["app", "application", "window", "titlebar", "desktop", "browser"],
+    "aliases": ["application-window"],
+    "status": "stable",
+    "description": "A chamfered application frame with two title bar controls.",
+    "animated": false
+  },
+  {
+    "id": "app-window-filled",
+    "family": "app-window",
+    "variant": "filled",
+    "category": "layout",
+    "tags": ["app", "application", "window", "titlebar", "desktop", "browser"],
+    "aliases": [],
+    "status": "stable",
+    "description": "The filled variant of the app-window family.",
+    "animated": false
+  },
+  {
     "id": "apple",
     "family": "apple",
     "variant": "filled",
@@ -196,6 +218,28 @@
     "status": "stable",
     "description": "The filled variant of the bot family.",
     "animated": true
+  },
+  {
+    "id": "box",
+    "family": "box",
+    "variant": "outline",
+    "category": "development",
+    "tags": ["box", "package", "cube", "module", "block"],
+    "aliases": ["cube", "package"],
+    "status": "stable",
+    "description": "An isometric package with three distinct faces.",
+    "animated": false
+  },
+  {
+    "id": "box-filled",
+    "family": "box",
+    "variant": "filled",
+    "category": "development",
+    "tags": ["box", "package", "cube", "module", "block"],
+    "aliases": [],
+    "status": "stable",
+    "description": "The filled variant of the box family.",
+    "animated": false
   },
   {
     "id": "briefcase",
@@ -415,6 +459,50 @@
     "aliases": [],
     "status": "stable",
     "description": "The filled variant of the circle-info family.",
+    "animated": false
+  },
+  {
+    "id": "circle-question",
+    "family": "circle-question",
+    "variant": "outline",
+    "category": "status",
+    "tags": ["question", "help", "faq", "support"],
+    "aliases": ["circle-question-mark", "help-circle"],
+    "status": "stable",
+    "description": "A circular help indicator with a question mark and a clipped dot.",
+    "animated": false
+  },
+  {
+    "id": "circle-question-filled",
+    "family": "circle-question",
+    "variant": "filled",
+    "category": "status",
+    "tags": ["question", "help", "faq", "support"],
+    "aliases": [],
+    "status": "stable",
+    "description": "The filled variant of the circle-question family.",
+    "animated": false
+  },
+  {
+    "id": "circle-user",
+    "family": "circle-user",
+    "variant": "outline",
+    "category": "people",
+    "tags": ["user", "account", "avatar", "profile", "person"],
+    "aliases": ["circle-user-round", "user-circle"],
+    "status": "stable",
+    "description": "A profile portrait in a circular frame.",
+    "animated": false
+  },
+  {
+    "id": "circle-user-filled",
+    "family": "circle-user",
+    "variant": "filled",
+    "category": "people",
+    "tags": ["user", "account", "avatar", "profile", "person"],
+    "aliases": [],
+    "status": "stable",
+    "description": "The filled variant of the circle-user family.",
     "animated": false
   },
   {
@@ -1005,8 +1093,8 @@
     "family": "layout",
     "variant": "outline",
     "category": "layout",
-    "tags": ["layout"],
-    "aliases": [],
+    "tags": ["layout", "panels", "topbar", "sidebar"],
+    "aliases": ["panels-top-left"],
     "status": "stable",
     "description": "Layout icon for layout interfaces.",
     "animated": false
@@ -1016,7 +1104,7 @@
     "family": "layout",
     "variant": "filled",
     "category": "layout",
-    "tags": ["layout"],
+    "tags": ["layout", "panels", "topbar", "sidebar"],
     "aliases": [],
     "status": "stable",
     "description": "The filled variant of the layout family.",
@@ -1130,6 +1218,28 @@
     "aliases": ["restore-window"],
     "status": "stable",
     "description": "An outlined window for expanding or restoring a minimized panel.",
+    "animated": false
+  },
+  {
+    "id": "message-circle",
+    "family": "message-circle",
+    "variant": "outline",
+    "category": "people",
+    "tags": ["message", "chat", "conversation", "comment", "reply", "bubble"],
+    "aliases": ["chat-circle"],
+    "status": "stable",
+    "description": "A round conversation bubble with a clipped tail.",
+    "animated": false
+  },
+  {
+    "id": "message-circle-filled",
+    "family": "message-circle",
+    "variant": "filled",
+    "category": "people",
+    "tags": ["message", "chat", "conversation", "comment", "reply", "bubble"],
+    "aliases": [],
+    "status": "stable",
+    "description": "The filled variant of the message-circle family.",
     "animated": false
   },
   {
@@ -1628,6 +1738,28 @@
     "animated": false
   },
   {
+    "id": "sliders",
+    "family": "sliders",
+    "variant": "outline",
+    "category": "system",
+    "tags": ["sliders", "settings", "controls", "adjust", "preferences", "tune"],
+    "aliases": ["settings-2", "sliders-horizontal"],
+    "status": "stable",
+    "description": "Two horizontal adjustment rails with round offset knobs.",
+    "animated": false
+  },
+  {
+    "id": "sliders-filled",
+    "family": "sliders",
+    "variant": "filled",
+    "category": "system",
+    "tags": ["sliders", "settings", "controls", "adjust", "preferences", "tune"],
+    "aliases": [],
+    "status": "stable",
+    "description": "The filled variant of the sliders family.",
+    "animated": false
+  },
+  {
     "id": "sort",
     "family": "sort",
     "variant": "outline",
@@ -1859,6 +1991,28 @@
     "animated": false
   },
   {
+    "id": "user-edit",
+    "family": "user-edit",
+    "variant": "outline",
+    "category": "people",
+    "tags": ["user", "edit", "profile", "account", "rename", "pencil"],
+    "aliases": ["user-round-pen", "user-pen"],
+    "status": "stable",
+    "description": "A profile with a diagonal pencil and a separate cap.",
+    "animated": false
+  },
+  {
+    "id": "user-edit-filled",
+    "family": "user-edit",
+    "variant": "filled",
+    "category": "people",
+    "tags": ["user", "edit", "profile", "account", "rename", "pencil"],
+    "aliases": [],
+    "status": "stable",
+    "description": "The filled variant of the user-edit family.",
+    "animated": false
+  },
+  {
     "id": "user-filled",
     "family": "user",
     "variant": "filled",
@@ -1944,6 +2098,28 @@
     "aliases": ["microsoft-windows"],
     "status": "stable",
     "description": "A solid four-pane Windows brand mark.",
+    "animated": false
+  },
+  {
+    "id": "wrench",
+    "family": "wrench",
+    "variant": "outline",
+    "category": "system",
+    "tags": ["wrench", "tools", "repair", "maintenance", "settings"],
+    "aliases": ["spanner"],
+    "status": "stable",
+    "description": "An open-ended wrench with a diagonal handle.",
+    "animated": false
+  },
+  {
+    "id": "wrench-filled",
+    "family": "wrench",
+    "variant": "filled",
+    "category": "system",
+    "tags": ["wrench", "tools", "repair", "maintenance", "settings"],
+    "aliases": [],
+    "status": "stable",
+    "description": "The filled variant of the wrench family.",
     "animated": false
   },
   {

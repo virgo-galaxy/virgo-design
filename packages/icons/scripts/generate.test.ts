@@ -14,6 +14,14 @@ describe('icons generator', () => {
       .sort();
 
     const regularFiles = [
+      'app-window.svg',
+      'box.svg',
+      'circle-question.svg',
+      'circle-user.svg',
+      'message-circle.svg',
+      'sliders.svg',
+      'user-edit.svg',
+      'wrench.svg',
       'camera.svg',
       'keyboard.svg',
       'audio-lines.svg',
@@ -140,7 +148,7 @@ describe('icons generator', () => {
       'x-twitter.svg',
     ];
     const filledFamilies =
-      'camera keyboard book-open compass shield-check message-square-text panel-top panel-left bell bot briefcase calendar circle-check circle-info circle-x clock cloud triangle-alert dashboard database file-text filter folder form gauge home layers layout widgets eye eye-closed lock unlock pin unpin mail mail-open microphone monitor monitor-plug network-neighborhood sun moon play pause stop palette receipt settings shapes shirt studio-tools trash user users'.split(
+      'app-window box circle-question circle-user message-circle sliders user-edit wrench camera keyboard book-open compass shield-check message-square-text panel-top panel-left bell bot briefcase calendar circle-check circle-info circle-x clock cloud triangle-alert dashboard database file-text filter folder form gauge home layers layout widgets eye eye-closed lock unlock pin unpin mail mail-open microphone monitor monitor-plug network-neighborhood sun moon play pause stop palette receipt settings shapes shirt studio-tools trash user users'.split(
         ' ',
       );
     expect(files).toEqual(

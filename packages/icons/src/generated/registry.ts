@@ -4,6 +4,8 @@ import { AlignCenterIcon } from './AlignCenterIcon.js';
 import { AlignLeftIcon } from './AlignLeftIcon.js';
 import { AlignRightIcon } from './AlignRightIcon.js';
 import { AppleIcon } from './AppleIcon.js';
+import { AppWindowFilledIcon } from './AppWindowFilledIcon.js';
+import { AppWindowIcon } from './AppWindowIcon.js';
 import { ArrowDownIcon } from './ArrowDownIcon.js';
 import { ArrowEnterIcon } from './ArrowEnterIcon.js';
 import { ArrowLeftIcon } from './ArrowLeftIcon.js';
@@ -17,6 +19,8 @@ import { BookOpenFilledIcon } from './BookOpenFilledIcon.js';
 import { BookOpenIcon } from './BookOpenIcon.js';
 import { BotFilledIcon } from './BotFilledIcon.js';
 import { BotIcon } from './BotIcon.js';
+import { BoxFilledIcon } from './BoxFilledIcon.js';
+import { BoxIcon } from './BoxIcon.js';
 import { BriefcaseFilledIcon } from './BriefcaseFilledIcon.js';
 import { BriefcaseIcon } from './BriefcaseIcon.js';
 import { CalendarFilledIcon } from './CalendarFilledIcon.js';
@@ -37,6 +41,10 @@ import { CircleCheckFilledIcon } from './CircleCheckFilledIcon.js';
 import { CircleCheckIcon } from './CircleCheckIcon.js';
 import { CircleInfoFilledIcon } from './CircleInfoFilledIcon.js';
 import { CircleInfoIcon } from './CircleInfoIcon.js';
+import { CircleQuestionFilledIcon } from './CircleQuestionFilledIcon.js';
+import { CircleQuestionIcon } from './CircleQuestionIcon.js';
+import { CircleUserFilledIcon } from './CircleUserFilledIcon.js';
+import { CircleUserIcon } from './CircleUserIcon.js';
 import { CircleXFilledIcon } from './CircleXFilledIcon.js';
 import { CircleXIcon } from './CircleXIcon.js';
 import { ClockFilledIcon } from './ClockFilledIcon.js';
@@ -102,6 +110,8 @@ import { MailIcon } from './MailIcon.js';
 import { MailOpenFilledIcon } from './MailOpenFilledIcon.js';
 import { MailOpenIcon } from './MailOpenIcon.js';
 import { MaximizeIcon } from './MaximizeIcon.js';
+import { MessageCircleFilledIcon } from './MessageCircleFilledIcon.js';
+import { MessageCircleIcon } from './MessageCircleIcon.js';
 import { MessageSquareTextFilledIcon } from './MessageSquareTextFilledIcon.js';
 import { MessageSquareTextIcon } from './MessageSquareTextIcon.js';
 import { MicrophoneFilledIcon } from './MicrophoneFilledIcon.js';
@@ -147,6 +157,8 @@ import { ShirtFilledIcon } from './ShirtFilledIcon.js';
 import { ShirtIcon } from './ShirtIcon.js';
 import { SidebarCollapseIcon } from './SidebarCollapseIcon.js';
 import { SidebarExpandIcon } from './SidebarExpandIcon.js';
+import { SlidersFilledIcon } from './SlidersFilledIcon.js';
+import { SlidersIcon } from './SlidersIcon.js';
 import { SortIcon } from './SortIcon.js';
 import { SparklesIcon } from './SparklesIcon.js';
 import { SplineIcon } from './SplineIcon.js';
@@ -167,6 +179,8 @@ import { UnlockIcon } from './UnlockIcon.js';
 import { UnpinFilledIcon } from './UnpinFilledIcon.js';
 import { UnpinIcon } from './UnpinIcon.js';
 import { UploadIcon } from './UploadIcon.js';
+import { UserEditFilledIcon } from './UserEditFilledIcon.js';
+import { UserEditIcon } from './UserEditIcon.js';
 import { UserFilledIcon } from './UserFilledIcon.js';
 import { UserIcon } from './UserIcon.js';
 import { UsersFilledIcon } from './UsersFilledIcon.js';
@@ -176,6 +190,8 @@ import { WidgetsFilledIcon } from './WidgetsFilledIcon.js';
 import { WidgetsIcon } from './WidgetsIcon.js';
 import { WindowMoveIcon } from './WindowMoveIcon.js';
 import { WindowsIcon } from './WindowsIcon.js';
+import { WrenchFilledIcon } from './WrenchFilledIcon.js';
+import { WrenchIcon } from './WrenchIcon.js';
 import { XTwitterIcon } from './XTwitterIcon.js';
 export const iconComponents = {
   ai: AiIcon,
@@ -183,6 +199,8 @@ export const iconComponents = {
   'align-left': AlignLeftIcon,
   'align-right': AlignRightIcon,
   apple: AppleIcon,
+  'app-window-filled': AppWindowFilledIcon,
+  'app-window': AppWindowIcon,
   'arrow-down': ArrowDownIcon,
   'arrow-enter': ArrowEnterIcon,
   'arrow-left': ArrowLeftIcon,
@@ -196,6 +214,8 @@ export const iconComponents = {
   'book-open': BookOpenIcon,
   'bot-filled': BotFilledIcon,
   bot: BotIcon,
+  'box-filled': BoxFilledIcon,
+  box: BoxIcon,
   'briefcase-filled': BriefcaseFilledIcon,
   briefcase: BriefcaseIcon,
   'calendar-filled': CalendarFilledIcon,
@@ -216,6 +236,10 @@ export const iconComponents = {
   'circle-check': CircleCheckIcon,
   'circle-info-filled': CircleInfoFilledIcon,
   'circle-info': CircleInfoIcon,
+  'circle-question-filled': CircleQuestionFilledIcon,
+  'circle-question': CircleQuestionIcon,
+  'circle-user-filled': CircleUserFilledIcon,
+  'circle-user': CircleUserIcon,
   'circle-x-filled': CircleXFilledIcon,
   'circle-x': CircleXIcon,
   'clock-filled': ClockFilledIcon,
@@ -281,6 +305,8 @@ export const iconComponents = {
   'mail-open-filled': MailOpenFilledIcon,
   'mail-open': MailOpenIcon,
   maximize: MaximizeIcon,
+  'message-circle-filled': MessageCircleFilledIcon,
+  'message-circle': MessageCircleIcon,
   'message-square-text-filled': MessageSquareTextFilledIcon,
   'message-square-text': MessageSquareTextIcon,
   'microphone-filled': MicrophoneFilledIcon,
@@ -326,6 +352,8 @@ export const iconComponents = {
   shirt: ShirtIcon,
   'sidebar-collapse': SidebarCollapseIcon,
   'sidebar-expand': SidebarExpandIcon,
+  'sliders-filled': SlidersFilledIcon,
+  sliders: SlidersIcon,
   sort: SortIcon,
   sparkles: SparklesIcon,
   spline: SplineIcon,
@@ -346,6 +374,8 @@ export const iconComponents = {
   'unpin-filled': UnpinFilledIcon,
   unpin: UnpinIcon,
   upload: UploadIcon,
+  'user-edit-filled': UserEditFilledIcon,
+  'user-edit': UserEditIcon,
   'user-filled': UserFilledIcon,
   user: UserIcon,
   'users-filled': UsersFilledIcon,
@@ -355,5 +385,7 @@ export const iconComponents = {
   widgets: WidgetsIcon,
   'window-move': WindowMoveIcon,
   windows: WindowsIcon,
+  'wrench-filled': WrenchFilledIcon,
+  wrench: WrenchIcon,
   'x-twitter': XTwitterIcon,
 } as const;

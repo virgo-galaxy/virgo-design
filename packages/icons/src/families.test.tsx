@@ -9,6 +9,14 @@ import { iconComponents } from './registry';
 import { iconComponentName, validateIconSvg } from './tooling';
 
 const dualFamilies = [
+  'app-window',
+  'box',
+  'circle-question',
+  'circle-user',
+  'message-circle',
+  'sliders',
+  'user-edit',
+  'wrench',
   'camera',
   'keyboard',
   'book-open',

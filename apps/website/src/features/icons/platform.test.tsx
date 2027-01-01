@@ -63,6 +63,15 @@ describe('Icons platform', () => {
   );
 
   it.each([
+    ['circle-question', '问号', 'circle-info'],
+    ['circle-user', '用户头像', 'user'],
+    ['user-edit', '编辑资料', 'user'],
+    ['message-circle', '聊天', 'message-square-text'],
+    ['box', '立方体', 'layers'],
+    ['app-window', '应用窗口', 'panel-top'],
+    ['sliders', '调节', 'settings'],
+    ['wrench', '扳手', 'settings'],
+    ['layout', 'panels-top-left', 'panel-top'],
     ['camera', '相机', 'microphone'],
     ['keyboard', '快捷键', 'arrow-enter'],
     ['audio-lines', '声波', 'microphone'],
