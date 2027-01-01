@@ -30,6 +30,9 @@ it.each(['en-US', 'zh-CN', 'zh-TW', 'ja-JP', 'ko-KR'] as const)(
         <SkillPage />
       </LocaleProvider>,
     );
+    const command = screen.getByRole('article').querySelector('pre.nsh[data-language="bash"]');
+    expect(command).toHaveAttribute('dir', 'ltr');
+    expect(command?.textContent).toBe(skillCommand);
     const prompt = screen.getByRole('blockquote').textContent;
     const [install, example] = screen.getAllByRole('button');
     await user.click(install!);

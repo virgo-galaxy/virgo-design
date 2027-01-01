@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { skillCommand, skillRepository } from '@/pages/home/model';
 import { useSourceCopy } from '@/shared/hooks/use-source-copy';
 import { ROUTE_PATHS } from '@/shared/routes/route-config';
+import { HighlightedCodeBlock } from '@/shared/ui/highlighted-code-block/HighlightedCodeBlock';
 import { SourceCopyButton } from '@/shared/ui/source-copy-button/SourceCopyButton';
 
 import styles from './skill-page.module.scss';
@@ -29,7 +30,11 @@ function CopyExample({
           : label;
   return (
     <div className={styles.example}>
-      {command ? <code dir="ltr">{value}</code> : <blockquote>{value}</blockquote>}
+      {command ? (
+        <HighlightedCodeBlock source={value} language="bash" dir="ltr" />
+      ) : (
+        <blockquote>{value}</blockquote>
+      )}
       <SourceCopyButton label={label} hint={hint} state={state} onCopy={copy} />
       <span role="status" className={styles.status}>
         {state !== 'idle' && hint}
