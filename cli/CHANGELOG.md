@@ -1,5 +1,11 @@
 # @virgo-design/create
 
+## 0.1.6
+
+### Patch Changes
+
+- 3afb7dc: Delay loading indicators by 360 ms in new Pro projects to avoid flashes during fast loads. Vite Pro templates also keep the current page visible during route transitions.
+
 ## 0.1.5
 
 ### Patch Changes
