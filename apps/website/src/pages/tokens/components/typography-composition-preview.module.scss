@@ -365,3 +365,20 @@
     text-align: left;
   }
 }
+
+.workspacePage {
+  display: grid;
+  gap: var(--vd-spacing-12);
+  max-width: 48rem;
+  margin-inline: auto;
+  padding: clamp(24px, 5vw, 56px) var(--vd-spacing-24);
+  overflow-wrap: anywhere;
+
+  > span {
+    color: var(--layout-secondary);
+  }
+
+  > h5 {
+    margin-top: var(--vd-spacing-12);
+  }
+}

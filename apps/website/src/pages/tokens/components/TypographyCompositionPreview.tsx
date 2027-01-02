@@ -214,6 +214,41 @@ export function TypographyCompositionPreview() {
         </article>
       </section>
 
+      <section className={styles.previewSection} aria-labelledby="workspace-preview-title">
+        <header className={styles.previewHeader}>
+          <TypeSample
+            as="h3"
+            id="workspace-preview-title"
+            recipe={typography.ui.title.medium}
+            role="semantic-section-title"
+          >
+            {t('tokens.typography.semanticTypography.workspace.title')}
+          </TypeSample>
+          <TypeSample as="p" recipe={typography.ui.body.small} role="semantic-description">
+            {t('tokens.typography.semanticTypography.workspace.description')}
+          </TypeSample>
+        </header>
+        <article className={styles.documentPreview}>
+          <div className={styles.workspacePage}>
+            <TypeSample as="span" recipe={typography.workspace.caption} role="workspace-caption">
+              {t('tokens.typography.compositionPreview.workspace.caption')}
+            </TypeSample>
+            <TypeSample as="h4" recipe={typography.workspace.title} role="workspace-title">
+              {t('tokens.typography.compositionPreview.workspace.title')}
+            </TypeSample>
+            <TypeSample as="p" recipe={typography.workspace.body} role="workspace-body">
+              {t('tokens.typography.compositionPreview.workspace.intro')}
+            </TypeSample>
+            <TypeSample as="h5" recipe={typography.workspace.heading[1]} role="workspace-heading-1">
+              {t('tokens.typography.compositionPreview.workspace.heading')}
+            </TypeSample>
+            <TypeSample as="p" recipe={typography.workspace.body} role="workspace-body">
+              {t('tokens.typography.compositionPreview.workspace.body')}
+            </TypeSample>
+          </div>
+        </article>
+      </section>
+
       <section className={styles.previewSection} aria-labelledby="ui-preview-title">
         <header className={styles.previewHeader}>
           <div>

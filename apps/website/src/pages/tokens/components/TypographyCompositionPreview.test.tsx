@@ -50,6 +50,14 @@ describe('TypographyCompositionPreview', () => {
     expectRecipe(container, 'document-caption', fontSize[12], fontWeight[400], lineHeight[3]);
   });
 
+  it('shows the in-app document scale independently of editorial titles', () => {
+    const { container } = render(<TypographyCompositionPreview />);
+    expectRecipe(container, 'workspace-title', fontSize[36], fontWeight[700], lineHeight[2]);
+    expectRecipe(container, 'workspace-heading-1', fontSize[28], fontWeight[600], lineHeight[2]);
+    expectRecipe(container, 'workspace-body', fontSize[16], fontWeight[400], lineHeight[4]);
+    expectRecipe(container, 'workspace-caption', fontSize[13], fontWeight[400], lineHeight[3]);
+  });
+
   it('resolves every UI role from official Semantic Typography', () => {
     const { container } = render(<TypographyCompositionPreview />);
 

@@ -26,6 +26,7 @@ const internalExportNames = [
   'documentBodyTypography',
   'documentCaptionTypography',
   'documentTypography',
+  'workspaceTypography',
   'uiDisplayTypography',
   'uiTitleTypography',
   'uiBodyTypography',
@@ -80,15 +81,13 @@ const expectedUiTypography = {
 
 function flattenTypographyTokens() {
   return [
-    ...Object.values(typography.document.title),
-    ...Object.values(typography.document.heading),
-    ...Object.values(typography.document.body),
-    typography.document.caption,
-    ...Object.values(typography.ui.display),
-    ...Object.values(typography.ui.title),
-    ...Object.values(typography.ui.body),
-    ...Object.values(typography.ui.label),
-    typography.ui.meta,
+    typography.workspace.title,
+    ...Object.values(typography.workspace.heading),
+    typography.workspace.body,
+    typography.workspace.caption,
+    ...Object.values(typography.code),
+    ...documentTypographyTokens(),
+    ...uiTypographyTokens(),
   ];
 }
 
@@ -126,12 +125,32 @@ describe('Semantic Typography', () => {
     expectTypeOf<RootResolvedTypographyStyle>().toEqualTypeOf<SubpathResolvedTypographyStyle>();
   });
 
-  it('exports all 24 approved role references from the canonical typography object', () => {
+  it('exports document, workspace, UI and code role references from the canonical typography object', () => {
     expect(typography.document).toEqual(expectedDocumentTypography);
     expect(typography.ui).toEqual(expectedUiTypography);
     expect(documentTypographyTokens()).toHaveLength(12);
     expect(uiTypographyTokens()).toHaveLength(12);
-    expect(flattenTypographyTokens()).toHaveLength(24);
+    expect(flattenTypographyTokens()).toHaveLength(35);
+  });
+
+  it('keeps workspace title, headings, body and caption on the in-app document scale', () => {
+    const { title, heading, body, caption } = typography.workspace;
+    expect(
+      [title, ...Object.values(heading), body, caption].map((role) => {
+        const style = resolveTypography(role);
+        return [style.fontSize, style.fontWeight, style.lineHeight];
+      }),
+    ).toEqual([
+      ['36px', 700, 1.25],
+      ['28px', 600, 1.25],
+      ['24px', 600, 1.25],
+      ['20px', 600, 1.4],
+      ['18px', 600, 1.4],
+      ['16px', 600, 1.4],
+      ['14px', 600, 1.4],
+      ['16px', 400, 1.6],
+      ['13px', 400, 1.4],
+    ]);
   });
 
   it('uses the final medium, meta, and caption names without legacy aliases', () => {
@@ -166,6 +185,10 @@ describe('Semantic Typography', () => {
     ['ja', internationalSans.ja.family],
     ['ko', internationalSans.ko.family],
   ])('resolves the sans stack for %s', (locale, expectedFamily) => {
+    const { title, heading, body, caption } = typography.workspace;
+    for (const role of [title, ...Object.values(heading), body, caption]) {
+      expect(resolveTypography(role, locale).fontFamily).toBe(expectedFamily);
+    }
     expect(resolveTypography(typography.document.body.medium, locale)).toEqual({
       fontFamily: expectedFamily,
       fontSize: fontSize[14],

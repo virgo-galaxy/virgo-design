@@ -139,6 +139,10 @@ export const tokensEnUS = {
       title: 'Document and UI semantic typography',
       description:
         'Formal Document and UI roles reference Typography Foundation values without duplicating the Foundation scale.',
+      workspace: {
+        title: 'Workspace documents',
+        description: 'Use the same type scale for editing and reading notes inside an app.',
+      },
       code: {
         title: 'Code Typography',
         description:
@@ -166,6 +170,14 @@ export const tokensEnUS = {
       title: 'Typography in context',
       description:
         'Evaluate hierarchy, density, and reading rhythm in realistic document and product interface compositions.',
+      workspace: {
+        caption: 'Home Lab · Field notes 01',
+        title: 'What happens during a context switch?',
+        intro:
+          'Two tasks are ready to run on one core. The first yields. How does the second pick up where it left off?',
+        heading: 'Saving a place',
+        body: 'The kernel saves the registers it needs to restore later. When the task runs again, it resumes with its own stack.',
+      },
       document: {
         eyebrow: 'Document preview',
         title: 'Editorial hierarchy',

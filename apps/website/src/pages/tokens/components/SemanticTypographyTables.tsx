@@ -133,6 +133,21 @@ export function SemanticTypographyTables() {
         rows={documentRows}
       />
       <TypographyTable
+        title={t('tokens.typography.semanticTypography.workspace.title')}
+        description={t('tokens.typography.semanticTypography.workspace.description')}
+        locale={locale}
+        rows={[
+          { group: 'title', label: 'workspace.title', recipe: typography.workspace.title },
+          ...Object.entries(typography.workspace.heading).map(([level, recipe]) => ({
+            group: 'heading',
+            label: 'workspace.heading.' + level,
+            recipe,
+          })),
+          { group: 'body', label: 'workspace.body', recipe: typography.workspace.body },
+          { group: 'caption', label: 'workspace.caption', recipe: typography.workspace.caption },
+        ]}
+      />
+      <TypographyTable
         title={t('tokens.typography.semanticTypography.ui.title')}
         description={t('tokens.typography.semanticTypography.ui.description')}
         locale={locale}

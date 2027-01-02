@@ -33,6 +33,26 @@ Import token styles once in the application's global entry. JavaScript imports d
 `tokenVars` contains CSS variable references; `getDefaultThemeTokens()` provides light and dark
 declarations for custom theme authors.
 
+## Document typography
+
+Use `typography.workspace` for in-app notes and documents. Apply the same roles in the editor
+and reader to preserve line breaks. The page title is independent of the six heading levels.
+Use `typography.document` for editorial pages with larger display titles.
+
+```ts
+import { resolveTypography, typography } from '@virgo-design/tokens/semantic/typography';
+
+const { title, heading, body, caption } = typography.workspace;
+const pageTitle = resolveTypography(title, 'en-US');
+const sectionTitle = resolveTypography(heading[1], 'en-US');
+const paragraph = resolveTypography(body, 'en-US');
+const byline = resolveTypography(caption, 'en-US');
+```
+
+The CSS equivalents use the `--vd-typography-workspace-` prefix. For example,
+`--vd-typography-workspace-heading-1-font-size` sizes a first-level heading. Set the root
+`lang` attribute to select the locale's sans-serif font stack.
+
 ## Package exports
 
 - `@virgo-design/tokens`: typed values, CSS references, the catalog and validation APIs.

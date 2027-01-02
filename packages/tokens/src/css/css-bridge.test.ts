@@ -116,7 +116,7 @@ describe('CSS Style Bridge', () => {
   it('generates every official Semantic Typography role from the formal typography API', () => {
     const roles = typographyRoleNames(typography);
 
-    expect(roles).toHaveLength(26);
+    expect(roles).toHaveLength(35);
 
     for (const role of roles) {
       expect(semanticTypographyCss).toContain(`--vd-typography-${role}-font-family:`);

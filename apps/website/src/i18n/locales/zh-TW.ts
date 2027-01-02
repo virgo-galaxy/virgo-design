@@ -779,6 +779,10 @@ export const messages = {
         eyebrow: '語義排版',
         title: '文件與介面語義排版',
         description: '正式的文件與介面角色引用排版基礎值，不重複展示基礎尺度。',
+        workspace: {
+          title: '工作區文件',
+          description: '適用於應用程式內的筆記與協作文件，編輯和閱讀共用同一套排版。',
+        },
         code: {
           title: '程式碼排版',
           description: '程式碼正文與說明的等寬角色；未指定時保持字距繼承。',
@@ -804,6 +808,14 @@ export const messages = {
         eyebrow: '組合預覽',
         title: '真實排版場景',
         description: '在連續文件與真實產品介面中驗證排版層級、密度與閱讀節奏。',
+        workspace: {
+          caption: '家庭實驗室 · 實驗筆記 01',
+          title: '切換執行環境時，發生了什麼？',
+          intro:
+            '兩個工作在同一個核心上等待執行。第一個工作讓出 CPU 後，第二個工作如何從上次暫停的地方繼續？',
+          heading: '記住暫停的位置',
+          body: '核心會先儲存恢復執行所需的暫存器。等這個工作再次執行時，它會重新使用自己的堆疊。',
+        },
         document: {
           eyebrow: '文件預覽',
           title: '文件層級',

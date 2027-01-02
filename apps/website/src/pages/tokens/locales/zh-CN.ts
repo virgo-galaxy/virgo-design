@@ -140,6 +140,10 @@ export const tokensZhCN = {
       eyebrow: '语义排版',
       title: '文档与界面语义排版',
       description: '正式的文档与界面角色引用排版基础值，不重复展示基础尺度。',
+      workspace: {
+        title: '工作区文档',
+        description: '适用于应用内的笔记与协作文档，编辑和阅读共用同一套排版。',
+      },
       code: { title: '代码排版', description: '代码正文与说明的等宽角色；未指定时保持字距继承。' },
       columns: {
         letterSpacing: '字距',
@@ -162,6 +166,14 @@ export const tokensZhCN = {
       eyebrow: '组合预览',
       title: '真实排版场景',
       description: '在连续文档与真实产品界面中验证排版层级、密度与阅读节奏。',
+      workspace: {
+        caption: '家庭实验室 · 实验笔记 01',
+        title: '一次上下文切换，发生了什么？',
+        intro:
+          '两个任务在同一个核心上等待运行。第一个任务让出 CPU 后，第二个任务如何从上次暂停的地方继续？',
+        heading: '记住暂停的位置',
+        body: '内核先保存恢复执行所需的寄存器。等这个任务再次运行时，它会重新使用自己的栈。',
+      },
       document: {
         eyebrow: '文档预览',
         title: '文档层级',

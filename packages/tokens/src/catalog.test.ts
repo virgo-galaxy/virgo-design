@@ -47,8 +47,8 @@ describe('theme declaration validation', () => {
     expect(result.missingOptionalRoles).toEqual({ light: [], dark: [] });
     expect(result.completeness).toEqual({
       required: { implemented: 200, total: 200, percentage: 100 },
-      optional: { implemented: 708, total: 708, percentage: 100 },
-      overall: { implemented: 908, total: 908, percentage: 100 },
+      optional: { implemented: 798, total: 798, percentage: 100 },
+      overall: { implemented: 998, total: 998, percentage: 100 },
     });
     expect(validateThemeContract({ contractVersion: 2, tokens }).valid).toBe(false);
   });
@@ -89,8 +89,8 @@ describe('theme declaration validation', () => {
     });
     expect(result.completeness).toEqual({
       required: { implemented: 200, total: 200, percentage: 100 },
-      optional: { implemented: 0, total: 708, percentage: 0 },
-      overall: { implemented: 200, total: 908, percentage: 22.03 },
+      optional: { implemented: 0, total: 798, percentage: 0 },
+      overall: { implemented: 200, total: 998, percentage: 20.04 },
     });
   });
   it('counts asymmetric optional declarations without counting unknown roles', () => {
@@ -115,7 +115,7 @@ describe('theme declaration validation', () => {
     expect(result.unknownRoles.light).toEqual(['--vd-chrome-background']);
     expect(result.missingOptionalRoles.light).toEqual(optionalThemeRoles.slice(2));
     expect(result.missingOptionalRoles.dark).toEqual(optionalThemeRoles.slice(3));
-    expect(result.completeness.optional).toEqual({ implemented: 5, total: 708, percentage: 0.71 });
+    expect(result.completeness.optional).toEqual({ implemented: 5, total: 798, percentage: 0.63 });
     const unknown = validateThemeContract({
       contractVersion: 1,
       tokens: {
@@ -140,7 +140,7 @@ describe('theme declaration validation', () => {
     expect(result.valid).toBe(false);
     expect(result.missingOptionalRoles.light).toEqual([]);
     expect(result.invalidValues.light).toEqual([name]);
-    expect(result.completeness.optional.implemented).toBe(707);
+    expect(result.completeness.optional.implemented).toBe(797);
   });
 });
 
