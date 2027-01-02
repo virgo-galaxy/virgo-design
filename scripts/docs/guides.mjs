@@ -25,6 +25,8 @@ export const translations = {
       'React 18 及以上版本可用。单色 SVG 继承 currentColor，尺寸由调用方控制。从 `@virgo-design/icons/languages` 导入保留原色的 TypeScriptIcon 等组件，或使用 languageIconUrls 在语言菜单中显示图标。装饰图标默认隐藏。独立的有意义图标需提供 role="img" 和可访问名称。纯图标按钮应给按钮命名。目录支持五种语言混合检索，开发工具、品牌资源与完整注册表有独立入口。',
     tokens:
       '基础值、语义角色和组件令牌构成主题契约。全局引入一次样式，JavaScript 导入不会加载 CSS。用 tokenVars 引用变量，用 validateThemeContract 检查自定义主题。',
+    workspaceTypography:
+      '应用内笔记使用 `typography.workspace`，编辑和阅读共用标题、六级小标题、正文与说明文字。长文页面可用 `typography.document`。CSS 中的一级标题字号对应 `--vd-typography-workspace-heading-1-font-size`。在根元素设置 `lang` 以选择字体。',
     colors:
       '无需 React 或浏览器。generateColorScale 返回十级十六进制色阶，第六级保留标准化后的基色。调色板支持 oklch、hsl 和 hsv。语义角色与 CSS 变量由 Tokens 提供。',
     themes:
@@ -63,6 +65,8 @@ export const translations = {
       '支援 React 18 以上版本。單色 SVG 繼承 currentColor，大小由使用者設定。從 `@virgo-design/icons/languages` 匯入保留原色的 TypeScriptIcon 等元件，或使用 languageIconUrls 在語言選單中顯示圖示。裝飾圖示預設隱藏。具有意義的獨立圖示需提供 role="img" 和無障礙名稱。純圖示按鈕應為按鈕命名。目錄支援五種語言混合搜尋，開發工具、品牌資源與完整登錄表有獨立入口。',
     tokens:
       '基礎值、語意角色和元件權杖構成佈景主題契約。全域匯入一次樣式，JavaScript 不會自動載入 CSS。使用 tokenVars 參照變數，以 validateThemeContract 檢查自訂佈景主題。',
+    workspaceTypography:
+      '應用程式內的筆記使用 `typography.workspace`，編輯與閱讀共用標題、六層章節標題、內文與說明文字。長文頁面可用 `typography.document`。CSS 中的第一層標題字級對應 `--vd-typography-workspace-heading-1-font-size`。在根元素設定 `lang` 來選擇字型。',
     colors:
       '無須 React 或瀏覽器。generateColorScale 會傳回十級十六進位色階，第六級保留正規化的基色。調色盤支援 oklch、hsl 與 hsv。語意角色與 CSS 變數由 Tokens 提供。',
     themes:
@@ -101,6 +105,8 @@ export const translations = {
       'React 18 以降で利用できます。単色の SVG は currentColor を継承し、サイズを指定できます。元の色を保つ TypeScriptIcon などは `@virgo-design/icons/languages` から読み込みます。言語メニューには languageIconUrls も使えます。装飾アイコンは読み上げ対象外です。単独で意味を持つ場合は role="img" と名前を付け、アイコンだけのボタンではボタンに名前を付けます。カタログでは 5 言語を混在させて検索できます。ツール、ブランド素材、全件レジストリには個別の入口があります。',
     tokens:
       '基礎値、意味別の役割、コンポーネントトークンがテーマの仕様を定めます。CSS はグローバルで一度読み込みます。JavaScript の import だけでは読み込まれません。tokenVars で変数を参照し、validateThemeContract で独自テーマを検証します。',
+    workspaceTypography:
+      'アプリ内のメモでは `typography.workspace` を使い、編集時と閲覧時でタイトル、6 段階の見出し、本文、キャプションを揃えます。長文の記事には `typography.document` を使えます。CSS の見出し 1 のサイズは `--vd-typography-workspace-heading-1-font-size` です。ルート要素の `lang` でフォントを選択します。',
     colors:
       'React やブラウザーは不要です。generateColorScale は 16 進数で 10 段階の色を返し、6 番目に正規化した基準色を保持します。パレットは oklch、hsl、hsv に対応します。意味別の色と CSS 変数は Tokens が提供します。',
     themes:
@@ -139,6 +145,8 @@ export const translations = {
       'React 18 이상에서 단색 SVG는 currentColor를 상속하며 크기를 지정할 수 있습니다. `@virgo-design/icons/languages`에서 원래 색상을 유지하는 TypeScriptIcon 등의 컴포넌트를 가져오세요. 언어 메뉴에는 languageIconUrls도 쓸 수 있습니다. 장식 아이콘은 보조 기술에서 숨깁니다. 단독으로 의미를 전달하면 role="img"와 접근 가능한 이름을 지정합니다. 아이콘 버튼에는 버튼 이름을 지정합니다. 카탈로그에서 5개 언어를 섞어 검색할 수 있습니다. 도구와 브랜드 자료, 전체 레지스트리는 별도 경로를 사용합니다.',
     tokens:
       '기본값, 의미별 역할, 컴포넌트 토큰이 테마 규약을 구성합니다. JavaScript만 가져오면 CSS가 로드되지 않으므로 전역 스타일을 한 번 불러옵니다. tokenVars로 변수를 참조하고 validateThemeContract로 사용자 테마를 확인합니다.',
+    workspaceTypography:
+      '앱 내 메모에는 `typography.workspace`를 사용해 편집과 읽기에서 제목, 여섯 단계의 소제목, 본문, 설명의 서식을 통일합니다. 긴 글에는 `typography.document`를 사용할 수 있습니다. CSS에서 1단계 소제목 크기는 `--vd-typography-workspace-heading-1-font-size`입니다. 루트 요소의 `lang`으로 글꼴을 선택합니다.',
     colors:
       'React나 브라우저가 필요 없습니다. generateColorScale은 16진수 색상 10단계를 반환하며 6단계에 정규화한 기본색을 유지합니다. 팔레트는 oklch, hsl, hsv를 지원합니다. 의미별 색상과 CSS 변수는 Tokens에서 제공합니다.',
     themes:
@@ -173,14 +181,15 @@ export function packageGuide({ slug, guide, exports }, locale) {
   assert(t?.[slug], 'Missing guide for ' + slug + ' in ' + locale);
   // Keep commands, public identifiers and compilable code in the package README.
   const snippets = guide.match(/```[^\n]*\n[\s\S]*?```/g) ?? [];
-  const extra = slug === 'ui' || slug === 'create';
-  assert.equal(snippets.length, extra ? 6 : 2, 'Check localized examples for ' + slug);
+  const exampleCount = { ui: 6, create: 6, tokens: 3 }[slug] ?? 2;
+  assert.equal(snippets.length, exampleCount, 'Check localized examples for ' + slug);
   const [install, example, third, fourth, fifth, sixth] = snippets;
   const sections = [t[slug], '## ' + t.install];
   if (slug === 'create') sections.push(t.cli);
   sections.push(install, '## ' + t.usage);
   if (slug === 'create') sections.push(t.templates);
   sections.push(example);
+  if (slug === 'tokens') sections.push(t.workspaceTypography, third);
   if (slug === 'ui') {
     sections.push(
       '## Tailwind CSS v4',
