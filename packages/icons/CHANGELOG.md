@@ -1,5 +1,11 @@
 # @virgo-design/icons
 
+## 0.1.7
+
+### Patch Changes
+
+- ec0c246: Add language and file format icons with their original colors, plus code toolbar and document density controls.
+
 ## 0.1.6
 
 ### Patch Changes
