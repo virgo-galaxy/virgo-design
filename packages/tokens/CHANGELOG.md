@@ -1,5 +1,11 @@
 # @virgo-design/tokens
 
+## 0.1.5
+
+### Patch Changes
+
+- bd7fa65: Add workspace typography for in-app documents, including title, six heading levels, body and caption roles, plus 18px and 36px foundation sizes. Existing document and UI roles are unchanged.
+
 ## 0.1.4
 
 ### Patch Changes
