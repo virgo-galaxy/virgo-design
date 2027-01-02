@@ -41,6 +41,12 @@
       "default": "./dist/artwork.js"
     },
     "./artwork/*": "./artwork/*",
+    "./languages": {
+      "types": "./dist/languages.d.ts",
+      "import": "./dist/languages.js",
+      "default": "./dist/languages.js"
+    },
+    "./languages/*": "./artwork/languages/*",
     "./tooling": {
       "types": "./dist/tooling.d.ts",
       "import": "./dist/tooling.js",
@@ -63,10 +69,10 @@
   },
   "scripts": {
     "clean": "node ./scripts/clean.mjs",
-    "generate": "node ./scripts/generate.ts && node ./scripts/generate-brands.mjs && node ./scripts/generate-artwork.mjs",
+    "generate": "node ./scripts/generate.ts && node ./scripts/generate-brands.mjs && node ./scripts/generate-artwork.mjs && node ./scripts/generate-languages.ts",
     "build": "pnpm run clean && pnpm run generate && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "check": "node ./scripts/generate.ts --check && node ./scripts/generate-brands.mjs --check && node ./scripts/generate-artwork.mjs --check",
+    "check": "node ./scripts/generate.ts --check && node ./scripts/generate-brands.mjs --check && node ./scripts/generate-artwork.mjs --check && node ./scripts/generate-languages.ts --check",
     "prepack": "node ../../scripts/docs/package.mjs"
   },
   "description": "React icons, SVG assets and icon tooling for Virgo Design.",

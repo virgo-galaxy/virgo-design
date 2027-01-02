@@ -6,7 +6,7 @@ import { join, resolve } from 'node:path';
 import { build } from 'vite';
 import { expect, it } from 'vitest';
 
-it.each(['PlusIcon', 'CheckIcon'])(
+it.each(['PlusIcon', 'CheckIcon', 'TypeScriptIcon'])(
   'bundles %s without other icons, assets, or the full registry',
   async (name) => {
     const root = await mkdtemp(join(tmpdir(), 'virgo-icon-bundle-'));
@@ -14,7 +14,7 @@ it.each(['PlusIcon', 'CheckIcon'])(
       const entry = join(root, 'entry.ts');
       await writeFile(
         entry,
-        `export { ${name} } from ${JSON.stringify(resolve('packages/icons/src/index.ts'))};`,
+        `export { ${name} } from ${JSON.stringify(resolve('packages/icons/src', name === 'TypeScriptIcon' ? 'languages.ts' : 'index.ts'))};`,
       );
       const result = await build({
         configFile: false,
@@ -36,7 +36,10 @@ it.each(['PlusIcon', 'CheckIcon'])(
       expect(code).not.toMatch(
         /SettingsIcon|DownloadIcon|iconManifest|iconComponents|iconSvgSources/,
       );
-      if (name === 'PlusIcon') {
+      if (name === 'TypeScriptIcon') {
+        expect(code).not.toMatch(/RustIcon|PythonIcon|languageIconManifest|languageIconUrls/);
+        expect(code.length).toBeLessThan(4500);
+      } else if (name === 'PlusIcon') {
         expect(code).not.toContain('AnimatedPaths');
         expect(code.length).toBeLessThan(2500);
       } else {

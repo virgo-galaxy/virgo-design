@@ -17,6 +17,22 @@ const categories = {
   people: ['用户', '使用者', 'ユーザー', '사용자', 'users'],
   development: ['开发', '開發', '개발'],
   design: ['设计', '設計', 'デザイン', '디자인'],
+  languages: [
+    'languages and formats',
+    '语言与格式',
+    '语言',
+    '编程语言',
+    '文件格式',
+    '語言與格式',
+    '程式語言',
+    '檔案格式',
+    '言語と形式',
+    'プログラミング言語',
+    'ファイル形式',
+    '언어 및 형식',
+    '프로그래밍 언어',
+    '파일 형식',
+  ],
   brands: ['品牌', 'ブランド', '브랜드'],
 } satisfies Record<IconCategory, readonly string[]>;
 

@@ -75,6 +75,36 @@ const relatedGroups: readonly (readonly IconFamily[])[] = [
   ['file-text', 'edit'],
   ['file-text', 'folder'],
 
+  // Document layout and code controls
+  ['density-default', 'density-relaxed', 'density-compact'],
+  ['density-default', 'type', 'book-open'],
+  ['copy-left', 'copy'],
+  ['copy-left', 'code', 'check'],
+  ['wrap-text', 'no-wrap'],
+  ['line-numbers', 'line-numbers-off'],
+  ['wrap-text', 'no-wrap', 'line-numbers', 'line-numbers-off', 'code'],
+
+  // Languages and formats that commonly share a toolchain or purpose
+  ['typescript', 'javascript', 'json'],
+  ['typescript', 'javascript', 'vue', 'svelte'],
+  ['html', 'css', 'javascript'],
+  ['css', 'less', 'scss'],
+  ['html', 'xml', 'svg', 'markdown'],
+  ['json', 'yaml', 'toml', 'ini', 'dotenv'],
+  ['graphql', 'sql', 'json', 'protobuf'],
+  ['c', 'cpp', 'assembly', 'zig', 'rust'],
+  ['csharp', 'cpp', 'c'],
+  ['java', 'kotlin', 'scala'],
+  ['swift', 'kotlin', 'dart', 'flutter'],
+  ['dart', 'flutter'],
+  ['bat', 'powershell', 'bash'],
+  ['awk', 'perl', 'bash'],
+  ['python', 'r', 'sql'],
+  ['python', 'ruby', 'php', 'perl', 'lua'],
+  ['docker', 'makefile', 'bash', 'yaml'],
+  ['go', 'rust', 'protobuf'],
+  ['diff', 'code', 'github'],
+
   // People, messages, and status
   ['user', 'users', 'gender-female', 'gender-male'],
   ['gender-female', 'gender-male'],

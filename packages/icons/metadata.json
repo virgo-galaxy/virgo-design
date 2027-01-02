@@ -627,6 +627,17 @@
     "animated": true
   },
   {
+    "id": "copy-left",
+    "family": "copy-left",
+    "variant": "outline",
+    "category": "actions",
+    "tags": ["copy", "copy code", "clipboard", "duplicate", "front left"],
+    "aliases": [],
+    "status": "stable",
+    "description": "Two overlapping rounded sheets with the front sheet at the lower left.",
+    "animated": false
+  },
+  {
     "id": "cursor-arrow",
     "family": "cursor-arrow",
     "variant": "outline",
@@ -690,6 +701,39 @@
     "aliases": [],
     "status": "stable",
     "description": "The filled variant of the database family.",
+    "animated": false
+  },
+  {
+    "id": "density-compact",
+    "family": "density-compact",
+    "variant": "outline",
+    "category": "layout",
+    "tags": ["density", "compact", "tight", "spacing", "typography", "document"],
+    "aliases": [],
+    "status": "stable",
+    "description": "Five closely spaced lines of text.",
+    "animated": false
+  },
+  {
+    "id": "density-default",
+    "family": "density-default",
+    "variant": "outline",
+    "category": "layout",
+    "tags": ["density", "default", "standard", "spacing", "typography", "document"],
+    "aliases": [],
+    "status": "stable",
+    "description": "Four lines at the standard document spacing.",
+    "animated": false
+  },
+  {
+    "id": "density-relaxed",
+    "family": "density-relaxed",
+    "variant": "outline",
+    "category": "layout",
+    "tags": ["density", "relaxed", "comfortable", "spacing", "typography", "document"],
+    "aliases": [],
+    "status": "stable",
+    "description": "Three widely spaced lines of text.",
     "animated": false
   },
   {
@@ -1111,6 +1155,28 @@
     "animated": false
   },
   {
+    "id": "line-numbers",
+    "family": "line-numbers",
+    "variant": "outline",
+    "category": "development",
+    "tags": ["line numbers", "numbered", "gutter", "code editor", "show lines"],
+    "aliases": [],
+    "status": "stable",
+    "description": "Two numbered lines with a code gutter.",
+    "animated": false
+  },
+  {
+    "id": "line-numbers-off",
+    "family": "line-numbers-off",
+    "variant": "outline",
+    "category": "development",
+    "tags": ["line numbers off", "unnumbered", "gutter", "code editor", "hide lines"],
+    "aliases": [],
+    "status": "stable",
+    "description": "An empty gutter beside the same lines of code.",
+    "animated": false
+  },
+  {
     "id": "link",
     "family": "link",
     "variant": "outline",
@@ -1394,6 +1460,17 @@
     "aliases": [],
     "status": "stable",
     "description": "The filled variant of the network-neighborhood family.",
+    "animated": false
+  },
+  {
+    "id": "no-wrap",
+    "family": "no-wrap",
+    "variant": "outline",
+    "category": "development",
+    "tags": ["no wrap", "nowrap", "unwrapped", "horizontal scroll", "code editor"],
+    "aliases": [],
+    "status": "stable",
+    "description": "An arrow crosses a broken margin to show an unwrapped line.",
     "animated": false
   },
   {
@@ -2098,6 +2175,17 @@
     "aliases": ["microsoft-windows"],
     "status": "stable",
     "description": "A solid four-pane Windows brand mark.",
+    "animated": false
+  },
+  {
+    "id": "wrap-text",
+    "family": "wrap-text",
+    "variant": "outline",
+    "category": "development",
+    "tags": ["wrap text", "soft wrap", "word wrap", "code editor", "return"],
+    "aliases": [],
+    "status": "stable",
+    "description": "A line turns back at the right margin to show soft wrapping.",
     "animated": false
   },
   {

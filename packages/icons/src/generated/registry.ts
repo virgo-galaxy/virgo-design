@@ -56,12 +56,16 @@ import { CodeIcon } from './CodeIcon.js';
 import { CompassFilledIcon } from './CompassFilledIcon.js';
 import { CompassIcon } from './CompassIcon.js';
 import { CopyIcon } from './CopyIcon.js';
+import { CopyLeftIcon } from './CopyLeftIcon.js';
 import { CursorArrowIcon } from './CursorArrowIcon.js';
 import { CybertruckIcon } from './CybertruckIcon.js';
 import { DashboardFilledIcon } from './DashboardFilledIcon.js';
 import { DashboardIcon } from './DashboardIcon.js';
 import { DatabaseFilledIcon } from './DatabaseFilledIcon.js';
 import { DatabaseIcon } from './DatabaseIcon.js';
+import { DensityCompactIcon } from './DensityCompactIcon.js';
+import { DensityDefaultIcon } from './DensityDefaultIcon.js';
+import { DensityRelaxedIcon } from './DensityRelaxedIcon.js';
 import { DownloadIcon } from './DownloadIcon.js';
 import { EditIcon } from './EditIcon.js';
 import { EllipsisIcon } from './EllipsisIcon.js';
@@ -100,6 +104,8 @@ import { LayersFilledIcon } from './LayersFilledIcon.js';
 import { LayersIcon } from './LayersIcon.js';
 import { LayoutFilledIcon } from './LayoutFilledIcon.js';
 import { LayoutIcon } from './LayoutIcon.js';
+import { LineNumbersIcon } from './LineNumbersIcon.js';
+import { LineNumbersOffIcon } from './LineNumbersOffIcon.js';
 import { LinkIcon } from './LinkIcon.js';
 import { LinuxIcon } from './LinuxIcon.js';
 import { LockFilledIcon } from './LockFilledIcon.js';
@@ -126,6 +132,7 @@ import { MoonIcon } from './MoonIcon.js';
 import { MoveIcon } from './MoveIcon.js';
 import { NetworkNeighborhoodFilledIcon } from './NetworkNeighborhoodFilledIcon.js';
 import { NetworkNeighborhoodIcon } from './NetworkNeighborhoodIcon.js';
+import { NoWrapIcon } from './NoWrapIcon.js';
 import { PaletteFilledIcon } from './PaletteFilledIcon.js';
 import { PaletteIcon } from './PaletteIcon.js';
 import { PanelLeftFilledIcon } from './PanelLeftFilledIcon.js';
@@ -190,6 +197,7 @@ import { WidgetsFilledIcon } from './WidgetsFilledIcon.js';
 import { WidgetsIcon } from './WidgetsIcon.js';
 import { WindowMoveIcon } from './WindowMoveIcon.js';
 import { WindowsIcon } from './WindowsIcon.js';
+import { WrapTextIcon } from './WrapTextIcon.js';
 import { WrenchFilledIcon } from './WrenchFilledIcon.js';
 import { WrenchIcon } from './WrenchIcon.js';
 import { XTwitterIcon } from './XTwitterIcon.js';
@@ -251,12 +259,16 @@ export const iconComponents = {
   'compass-filled': CompassFilledIcon,
   compass: CompassIcon,
   copy: CopyIcon,
+  'copy-left': CopyLeftIcon,
   'cursor-arrow': CursorArrowIcon,
   cybertruck: CybertruckIcon,
   'dashboard-filled': DashboardFilledIcon,
   dashboard: DashboardIcon,
   'database-filled': DatabaseFilledIcon,
   database: DatabaseIcon,
+  'density-compact': DensityCompactIcon,
+  'density-default': DensityDefaultIcon,
+  'density-relaxed': DensityRelaxedIcon,
   download: DownloadIcon,
   edit: EditIcon,
   ellipsis: EllipsisIcon,
@@ -295,6 +307,8 @@ export const iconComponents = {
   layers: LayersIcon,
   'layout-filled': LayoutFilledIcon,
   layout: LayoutIcon,
+  'line-numbers': LineNumbersIcon,
+  'line-numbers-off': LineNumbersOffIcon,
   link: LinkIcon,
   linux: LinuxIcon,
   'lock-filled': LockFilledIcon,
@@ -321,6 +335,7 @@ export const iconComponents = {
   move: MoveIcon,
   'network-neighborhood-filled': NetworkNeighborhoodFilledIcon,
   'network-neighborhood': NetworkNeighborhoodIcon,
+  'no-wrap': NoWrapIcon,
   'palette-filled': PaletteFilledIcon,
   palette: PaletteIcon,
   'panel-left-filled': PanelLeftFilledIcon,
@@ -385,6 +400,7 @@ export const iconComponents = {
   widgets: WidgetsIcon,
   'window-move': WindowMoveIcon,
   windows: WindowsIcon,
+  'wrap-text': WrapTextIcon,
   'wrench-filled': WrenchFilledIcon,
   wrench: WrenchIcon,
   'x-twitter': XTwitterIcon,

@@ -1,3 +1,8 @@
+html[data-theme='dark'] [data-vd-icon-backdrop='light'] {
+  background-color: var(--vd-text-primary);
+  border-radius: var(--vd-radius-4);
+}
+
 .icon-platform {
   color: var(--vd-text-primary);
   min-width: 0;

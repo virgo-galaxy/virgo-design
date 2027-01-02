@@ -58,3 +58,9 @@ The 「の」 and 「漢」 icon outlines use [Noto Sans CJK TC Bold](https://gi
 The glyphs were converted to SVG paths and scaled to the Virgo icon grid.
 Small chamfers were added to selected outside corners of the Traditional Chinese glyph.
 The source font is licensed under the [SIL Open Font License 1.1](https://github.com/notofonts/noto-cjk/blob/main/Sans/LICENSE).
+
+## Language and file format icons
+
+The original SVGs from Virgo NSH include assets from Devicon and marks created for NSH.
+See the [source list](artwork/languages/README.md), [Devicon license](artwork/languages/DEVICON-LICENSE.txt)
+and [NSH license](artwork/languages/NSH-LICENSE.txt). Trademarks belong to their respective owners.

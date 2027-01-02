@@ -9,6 +9,7 @@ export const iconCategories = [
   'development',
   'design',
   'brands',
+  'languages',
 ] as const;
 export type IconCategory = (typeof iconCategories)[number];
 export type IconVariant = 'outline' | 'filled' | 'color';
@@ -46,15 +47,16 @@ export function validateIconMetadata(
       record.variant === 'filled' &&
       record.id === record.family &&
       !names.has(`${record.family}-filled`);
+    const languageMark = record.category === 'languages' && record.variant === 'color';
     const expectedId =
-      record.variant === 'outline' || defaultFilled
+      record.variant === 'outline' || defaultFilled || languageMark
         ? record.family
         : `${record.family}-${record.variant}`;
     if (
       typeof record.family !== 'string' ||
       !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(record.family) ||
       !['outline', 'filled', 'color'].includes(record.variant) ||
-      (record.variant === 'color' && record.category !== 'brands') ||
+      (record.variant === 'color' && record.category !== 'brands' && !languageMark) ||
       record.family.endsWith('-filled') ||
       record.id !== expectedId ||
       !names.has(record.family)

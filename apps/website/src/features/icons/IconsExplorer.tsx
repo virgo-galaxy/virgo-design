@@ -36,7 +36,7 @@ function iconLabel(id: string) {
 
 const iconOptions = iconManifest.map((icon) => ({
   id: icon.id,
-  label: iconLabel(icon.id),
+  label: icon.category === 'languages' ? icon.label : iconLabel(icon.id),
   Icon: iconComponents[icon.id],
   animated: icon.animated,
   variant: icon.variant,

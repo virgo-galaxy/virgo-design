@@ -67,7 +67,13 @@ if (slug === 'icons') {
   const { iconManifest } = await import('../../packages/icons/dist/metadata.js');
   const { brandIconManifest } = await import('../../packages/icons/dist/brands.js');
   const { artworkIconManifest } = await import('../../packages/icons/dist/artwork.js');
-  index.icons = [...iconManifest, ...brandIconManifest, ...artworkIconManifest];
+  const { languageIconManifest } = await import('../../packages/icons/dist/languages.js');
+  index.icons = [
+    ...iconManifest,
+    ...brandIconManifest,
+    ...artworkIconManifest,
+    ...languageIconManifest,
+  ];
 }
 if (slug === 'colors') {
   const colors = await import('../../packages/colors/dist/index.js');

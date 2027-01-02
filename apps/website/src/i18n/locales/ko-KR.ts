@@ -483,6 +483,7 @@ export const messages = {
       people: '사용자',
       development: '개발',
       design: '디자인',
+      languages: '언어 및 형식',
       brands: '브랜드',
     },
     statusNames: {

@@ -130,7 +130,11 @@ export function pages(data, packages, locale) {
       ]);
       const items = data.icons.map((icon) => {
         const from =
-          icon.id === 'virgo-design-color' ? '@virgo-design/icons/brands' : '@virgo-design/icons';
+          icon.category === 'languages'
+            ? '@virgo-design/icons/languages'
+            : icon.id === 'virgo-design-color'
+              ? '@virgo-design/icons/brands'
+              : '@virgo-design/icons';
         const name = icon.componentName;
         const category = message(t, 'icons.categoryNames.' + icon.category);
         const variant = message(t, 'icons.variantNames.' + icon.variant);

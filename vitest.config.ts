@@ -43,6 +43,9 @@ export default defineConfig({
       '@virgo-design/icons/artwork/grok-bot.svg': fileURLToPath(
         new URL('./packages/icons/artwork/grok-bot.svg', import.meta.url),
       ),
+      '@virgo-design/icons/languages': fileURLToPath(
+        new URL('./packages/icons/src/languages.ts', import.meta.url),
+      ),
       '@virgo-design/icons/artwork': fileURLToPath(
         new URL('./packages/icons/src/artwork.ts', import.meta.url),
       ),

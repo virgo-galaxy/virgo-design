@@ -11,11 +11,15 @@ import { downloadIconSvg } from './download';
 
 export function IconCodePanel({
   name,
+  iconId,
+  importFrom = '@virgo-design/icons',
   svg,
   reactSource,
   animated,
 }: {
   name: string;
+  iconId?: string;
+  importFrom?: string;
   svg: string;
   reactSource?: string | undefined;
   animated?: IconAnimation | undefined;
@@ -23,12 +27,14 @@ export function IconCodePanel({
   const { t } = useTranslation();
   const [format, setFormat] = useState('usage');
   const [downloadState, setDownloadState] = useState<'downloaded' | 'downloadFailed' | null>(null);
-  const id = name
-    .replace(/Icon$/, '')
-    .replace(/[A-Z]/g, (letter, index) => `${index ? '-' : ''}${letter.toLowerCase()}`);
+  const id =
+    iconId ??
+    name
+      .replace(/Icon$/, '')
+      .replace(/[A-Z]/g, (letter, index) => `${index ? '-' : ''}${letter.toLowerCase()}`);
   const usage =
     reactSource ??
-    `import { ${name} } from '@virgo-design/icons';\n\nexport default function Example() {\n  return <${name} size={24}${animated === true ? ' animated' : animated === 'always' ? ' animated="always"' : typeof animated === 'number' ? ` animated={${animated}}` : ''} />;\n}`;
+    `import { ${name} } from '${importFrom}';\n\nexport default function Example() {\n  return <${name} size={24}${animated === true ? ' animated' : animated === 'always' ? ' animated="always"' : typeof animated === 'number' ? ` animated={${animated}}` : ''} />;\n}`;
   const displaySvg = svg.replace(/></g, '>\n  <').replace(/\n {2}<\/svg>/, '\n</svg>');
   const source = format === 'svg' ? displaySvg : usage;
   const { state, copy, reset } = useSourceCopy(source);

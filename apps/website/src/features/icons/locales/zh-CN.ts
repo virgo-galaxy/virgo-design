@@ -116,6 +116,7 @@ export const iconsZhCN = {
     people: '用户',
     development: '开发',
     design: '设计',
+    languages: '语言与格式',
     brands: '品牌',
   },
   statusNames: {

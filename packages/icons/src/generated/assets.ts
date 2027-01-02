@@ -108,6 +108,8 @@ export const iconSvgSources = {
   compass:
     '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20z M12 4a8 8 0 1 1 0 16 8 8 0 1 1 0-16z" fill-rule="evenodd" />\n  <path d="M16.25 7H17v.75L14 14l-6.25 3H7v-.75L10 10z M12 11a1 1 0 1 1 0 2 1 1 0 1 1 0-2z" fill-rule="evenodd" />\n</svg>\n',
   copy: '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <!-- Two offset sheets: an open rear outline and a hollow front sheet, with restrained chamfered corners. -->\n  <path d="M3.5 2.5h12l1 1v2h-2v-1h-10v10h1v2h-2l-1-1v-12z" />\n  <path d="M8.5 7.5h12l1 1v12l-1 1h-12l-1-1v-12z M10 9.5l-.5.5v9l.5.5h9l.5-.5v-9l-.5-.5z" fill-rule="evenodd" />\n</svg>\n',
+  'copy-left':
+    '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M8 7V6a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4h-1v-2h1a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-6a2 2 0 0 0-2 2v1z M2 11a4 4 0 0 1 4-4h7a4 4 0 0 1 4 4v7a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4z M4 11v7a2 2 0 0 0 2 2h7a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z" fill-rule="evenodd" />\n</svg>\n',
   'cursor-arrow':
     '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <!-- Rounded northwest pointer with a broad body and a short, softly joined southeast tail. Material effects belong to the consuming Cursor component. -->\n  <path d="M4.75 4.15C4.65 3.28 5.56 2.67 6.32 3.1L19.54 10.96C20.38 11.44 20.23 12.6 19.29 12.87L15.14 14.25C14.77 14.35 14.61 14.55 14.84 14.95L16.81 18.36Q17.29 19.19 16.46 19.67L15.46 20.24Q14.63 20.72 14.15 19.89L12.24 16.58C12.01 16.18 11.68 16.24 11.4 16.5L8.03 19.38C7.35 20.03 6.3 19.66 6.22 18.73L4.75 4.15Z" />\n</svg>\n',
   cybertruck:
@@ -120,6 +122,12 @@ export const iconSvgSources = {
     '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M12 2.5C7 2.5 3 3.8 3 6v12c0 2.2 4 3.5 9 3.5s9-1.3 9-3.5V6c0-2.2-4-3.5-9-3.5z M12 4.5c4.1 0 7 .8 7 1.5s-2.9 1.5-7 1.5S5 6.7 5 6s2.9-1.5 7-1.5z M5 10c1.7.7 4.2 1.1 7 1.1s5.3-.4 7-1.1v1.5c-1.7.7-4.2 1.1-7 1.1s-5.3-.4-7-1.1z M5 16c1.7.7 4.2 1.1 7 1.1s5.3-.4 7-1.1v1.5c-1.7.7-4.2 1.1-7 1.1s-5.3-.4-7-1.1z" fill-rule="evenodd" />\n</svg>\n',
   database:
     '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <!-- Naturally curved cylinder ends share a compact three-tier rhythm and two-unit side rails. -->\n  <path d="M12 2.5C7 2.5 3 3.8 3 6v12c0 2.2 4 3.5 9 3.5s9-1.3 9-3.5V6c0-2.2-4-3.5-9-3.5z M12 4.5c4.1 0 7 .8 7 1.5s-2.9 1.5-7 1.5S5 6.7 5 6s2.9-1.5 7-1.5z M5 8.4C6.7 9.1 9.2 9.5 12 9.5s5.3-.4 7-1.1V12c0 .7-2.9 1.5-7 1.5S5 12.7 5 12z M5 14.4c1.7 .7 4.2 1.1 7 1.1s5.3-.4 7-1.1V18c0 .7-2.9 1.5-7 1.5S5 18.7 5 18z" fill-rule="evenodd" />\n</svg>\n',
+  'density-compact':
+    '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M3.5 3H20.5l.5.5v1l-.5.5H3.5l-.5-.5v-1z M3.5 7H16.5l.5.5v1l-.5.5H3.5l-.5-.5v-1z M3.5 11H20.5l.5.5v1l-.5.5H3.5l-.5-.5v-1z M3.5 15H16.5l.5.5v1l-.5.5H3.5l-.5-.5v-1z M3.5 19H20.5l.5.5v1l-.5.5H3.5l-.5-.5v-1z" />\n</svg>\n',
+  'density-default':
+    '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M3.5 3.5H20.5l.5.5v1l-.5.5H3.5l-.5-.5v-1z M3.5 8.5H16.5l.5.5v1l-.5.5H3.5l-.5-.5v-1z M3.5 13.5H20.5l.5.5v1l-.5.5H3.5l-.5-.5v-1z M3.5 18.5H13.5l.5.5v1l-.5.5H3.5l-.5-.5v-1z" />\n</svg>\n',
+  'density-relaxed':
+    '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M3.5 3H20.5l.5.5v1l-.5.5H3.5l-.5-.5v-1z M3.5 11H16.5l.5.5v1l-.5.5H3.5l-.5-.5v-1z M3.5 19H20.5l.5.5v1l-.5.5H3.5l-.5-.5v-1z" />\n</svg>\n',
   download:
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">\n  <path d="M11 3h2v9.586l3.293-3.293 1.414 1.414L12 16.414l-5.707-5.707 1.414-1.414L11 12.586V3Z" />\n  <path d="M3 16h2v3h14v-3h2v4l-1 1H4l-1-1v-4Z" />\n</svg>\n',
   edit: '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <!-- An open diagonal pencil barrel with a pointed nib and a separated clipped cap above a sharp angular writing underline. -->\n  <path d="M5 14.5 14.5 5 19 9.5 9.5 19 3.5 20.5z M7 15.5l-1 2.5 2.5-1 7.5-7.5-1.5-1.5z" fill-rule="evenodd" />\n  <path d="m16 3.5 1.5-1.5L22 6.5 20.5 8z" />\n  <path d="M6.5 20.5h6L16 17h1l1.5 4.5-1.5.5-1-3-2.5 3h-7z M19.5 20.5h3V22h-3z" />\n</svg>\n',
@@ -191,6 +199,10 @@ export const iconSvgSources = {
     '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M4.5 4.5h15l1 1v13l-1 1h-15l-1-1v-13z M5.25 8h13.5v1.5H5.25z M8.5 9.5H10v8.25H8.5z" fill-rule="evenodd" />\n</svg>\n',
   layout:
     '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M4.5 4.5h15l1 1v13l-1 1h-15l-1-1v-13z M5.25 6.25V8h13.5V6.25z M5.25 9.5v8.25H8.5V9.5z M10 9.5v8.25h8.75V9.5z" fill-rule="evenodd" />\n</svg>\n',
+  'line-numbers':
+    '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M2 5l2-2h2v6h1.5v1.5H2V9h2V5.3l-1 1z M2 14l1-1h3.5l1 1v2.5L4 19h3.5v1.8H2v-2.4l3.6-2.6v-1H3.8v.9H2z M10.5 4.0H21.5l.5.5v1l-.5.5H10.5l-.5-.5v-1z M10.5 8.75H16.5l.5.5v1l-.5.5H10.5l-.5-.5v-1z M10.5 13.5H21.5l.5.5v1l-.5.5H10.5l-.5-.5v-1z M10.5 18.25H17.5l.5.5v1l-.5.5H10.5l-.5-.5v-1z" />\n</svg>\n',
+  'line-numbers-off':
+    '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M4 3.5l.5-.5h1l.5.5v17l-.5.5h-1l-.5-.5z M10.5 4.0H21.5l.5.5v1l-.5.5H10.5l-.5-.5v-1z M10.5 8.75H16.5l.5.5v1l-.5.5H10.5l-.5-.5v-1z M10.5 13.5H21.5l.5.5v1l-.5.5H10.5l-.5-.5v-1z M10.5 18.25H17.5l.5.5v1l-.5.5H10.5l-.5-.5v-1z" />\n</svg>\n',
   link: '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M9.5 6l.5.5v1l-.5.5H8a4 4 0 0 0 0 8h1.5l.5.5v1l-.5.5H8A6 6 0 0 1 8 6z M14.5 6H16a6 6 0 0 1 0 12h-1.5l-.5-.5v-1l.5-.5H16a4 4 0 0 0 0-8h-1.5l-.5-.5v-1z M7.5 11h9l.5.5v1l-.5.5h-9l-.5-.5v-1z" fill-rule="evenodd" />\n</svg>\n',
   linux:
     '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M12 2C9.2 2 7.4 4.3 7.4 7.2c0 1.65-.55 3.2-1.4 4.55l-2.3 3.55c-.56.86-.62 1.92-.17 2.78L2 19.65l.55 1.6 4.85.75 2-.85c1.65.48 3.55.48 5.2 0l2 .85 4.85-.75.55-1.6-1.53-1.57c.45-.86.39-1.92-.17-2.78L18 11.75c-.85-1.35-1.4-2.9-1.4-4.55C16.6 4.3 14.8 2 12 2z M10.4 5.75a.88.88 0 1 0 0 1.76.88.88 0 1 0 0-1.76z M13.6 5.75a.88.88 0 1 0 0 1.76.88.88 0 1 0 0-1.76z M12 8.1l2.25 1.25L12 10.65 9.75 9.35z M12 11.4c-2.8 0-4.7 2.35-4.7 5.1 0 1.58 2.1 2.75 4.7 2.75s4.7-1.17 4.7-2.75c0-2.75-1.9-5.1-4.7-5.1z" fill-rule="evenodd" />\n</svg>\n',
@@ -238,6 +250,8 @@ export const iconSvgSources = {
     '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M3 3h9l1 1v6l-1 1H3l-1-1V4z" />\n  <path d="M12 12h9l1 1v6l-1 1h-9l-1-1v-6z" />\n  <path d="M13 6h4.5L19 7.5V12h-2V8h-4z M6.5 11h2v2h.75l.5.5v.5l-.5.5h-3.5l-.5-.5v-.5l.5-.5h.75z M15.5 20h2v1h.75l.5.5v.5l-.5.5h-3.5l-.5-.5v-.5l.5-.5h.75z" />\n</svg>\n',
   'network-neighborhood':
     '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M3 3h9l1 1v6l-1 1H3l-1-1V4z M4 5v4h7V5z" fill-rule="evenodd" />\n  <path d="M12 12h9l1 1v6l-1 1h-9l-1-1v-6z M13 14v4h7v-4z" fill-rule="evenodd" />\n  <path d="M13 6h4.5L19 7.5V12h-2V8h-4z M6.5 11h2v2h.75l.5.5v.5l-.5.5h-3.5l-.5-.5v-.5l.5-.5h.75z M15.5 20h2v1h.75l.5.5v.5l-.5.5h-3.5l-.5-.5v-.5l.5-.5h.75z" />\n</svg>\n',
+  'no-wrap':
+    '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M11 3a1 1 0 0 1 2 0v6h-2z M11 15h2v6a1 1 0 0 1-2 0z M3 11h15.6l-2.8-2.8 1.4-1.4 5.2 5.2-5.2 5.2-1.4-1.4 2.8-2.8H3a1 1 0 0 1 0-2z" />\n</svg>\n',
   'palette-filled':
     '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M12 2a10 10 0 0 0 0 20h1a3 3 0 0 0 2.4-4.8l-.6-.8a.25.25 0 0 1 .2-.4h2a5 5 0 0 0 5-5c0-5-4.5-9-10-9z M10.5 5.5h2l.5.5v2l-.5.5h-2L10 8V6z M6 8h2l.5.5v2l-.5.5H6l-.5-.5v-2z M6 13h2l.5.5v2L8 16H6l-.5-.5v-2z M15 7.5h2l.5.5v2l-.5.5h-2l-.5-.5V8z" fill-rule="evenodd" />\n</svg>\n',
   palette:
@@ -358,6 +372,8 @@ export const iconSvgSources = {
     '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M4 3H18L20 5V10H18V5.75L17.25 5H5.75L5 5.75V17.25L5.75 18H10V20H4L3 19V4Z" />\n  <path d="M13.2 11.35 21.05 14.2C22.35 14.68 22.37 16.25 21 16.72L18.35 17.58C17.97 17.7 17.72 17.96 17.6 18.33L16.74 20.99C16.3 22.37 14.7 22.36 14.22 21.06L11.37 13.21C10.86 11.81 11.81 10.84 13.2 11.35Z" />\n</svg>\n',
   windows:
     '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M2 4.75L10.2 3.63L10.2 11.54L2 11.54z M2 12.55L10.2 12.55L10.2 20.38L2 19.25z M11.1 3.5L22 2L22 11.54L11.1 11.54z M11.1 12.55L22 12.55L22 22L11.1 20.5z" />\n</svg>\n',
+  'wrap-text':
+    '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M19 3a1 1 0 0 1 2 0v18a1 1 0 0 1-2 0z M4 6h7a5 5 0 0 1 0 10H6.4l2.3 2.3-1.4 1.4L2.6 15l4.7-4.7 1.4 1.4L6.4 14H11a3 3 0 0 0 0-6H4a1 1 0 0 1 0-2z" />\n</svg>\n',
   'wrench-filled':
     '<svg fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">\n  <path d="M10.1 9.5A6 6 0 0 1 18 2.35L18.2 3l-3.7 3.7 2.8 2.8L21 5.8l.65.2a6 6 0 0 1-7.15 7.9L7.3 21.1a3.11 3.11 0 0 1-4.4-4.4Z M5.4 17.35a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Z" fill-rule="evenodd" />\n</svg>\n',
   wrench:

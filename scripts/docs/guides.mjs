@@ -22,7 +22,7 @@ export const translations = {
     primitives:
       'React 与 React DOM 18 及以上版本可用。无样式组件负责状态、交互和无障碍行为。应用负责内容、业务数据、遮罩与布局。按类名设置样式，无需包内 CSS。从包根导入 PortalProvider、类型和组件族，使用 Dialog.Content 等组合部件。',
     icons:
-      'React 18 及以上版本可用。SVG 继承 currentColor，尺寸由调用方控制。装饰图标默认隐藏。独立的有意义图标需提供 role="img" 和可访问名称。纯图标按钮应给按钮命名。目录支持五种语言混合检索，开发工具、品牌资源与完整注册表有独立入口。',
+      'React 18 及以上版本可用。单色 SVG 继承 currentColor，尺寸由调用方控制。从 `@virgo-design/icons/languages` 导入保留原色的 TypeScriptIcon 等组件，或使用 languageIconUrls 在语言菜单中显示图标。装饰图标默认隐藏。独立的有意义图标需提供 role="img" 和可访问名称。纯图标按钮应给按钮命名。目录支持五种语言混合检索，开发工具、品牌资源与完整注册表有独立入口。',
     tokens:
       '基础值、语义角色和组件令牌构成主题契约。全局引入一次样式，JavaScript 导入不会加载 CSS。用 tokenVars 引用变量，用 validateThemeContract 检查自定义主题。',
     colors:
@@ -60,7 +60,7 @@ export const translations = {
     primitives:
       '支援 React 與 React DOM 18 以上版本。無樣式元件處理狀態、互動及無障礙行為。應用程式提供內容、資料、遮罩與版面。透過類別名稱設定樣式，無須載入套件 CSS。從套件根目錄匯入 PortalProvider、型別與元件家族，使用 Dialog.Content 等組合部件。',
     icons:
-      '支援 React 18 以上版本。SVG 繼承 currentColor，大小由使用者設定。裝飾圖示預設隱藏。具有意義的獨立圖示需提供 role="img" 和無障礙名稱。純圖示按鈕應為按鈕命名。目錄支援五種語言混合搜尋，開發工具、品牌資源與完整登錄表有獨立入口。',
+      '支援 React 18 以上版本。單色 SVG 繼承 currentColor，大小由使用者設定。從 `@virgo-design/icons/languages` 匯入保留原色的 TypeScriptIcon 等元件，或使用 languageIconUrls 在語言選單中顯示圖示。裝飾圖示預設隱藏。具有意義的獨立圖示需提供 role="img" 和無障礙名稱。純圖示按鈕應為按鈕命名。目錄支援五種語言混合搜尋，開發工具、品牌資源與完整登錄表有獨立入口。',
     tokens:
       '基礎值、語意角色和元件權杖構成佈景主題契約。全域匯入一次樣式，JavaScript 不會自動載入 CSS。使用 tokenVars 參照變數，以 validateThemeContract 檢查自訂佈景主題。',
     colors:
@@ -98,7 +98,7 @@ export const translations = {
     primitives:
       'React と React DOM 18 以降に対応します。スタイルなしのコンポーネントが状態、操作、アクセシビリティを管理します。文言、データ、背景、レイアウトはアプリで指定します。クラスで装飾でき、パッケージの CSS は不要です。ルートから PortalProvider、型、各コンポーネントを読み込み、Dialog.Content などを組み合わせます。',
     icons:
-      'React 18 以降で利用できます。SVG は currentColor を継承し、サイズを指定できます。装飾アイコンは読み上げ対象外です。単独で意味を持つ場合は role="img" と名前を付け、アイコンだけのボタンではボタンに名前を付けます。カタログでは 5 言語を混在させて検索できます。ツール、ブランド素材、全件レジストリには個別の入口があります。',
+      'React 18 以降で利用できます。単色の SVG は currentColor を継承し、サイズを指定できます。元の色を保つ TypeScriptIcon などは `@virgo-design/icons/languages` から読み込みます。言語メニューには languageIconUrls も使えます。装飾アイコンは読み上げ対象外です。単独で意味を持つ場合は role="img" と名前を付け、アイコンだけのボタンではボタンに名前を付けます。カタログでは 5 言語を混在させて検索できます。ツール、ブランド素材、全件レジストリには個別の入口があります。',
     tokens:
       '基礎値、意味別の役割、コンポーネントトークンがテーマの仕様を定めます。CSS はグローバルで一度読み込みます。JavaScript の import だけでは読み込まれません。tokenVars で変数を参照し、validateThemeContract で独自テーマを検証します。',
     colors:
@@ -136,7 +136,7 @@ export const translations = {
     primitives:
       'React와 React DOM 18 이상을 지원합니다. 스타일이 없는 컴포넌트가 상태, 상호작용, 접근성을 관리합니다. 앱은 문구, 데이터, 배경과 레이아웃을 제공합니다. 클래스에 스타일을 적용하며 패키지 CSS는 필요 없습니다. 루트에서 PortalProvider, 타입, 컴포넌트를 가져와 Dialog.Content 등을 조합합니다.',
     icons:
-      'React 18 이상에서 SVG는 currentColor를 상속하고 크기를 지정할 수 있습니다. 장식 아이콘은 보조 기술에서 숨깁니다. 단독으로 의미를 전달하면 role="img"와 접근 가능한 이름을 지정합니다. 아이콘 버튼에는 버튼 이름을 지정합니다. 카탈로그에서 5개 언어를 섞어 검색할 수 있습니다. 도구와 브랜드 자료, 전체 레지스트리는 별도 경로를 사용합니다.',
+      'React 18 이상에서 단색 SVG는 currentColor를 상속하며 크기를 지정할 수 있습니다. `@virgo-design/icons/languages`에서 원래 색상을 유지하는 TypeScriptIcon 등의 컴포넌트를 가져오세요. 언어 메뉴에는 languageIconUrls도 쓸 수 있습니다. 장식 아이콘은 보조 기술에서 숨깁니다. 단독으로 의미를 전달하면 role="img"와 접근 가능한 이름을 지정합니다. 아이콘 버튼에는 버튼 이름을 지정합니다. 카탈로그에서 5개 언어를 섞어 검색할 수 있습니다. 도구와 브랜드 자료, 전체 레지스트리는 별도 경로를 사용합니다.',
     tokens:
       '기본값, 의미별 역할, 컴포넌트 토큰이 테마 규약을 구성합니다. JavaScript만 가져오면 CSS가 로드되지 않으므로 전역 스타일을 한 번 불러옵니다. tokenVars로 변수를 참조하고 validateThemeContract로 사용자 테마를 확인합니다.',
     colors:

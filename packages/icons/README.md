@@ -2,7 +2,7 @@
 
 [![npm version](https://img.shields.io/npm/v/@virgo-design/icons)](https://www.npmjs.com/package/@virgo-design/icons)
 
-Virgo's SVG icon assets and generated React components. Icons inherit `currentColor`
+Virgo's SVG icon assets and generated React components. Monochrome icons inherit `currentColor`
 and support consumer-controlled sizing.
 
 ## Installation
@@ -38,6 +38,7 @@ leave the icon decorative.
 - `/metadata` and `/registry`: searchable metadata and the complete component registry.
 - `/assets` and `/svg/*`: SVG source helpers and canonical SVG files.
 - `/brands` and `/artwork`: colored brand resources and artwork.
+- `/languages`: original-color components such as `TypeScriptIcon`, plus `languageIconUrls` for image selectors, `languageIconManifest`, `languageIconComponents` and `languageIconSvgSources`. Import the original SVG from `@virgo-design/icons/languages/typescript.svg`. Components and image URLs use SVG data URLs. On dark surfaces, give SVGs marked with `data-vd-icon-backdrop="light"` a light background to keep dark marks legible.
 - `/tooling`: SVG validation and custom icon source generation.
 
 ## Development

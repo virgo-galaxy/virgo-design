@@ -130,10 +130,13 @@ export function IconDetail({ id }: { id: string }) {
       <h3 className="icon-platform-section-title">{t('icons.codeSection')}</h3>
       <IconCodePanel
         name={icon.componentName}
-        reactSource={
-          icon.id === 'virgo-design-color'
-            ? `import { VirgoDesignLogo } from '@virgo-design/icons/brands';\n\nexport default function Example() {\n  return <VirgoDesignLogo size={24} />;\n}`
-            : undefined
+        iconId={icon.id}
+        importFrom={
+          icon.category === 'languages'
+            ? '@virgo-design/icons/languages'
+            : icon.id === 'virgo-design-color'
+              ? '@virgo-design/icons/brands'
+              : '@virgo-design/icons'
         }
         svg={getIconSvg(
           icon.id,

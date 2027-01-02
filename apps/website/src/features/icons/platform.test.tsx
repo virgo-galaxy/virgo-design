@@ -122,6 +122,24 @@ describe('Icons platform', () => {
     expect(document.querySelector('.icon-code-panel code')).toHaveTextContent('radialGradient');
     expect(getIconSvg('grok-bot')).toContain('width="24" height="24"');
   });
+  it('links the language catalogue to original SVGs and opt-in React imports', () => {
+    expect(searchWebsiteIcons('', 'languages')).toHaveLength(45);
+    for (const term of ['tsx', '类型脚本', '型別指令碼', 'タイプスクリプト', '타입스크립트']) {
+      expect(searchWebsiteIcons(term, 'languages').map((icon) => icon.id)).toEqual(['typescript']);
+    }
+    expect(searchWebsiteIcons('C++', 'languages').map((icon) => icon.id)).toEqual(['cpp']);
+    mount(<IconDetail id="typescript" />);
+    expect(screen.getByRole('link', { name: 'Languages & formats' })).toHaveAttribute(
+      'href',
+      '/icons?category=languages',
+    );
+    expect(document.querySelector('.icon-code-panel pre')).toHaveTextContent(
+      "import { TypeScriptIcon } from '@virgo-design/icons/languages'",
+    );
+    expect(screen.getByRole('button', { name: 'Choose icon color' })).toBeDisabled();
+    expect(getIconSvg('typescript')).toContain('viewBox="0 0 128 128"');
+    expect(getRelatedIcons('typescript').map((icon) => icon.id)).toContain('javascript');
+  });
   it('shows monochrome and full-color Virgo marks together in the brands catalogue', () => {
     mount(<IconCatalogue />, ['/icons?category=brands']);
     const mono = screen.getByRole('link', { name: 'virgo-design Outline' });

@@ -18,6 +18,7 @@
       "@virgo-design/icons/metadata": ["../../packages/icons/src/metadata.ts"],
       "@virgo-design/icons/registry": ["../../packages/icons/src/registry.ts"],
       "@virgo-design/icons/assets": ["../../packages/icons/src/assets.ts"],
+      "@virgo-design/icons/languages": ["../../packages/icons/src/languages.ts"],
       "@virgo-design/icons/artwork": ["../../packages/icons/src/artwork.ts"],
       "@virgo-design/icons/tooling": ["../../packages/icons/src/tooling.ts"],
       "@virgo-design/icons/brands": ["../../packages/icons/src/brands.ts"],

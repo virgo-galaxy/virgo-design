@@ -118,6 +118,7 @@ export const iconsEnUS = {
     people: 'Users',
     development: 'Development',
     design: 'Design',
+    languages: 'Languages & formats',
     brands: 'Brands',
   },
   statusNames: {

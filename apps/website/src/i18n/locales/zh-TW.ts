@@ -463,6 +463,7 @@ export const messages = {
       people: '使用者',
       development: '開發',
       design: '設計',
+      languages: '語言與格式',
       brands: '品牌',
     },
     statusNames: {

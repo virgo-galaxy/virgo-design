@@ -85,6 +85,7 @@ export { CodeIcon, type CodeIconProps } from './generated/CodeIcon.js';
 export { CompassFilledIcon, type CompassFilledIconProps } from './generated/CompassFilledIcon.js';
 export { CompassIcon, type CompassIconProps } from './generated/CompassIcon.js';
 export { CopyIcon, type CopyIconProps } from './generated/CopyIcon.js';
+export { CopyLeftIcon, type CopyLeftIconProps } from './generated/CopyLeftIcon.js';
 export { CursorArrowIcon, type CursorArrowIconProps } from './generated/CursorArrowIcon.js';
 export { CybertruckIcon, type CybertruckIconProps } from './generated/CybertruckIcon.js';
 export {
@@ -97,6 +98,18 @@ export {
   type DatabaseFilledIconProps,
 } from './generated/DatabaseFilledIcon.js';
 export { DatabaseIcon, type DatabaseIconProps } from './generated/DatabaseIcon.js';
+export {
+  DensityCompactIcon,
+  type DensityCompactIconProps,
+} from './generated/DensityCompactIcon.js';
+export {
+  DensityDefaultIcon,
+  type DensityDefaultIconProps,
+} from './generated/DensityDefaultIcon.js';
+export {
+  DensityRelaxedIcon,
+  type DensityRelaxedIconProps,
+} from './generated/DensityRelaxedIcon.js';
 export { DownloadIcon, type DownloadIconProps } from './generated/DownloadIcon.js';
 export { EditIcon, type EditIconProps } from './generated/EditIcon.js';
 export { EllipsisIcon, type EllipsisIconProps } from './generated/EllipsisIcon.js';
@@ -147,6 +160,11 @@ export { LayersFilledIcon, type LayersFilledIconProps } from './generated/Layers
 export { LayersIcon, type LayersIconProps } from './generated/LayersIcon.js';
 export { LayoutFilledIcon, type LayoutFilledIconProps } from './generated/LayoutFilledIcon.js';
 export { LayoutIcon, type LayoutIconProps } from './generated/LayoutIcon.js';
+export { LineNumbersIcon, type LineNumbersIconProps } from './generated/LineNumbersIcon.js';
+export {
+  LineNumbersOffIcon,
+  type LineNumbersOffIconProps,
+} from './generated/LineNumbersOffIcon.js';
 export { LinkIcon, type LinkIconProps } from './generated/LinkIcon.js';
 export { LinuxIcon, type LinuxIconProps } from './generated/LinuxIcon.js';
 export { LockFilledIcon, type LockFilledIconProps } from './generated/LockFilledIcon.js';
@@ -197,6 +215,7 @@ export {
   NetworkNeighborhoodIcon,
   type NetworkNeighborhoodIconProps,
 } from './generated/NetworkNeighborhoodIcon.js';
+export { NoWrapIcon, type NoWrapIconProps } from './generated/NoWrapIcon.js';
 export { PaletteFilledIcon, type PaletteFilledIconProps } from './generated/PaletteFilledIcon.js';
 export { PaletteIcon, type PaletteIconProps } from './generated/PaletteIcon.js';
 export {
@@ -297,6 +316,7 @@ export { WidgetsFilledIcon, type WidgetsFilledIconProps } from './generated/Widg
 export { WidgetsIcon, type WidgetsIconProps } from './generated/WidgetsIcon.js';
 export { WindowMoveIcon, type WindowMoveIconProps } from './generated/WindowMoveIcon.js';
 export { WindowsIcon, type WindowsIconProps } from './generated/WindowsIcon.js';
+export { WrapTextIcon, type WrapTextIconProps } from './generated/WrapTextIcon.js';
 export { WrenchFilledIcon, type WrenchFilledIconProps } from './generated/WrenchFilledIcon.js';
 export { WrenchIcon, type WrenchIconProps } from './generated/WrenchIcon.js';
 export { XTwitterIcon, type XTwitterIconProps } from './generated/XTwitterIcon.js';
